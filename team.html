@@ -1333,6 +1333,29 @@
         grid-template-columns: 1fr;
       }
     }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      height: 48px;
+      padding: 4px 0;
+    }
+    .nav-logo img {
+      height: 40px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+      margin: 0;
+    }
+
+    @media (max-width: 375px) {
+      .nav-logo img {
+        height: 28px;
+      }
+      .nl-text {
+        font-size: 14px !important;
+      }
+    }
   </style>
 </head>
 
@@ -1357,8 +1380,8 @@
   </div>
 
   <nav id="nav">
-    <a href="index.html" class="nav-logo">
-      <div class="nl-box">QN</div><span class="nl-text">QUAD <em>N</em></span>
+     <a href="index.html" class="nav-logo">
+      <img src="assets/logo.jpeg" alt="logo"><span class="nl-text">QUAD <em>N</em> ENTERPRISES</span>
     </a>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
@@ -1465,8 +1488,7 @@
       <div class="lc rv">
         <div class="lc-img-w">
           <img class="lc-img" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=80" alt="CEO">
-          <div class="lc-soc"><a href="#" class="lc-si">in</a><a href="#" class="lc-si">tw</a><a href="#"
-              class="lc-si">@</a></div>
+          <div class="lc-soc"><a href="#" class="lc-si"><i class="fab fa-linkedin-in"></i></a><a href="#" class="lc-si"><i class="fa-solid fa-x"></i></a><a href="#" class="lc-si"><i class="fab fa-facebook-f"></i></a></div>
         </div>
         <div class="lc-body">
           <div class="lc-name">Rajesh Nair</div>
@@ -1479,8 +1501,7 @@
       <div class="lc rv" style="transition-delay:.1s">
         <div class="lc-img-w">
           <img class="lc-img" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80" alt="CTO">
-          <div class="lc-soc"><a href="#" class="lc-si">in</a><a href="#" class="lc-si">tw</a><a href="#"
-              class="lc-si">@</a></div>
+          <div class="lc-soc"><a href="#" class="lc-si"><i class="fab fa-linkedin-in"></i></a><a href="#" class="lc-si"><i class="fa-solid fa-x"></i></a><a href="#" class="lc-si"><i class="fab fa-facebook-f"></i></a></div>
         </div>
         <div class="lc-body">
           <div class="lc-name">Priya Sharma</div>
@@ -1493,8 +1514,7 @@
       <div class="lc rv" style="transition-delay:.2s">
         <div class="lc-img-w">
           <img class="lc-img" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&q=80" alt="COO">
-          <div class="lc-soc"><a href="#" class="lc-si">in</a><a href="#" class="lc-si">tw</a><a href="#"
-              class="lc-si">@</a></div>
+          <div class="lc-soc"><a href="#" class="lc-si"><i class="fab fa-linkedin-in"></i></a><a href="#" class="lc-si"><i class="fa-solid fa-x"></i></a><a href="#" class="lc-si"><i class="fab fa-facebook-f"></i></a></div>
         </div>
         <div class="lc-body">
           <div class="lc-name">Arjun Mehta</div>
@@ -1507,8 +1527,7 @@
       <div class="lc rv" style="transition-delay:.3s">
         <div class="lc-img-w">
           <img class="lc-img" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=600&q=80" alt="CSM">
-          <div class="lc-soc"><a href="#" class="lc-si">in</a><a href="#" class="lc-si">tw</a><a href="#"
-              class="lc-si">@</a></div>
+          <div class="lc-soc"><a href="#" class="lc-si"><i class="fab fa-linkedin-in"></i></a><a href="#" class="lc-si"><i class="fa-solid fa-x"></i></a><a href="#" class="lc-si"><i class="fab fa-facebook-f"></i></a></div>
         </div>
         <div class="lc-body">
           <div class="lc-name">Sneha Kulkarni</div>
@@ -1521,8 +1540,7 @@
       <div class="lc rv" style="transition-delay:.1s">
         <div class="lc-img-w">
           <img class="lc-img" src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=600&q=80" alt="CFO">
-          <div class="lc-soc"><a href="#" class="lc-si">in</a><a href="#" class="lc-si">tw</a><a href="#"
-              class="lc-si">@</a></div>
+          <div class="lc-soc"><a href="#" class="lc-si"><i class="fab fa-linkedin-in"></i></a><a href="#" class="lc-si"><i class="fa-solid fa-x"></i></a><a href="#" class="lc-si"><i class="fab fa-facebook-f"></i></a></div>
         </div>
         <div class="lc-body">
           <div class="lc-name">Vikram Bose</div>
@@ -1536,8 +1554,7 @@
         <div class="lc-img-w">
           <img class="lc-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80"
             alt="VP Sales">
-          <div class="lc-soc"><a href="#" class="lc-si">in</a><a href="#" class="lc-si">tw</a><a href="#"
-              class="lc-si">@</a></div>
+          <div class="lc-soc"><a href="#" class="lc-si"><i class="fab fa-linkedin-in"></i></a><a href="#" class="lc-si"><i class="fa-solid fa-x"></i></a><a href="#" class="lc-si"><i class="fab fa-facebook-f"></i></a></div>
         </div>
         <div class="lc-body">
           <div class="lc-name">Kiran Reddy</div>
@@ -1551,8 +1568,7 @@
         <div class="lc-img-w">
           <img class="lc-img" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&q=80"
             alt="Facility Head">
-          <div class="lc-soc"><a href="#" class="lc-si">in</a><a href="#" class="lc-si">tw</a><a href="#"
-              class="lc-si">@</a></div>
+          <div class="lc-soc"><a href="#" class="lc-si"><i class="fab fa-linkedin-in"></i></a><a href="#" class="lc-si"><i class="fa-solid fa-x"></i></a><a href="#" class="lc-si"><i class="fab fa-facebook-f"></i></a></div>
         </div>
         <div class="lc-body">
           <div class="lc-name">Ananya Rao</div>
@@ -1565,8 +1581,7 @@
       <div class="lc rv" style="transition-delay:.4s">
         <div class="lc-img-w">
           <img class="lc-img" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&q=80" alt="PM">
-          <div class="lc-soc"><a href="#" class="lc-si">in</a><a href="#" class="lc-si">tw</a><a href="#"
-              class="lc-si">@</a></div>
+          <div class="lc-soc"><a href="#" class="lc-si"><i class="fab fa-linkedin-in"></i></a><a href="#" class="lc-si"><i class="fa-solid fa-x"></i></a><a href="#" class="lc-si"><i class="fab fa-facebook-f"></i></a></div>
         </div>
         <div class="lc-body">
           <div class="lc-name">Suresh Patel</div>
@@ -1946,10 +1961,11 @@
         <h5>Company</h5>
         <ul class="ft-ul">
           <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
           <li><a href="team.html">Our Team</a></li>
           <li><a href="gallery.html">Gallery</a></li>
-          
-          <li><a href="contact.html">Careers</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
       <div class="ft-col">

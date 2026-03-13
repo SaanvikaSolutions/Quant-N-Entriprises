@@ -120,6 +120,24 @@
       display: flex;
       align-items: center;
       gap: 11px;
+      height: 48px;
+      padding: 4px 0;
+    }
+    .nav-logo img {
+      height: 40px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+      margin: 0;
+    }
+
+    @media (max-width: 375px) {
+      .nav-logo img {
+        height: 28px;
+      }
+      .nl-text {
+        font-size: 14px !important;
+      }
     }
 
     .nl-box {
@@ -999,13 +1017,13 @@
     /* ===== SOCIAL / CONNECT ===== */
     #connect {
       background: var(--wh);
-      padding: 90px 5%;
+      padding: 50px 3%;
     }
 
     .connect-inner {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 80px;
+      gap: 40px;
       align-items: center;
     }
 
@@ -1038,10 +1056,10 @@
     .soc-card {
       display: flex;
       align-items: center;
-      gap: 16px;
-      padding: 18px 20px;
+      gap: 10px;
+      padding: 10px 12px;
       border: 2px solid transparent;
-      border-radius: 12px;
+      border-radius: 8px;
       background: var(--gl);
       transition: border-color .3s, transform .3s, box-shadow .3s;
     }
@@ -1053,17 +1071,16 @@
     }
 
     .soc-ico {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: 14px;
       flex-shrink: 0;
       font-weight: 700;
       font-family: 'Bebas Neue', sans-serif;
-      font-size: 16px;
     }
 
     .soc-ico.li {
@@ -1087,13 +1104,13 @@
     }
 
     .soc-name {
-      font-size: 14px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--bk);
     }
 
     .soc-handle {
-      font-size: 12px;
+      font-size: 10px;
       color: #888;
     }
 
@@ -1102,31 +1119,31 @@
     }
 
     .connect-img {
-      width: 100%;
-      border-radius: 16px;
+      width: 80%;
+      border-radius: 10px;
       aspect-ratio: 1;
       object-fit: cover;
     }
 
     .connect-badge {
       position: absolute;
-      bottom: -18px;
-      left: -18px;
+      bottom: -10px;
+      left: -10px;
       background: var(--y);
-      padding: 20px 24px;
-      border-radius: 12px;
-      box-shadow: 0 16px 40px rgba(255, 214, 0, 0.4);
+      padding: 10px 12px;
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(255, 214, 0, 0.3);
     }
 
     .cb-num {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: 40px;
+      font-size: 24px;
       color: var(--bk);
       line-height: 1;
     }
 
     .cb-txt {
-      font-size: 11px;
+      font-size: 9px;
       font-weight: 700;
       color: rgba(0, 0, 0, 0.6);
       letter-spacing: 1px;
@@ -1537,7 +1554,7 @@
 
   <nav id="nav">
     <a href="index.html" class="nav-logo">
-      <div class="nl-box">QN</div><span class="nl-text">QUAD <em>N</em></span>
+      <img src="assets/logo.jpeg" alt="logo"><span class="nl-text">QUAD <em>N</em> ENTERPRISES</span>
     </a>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
@@ -1779,37 +1796,7 @@
         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.4!2d78.4867!3d17.4399!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb99daeaebd2c3%3A0xae93b78392bafbc2!2sAshok+Nagar%2C+Hyderabad%2C+Telangana!5e0!3m2!1sen!2sin!4v1234567890"
         allowfullscreen="" loading="lazy"></iframe>
     </div>
-    <div class="map-offices">
-      <div class="mo-card rv">
-        <div class="mo-flag"><i class="fas fa-map-marker-alt"></i></div>
-        <div class="mo-city">Hyderabad &mdash; Head Office</div>
-        <div class="mo-type"><i class="fas fa-building"></i> Headquarters</div>
-        <div class="mo-addr">1-10-16, Flat No. 502, Raja Ratnam Mansion,<br>Street No. 4, Ashok Nagar,<br>Hyderabad
-          &mdash; 500 020<br>Telangana, India</div>
-        <a href="https://maps.google.com" target="_blank" class="mo-cta">Get Directions &rarr;</a>
-      </div>
-      <div class="mo-card rv" style="transition-delay:.1s">
-        <div class="mo-flag"><i class="fas fa-phone-alt"></i></div>
-        <div class="mo-city">General Enquiries</div>
-        <div class="mo-type"><i class="fas fa-envelope"></i> Email &amp; Phone</div>
-        <div class="mo-addr">
-          Phone: <strong style="color:var(--wh)">+91 88861 88861</strong><br>
-          Email: <strong style="color:var(--wh)">info@quadnenterprises.com</strong><br>
-          Support: <strong style="color:var(--wh)">support@quadnenterprises.com</strong>
-        </div>
-        <a href="mailto:info@quadnenterprises.com" class="mo-cta">Email Us &rarr;</a>
-      </div>
-      <div class="mo-card rv" style="transition-delay:.2s">
-        <div class="mo-flag"><i class="fas fa-globe"></i></div>
-        <div class="mo-city">Online Presence</div>
-        <div class="mo-type"><i class="fas fa-globe"></i> Web &amp; Social</div>
-        <div class="mo-addr">
-          Web: <strong style="color:var(--wh)">www.quadnenterprises.com</strong><br><br>
-          Follow us on LinkedIn, Twitter, Facebook and YouTube for the latest news and updates.
-        </div>
-        <a href="http://www.quadnenterprises.com" target="_blank" class="mo-cta">Visit Website &rarr;</a>
-      </div>
-    </div>
+    
   </div>
 
   <!-- CONNECT / SOCIAL -->
@@ -1967,10 +1954,11 @@
         <h5>Company</h5>
         <ul class="ft-ul">
           <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
           <li><a href="team.html">Our Team</a></li>
           <li><a href="gallery.html">Gallery</a></li>
-          
-          <li><a href="contact.html">Careers</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
       <div class="ft-col">
@@ -2009,16 +1997,52 @@
     function toggleFaq(el) { const item = el.parentElement; const wasOpen = item.classList.contains('open'); document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open')); if (!wasOpen) item.classList.add('open'); }
     function submitForm() {
       const fname = document.getElementById('cf-fname').value.trim();
+      const lname = document.getElementById('cf-lname').value.trim();
       const email = document.getElementById('cf-email').value.trim();
+      const phone = document.getElementById('cf-phone').value.trim();
       const service = document.getElementById('cf-service').value;
       const msg = document.getElementById('cf-msg').value.trim();
       const consent = document.getElementById('cf-consent').checked;
-      if (!fname || !email || !service || !msg) {
+      // Basic required fields
+      if (!fname || !lname || !email || !service || !msg) {
         alert('Please fill in all required fields marked with *'); return;
+      }
+      // Email validation
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email)) {
+        alert('Please enter a valid email address.'); return;
+      }
+      // Phone validation (optional, but if filled must be valid)
+      if (phone && !/^\+?\d{10,15}$/.test(phone.replace(/\s+/g, ''))) {
+        alert('Please enter a valid phone number (10-15 digits, may start with +).'); return;
       }
       if (!consent) { alert('Please agree to the Privacy Policy to proceed.'); return; }
       document.getElementById('cf-form-area').style.display = 'none';
       document.getElementById('cf-success').style.display = 'block';
+      // Allow resubmission: add a button to return to form
+      if (!document.getElementById('cf-resubmit')) {
+        const btn = document.createElement('button');
+        btn.id = 'cf-resubmit';
+        btn.className = 'cf-submit';
+        btn.innerText = 'Submit Another Message';
+        btn.style.marginTop = '18px';
+        btn.onclick = function() {
+          // Reset all fields
+          document.getElementById('cf-fname').value = '';
+          document.getElementById('cf-lname').value = '';
+          document.getElementById('cf-email').value = '';
+          document.getElementById('cf-phone').value = '';
+          document.getElementById('cf-company').value = '';
+          document.getElementById('cf-service').selectedIndex = 0;
+          document.getElementById('cf-budget').selectedIndex = 0;
+          document.getElementById('cf-msg').value = '';
+          document.getElementById('cf-consent').checked = false;
+          document.getElementById('cf-success').style.display = 'none';
+          document.getElementById('cf-form-area').style.display = 'block';
+          btn.remove();
+        };
+        document.getElementById('cf-success').appendChild(btn);
+      }
     }
   </script>
 </body>
