@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Team | QUAD N Enterprises</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+   
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --y: #FFD600;
+      --yd: #F9A825;
+      --bk: #080808;
+      --dk: #111111;
+      --dk2: #181818;
+      --dk3: #222222;
+      --wh: #FFFFFF;
+      --gl: #F5F5F5;
+      --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bk);
+      color: var(--wh);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--dk);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--y);
+      border-radius: 3px;
+    }
+
+    #cur {
+      width: 10px;
+      height: 10px;
+      background: var(--y);
+      border-radius: 50%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      mix-blend-mode: difference;
+    }
+
+    #cur2 {
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid rgba(255, 214, 0, 0.5);
+      border-radius: 50%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: left .12s, top .12s;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      background: rgba(8, 8, 8, 0.92);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(255, 214, 0, 0.07);
+      transition: height .4s;
+    }
+
+    nav.shrink {
+      height: 60px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .nl-box {
+      width: 38px;
+      height: 38px;
+      background: var(--y);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      color: var(--bk);
+      transition: transform .3s;
+    }
+
+    .nl-box:hover {
+      transform: rotate(-6deg) scale(1.1);
+    }
+
+    .nl-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 3px;
+    }
+
+    .nl-text em {
+      color: var(--y);
+      font-style: normal;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-links a {
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.58);
+      padding: 8px 14px;
+      border-radius: 4px;
+      transition: color .3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--y);
+    }
+
+    .nav-cta-btn {
+      background: var(--y) !important;
+      color: var(--bk) !important;
+      font-weight: 700 !important;
+      padding: 9px 22px !important;
+      border-radius: 5px !important;
+    }
+
+    .hbg {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hbg span {
+      width: 24px;
+      height: 2px;
+      background: var(--wh);
+      border-radius: 2px;
+    }
+
+    /* HERO */
+    .page-hero {
+        margin-top: 76px;
+      min-height: 68vh;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background: var(--bk);
+      padding: 0 5% 80px;
+    }
+
+    .ph-bg {
+      position: absolute;
+      inset: 0;
+    }
+
+    .ph-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.12;
+    }
+
+    .ph-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, var(--bk) 0%, rgba(8, 8, 8, 0.4) 60%, transparent 100%);
+      z-index: 1;
+    }
+
+    .ph-grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255, 214, 0, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 214, 0, 0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    .ph-blob {
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(255, 214, 0, 0.1) 0%, transparent 65%);
+      top: -150px;
+      right: -120px;
+      animation: bf 10s ease-in-out infinite;
+    }
+
+    .ph-blob2 {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(255, 214, 0, 0.06) 0%, transparent 65%);
+      bottom: -100px;
+      left: 5%;
+      animation: bf 14s ease-in-out infinite reverse;
+    }
+
+    @keyframes bf {
+
+      0%,
+      100% {
+        transform: scale(1)
+      }
+
+      50% {
+        transform: scale(1.08) translateY(-20px)
+      }
+    }
+
+    .ph-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+    }
+
+    .ph-crumb {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.35);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .ph-crumb span {
+      color: var(--y);
+    }
+
+    .ph-crumb::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: rgba(255, 214, 0, 0.4);
+    }
+
+    .ph-h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(66px, 11vw, 130px);
+      line-height: 0.88;
+      opacity: 0;
+      animation: up .9s .2s forwards;
+      margin-top:60px;
+    }
+
+    .ph-h1 em {
+      color: var(--y);
+      font-style: normal;
+      display: block;
+    }
+
+    .ph-sub {
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.5);
+      max-width: 540px;
+      line-height: 1.7;
+      margin-top: 20px;
+      opacity: 0;
+      animation: up .9s .4s forwards;
+    }
+
+    @keyframes up {
+      from {
+        opacity: 0;
+        transform: translateY(28px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    /* TICKER */
+    .ticker {
+      background: var(--y);
+      padding: 14px 0;
+      overflow: hidden;
+    }
+
+    .t-track {
+      display: flex;
+      white-space: nowrap;
+      animation: tick 30s linear infinite;
+    }
+
+    .t-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0 36px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      letter-spacing: 3px;
+      color: var(--bk);
+    }
+
+    .t-dot {
+      width: 5px;
+      height: 5px;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    @keyframes tick {
+      0% {
+        transform: translateX(0)
+      }
+
+      100% {
+        transform: translateX(-50%)
+      }
+    }
+
+    /* SHARED */
+    .stag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--yd);
+      margin-bottom: 14px;
+    }
+
+    .stag::before {
+      content: '';
+      width: 28px;
+      height: 2px;
+      background: var(--yd);
+    }
+
+    .sh1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(42px, 6vw, 74px);
+      line-height: 0.93;
+      margin-bottom: 20px;
+    }
+
+    .rv {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity .7s var(--ease), transform .7s var(--ease);
+    }
+
+    .rv.on {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    section {
+      padding: 110px 5%;
+    }
+
+    /* ===== CULTURE INTRO ===== */
+    #culture {
+      background: var(--dk);
+      padding: 100px 5%;
+    }
+
+    .culture-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .culture-img-stack {
+      position: relative;
+    }
+
+    .ci-main {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      border-radius: 16px;
+    }
+
+    .ci-accent {
+      position: absolute;
+      bottom: -24px;
+      right: -24px;
+      width: 55%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 4px solid var(--bk);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .ci-badge {
+      position: absolute;
+      top: 32px;
+      left: -24px;
+      background: var(--y);
+      padding: 20px 24px;
+      border-radius: 12px;
+      box-shadow: 0 16px 40px rgba(255, 214, 0, 0.4);
+      text-align: center;
+    }
+
+    .ci-badge-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 44px;
+      color: var(--bk);
+      line-height: 1;
+    }
+
+    .ci-badge-txt {
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(0, 0, 0, 0.6);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .culture-text h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .culture-text h2 em {
+      color: var(--y);
+      font-style: italic;
+    }
+
+    .culture-text p {
+      font-size: 15.5px;
+      color: rgba(255, 255, 255, 0.52);
+      line-height: 1.85;
+      margin-bottom: 16px;
+    }
+
+    .culture-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .cpill {
+      padding: 9px 20px;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 214, 0, 0.25);
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 214, 0, 0.7);
+      transition: background .3s, color .3s;
+    }
+
+    .cpill:hover {
+      background: var(--y);
+      color: var(--bk);
+    }
+
+    /* ===== LEADERSHIP ===== */
+    #leadership {
+      background: var(--bk);
+    }
+
+    .lead-intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 60px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .lead-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .lc {
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--dk2);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: transform .45s var(--ease), border-color .3s, box-shadow .4s;
+      position: relative;
+    }
+
+    .lc:hover {
+      transform: translateY(-10px);
+      border-color: rgba(255, 214, 0, 0.4);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    .lc-img-w {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lc-img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      transition: transform .55s var(--ease);
+    }
+
+    .lc:hover .lc-img {
+      transform: scale(1.07);
+    }
+
+    .lc-soc {
+      position: absolute;
+      bottom: -56px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px;
+      background: var(--y);
+      transition: bottom .4s var(--ease);
+    }
+
+    .lc:hover .lc-soc {
+      bottom: 0;
+    }
+
+    .lc-si {
+      width: 32px;
+      height: 32px;
+      background: var(--bk);
+      color: var(--wh);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      transition: background .2s;
+    }
+
+    .lc-si:hover {
+      background: var(--dk2);
+    }
+
+    .lc-body {
+      padding: 24px;
+    }
+
+    .lc-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--wh);
+      margin-bottom: 4px;
+    }
+
+    .lc-role {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--y);
+      margin-bottom: 10px;
+    }
+
+    .lc-bio {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.42);
+      line-height: 1.65;
+    }
+
+    .lc-exp {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .lc-exp span {
+      color: var(--y);
+      font-weight: 700;
+    }
+
+    /* ===== DEPARTMENTS ===== */
+    #departments {
+      background: var(--gl);
+    }
+
+    .dept-intro {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .dept-intro h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(42px, 6vw, 70px);
+      color: var(--bk);
+      line-height: 0.93;
+      margin-bottom: 14px;
+    }
+
+    .dept-intro p {
+      font-size: 16px;
+      color: #666;
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    .dept-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 50px;
+    }
+
+    .dt-btn {
+      padding: 11px 26px;
+      border-radius: 50px;
+      border: 1.5px solid rgba(0, 0, 0, 0.12);
+      background: transparent;
+      color: rgba(0, 0, 0, 0.5);
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dt-btn:hover {
+      border-color: var(--yd);
+      color: var(--yd);
+    }
+
+    .dt-btn.active {
+      background: var(--bk);
+      border-color: var(--bk);
+      color: var(--wh);
+    }
+
+    .dept-panel {
+      display: none;
+    }
+
+    .dept-panel.active {
+      display: block;
+      animation: fadeIn .4s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .dept-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .dm-card {
+      background: var(--wh);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform .35s, box-shadow .35s, border-color .3s;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .dm-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.1);
+      border-color: var(--y);
+    }
+
+    .dm-img-w {
+      overflow: hidden;
+      height: 200px;
+    }
+
+    .dm-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s;
+    }
+
+    .dm-card:hover .dm-img {
+      transform: scale(1.07);
+    }
+
+    .dm-body {
+      padding: 20px;
+    }
+
+    .dm-dept {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--yd);
+      margin-bottom: 6px;
+    }
+
+    .dm-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--bk);
+      margin-bottom: 4px;
+    }
+
+    .dm-role {
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 10px;
+    }
+
+    .dm-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .dm-skill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: rgba(255, 214, 0, 0.12);
+      color: var(--yd);
+    }
+
+    /* ===== STATS ===== */
+    .ss {
+      background: var(--y);
+      padding: 80px 5%;
+    }
+
+    .ss-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .ssi {
+      text-align: center;
+      padding: 20px 10px;
+      border-right: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .ssi:last-child {
+      border-right: none;
+    }
+
+    .ssi-n {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 68px;
+      color: var(--bk);
+      line-height: 1;
+    }
+
+    .ssi-l {
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(0, 0, 0, 0.58);
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    /* ===== PERKS ===== */
+    #perks {
+      background: var(--dk);
+    }
+
+    .perks-intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: end;
+      margin-bottom: 60px;
+    }
+
+    .perks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .perk-card {
+      background: var(--dk2);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 14px;
+      padding: 34px;
+      transition: border-color .35s, transform .35s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .perk-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--y);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .4s var(--ease);
+    }
+
+    .perk-card:hover {
+      border-color: rgba(255, 214, 0, 0.3);
+      transform: translateY(-6px);
+    }
+
+    .perk-card:hover::after {
+      transform: scaleX(1);
+    }
+
+    .perk-icon {
+      font-size: 38px;
+      margin-bottom: 18px;
+    }
+
+    .perk-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--wh);
+      margin-bottom: 10px;
+    }
+
+    .perk-desc {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.46);
+      line-height: 1.7;
+    }
+
+    /* ===== VALUES STRIP ===== */
+    #values-strip {
+      background: var(--wh);
+      padding: 100px 5%;
+    }
+
+    .vs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .vs-img {
+      width: 100%;
+      border-radius: 16px;
+      aspect-ratio: 16/10;
+      object-fit: cover;
+    }
+
+    .vs-content h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(32px, 4vw, 48px);
+      color: var(--bk);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .vs-content h2 em {
+      color: var(--yd);
+      font-style: italic;
+    }
+
+    .vs-content p {
+      font-size: 15.5px;
+      color: #555;
+      line-height: 1.85;
+      margin-bottom: 28px;
+    }
+
+    .vs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .vl-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      border: 1.5px solid rgba(0, 0, 0, 0.07);
+      border-radius: 10px;
+      transition: border-color .3s, transform .3s;
+    }
+
+    .vl-item:hover {
+      border-color: var(--y);
+      transform: translateX(6px);
+    }
+
+    .vl-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--y);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .vl-text {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--bk);
+    }
+
+    /* ===== JOIN US CTA ===== */
+    #joinus {
+      background: var(--y);
+      padding: 110px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .ju-l h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(44px, 7vw, 84px);
+      color: var(--bk);
+      line-height: 0.9;
+    }
+
+    .ju-l p {
+      font-size: 17px;
+      color: rgba(0, 0, 0, 0.62);
+      margin-top: 16px;
+      max-width: 500px;
+      line-height: 1.6;
+    }
+
+    .btn-dk {
+      background: var(--bk);
+      color: var(--wh);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 18px 42px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform .2s, box-shadow .2s;
+      border: none;
+      cursor: pointer;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .btn-dk:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-bdr {
+      background: transparent;
+      color: rgba(0, 0, 0, 0.7);
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 16px 36px;
+      border-radius: 5px;
+      border: 1.5px solid rgba(0, 0, 0, 0.25);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all .3s;
+      cursor: pointer;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .btn-bdr:hover {
+      border-color: var(--bk);
+      color: var(--bk);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--bk);
+      padding: 80px 5% 36px;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .ft-g {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 54px;
+      margin-bottom: 54px;
+    }
+
+    .ft-bn {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px;
+      letter-spacing: 3px;
+    }
+
+    .ft-bn em {
+      color: var(--y);
+      font-style: normal;
+    }
+
+    .ft-tp {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.38);
+      line-height: 1.7;
+      margin: 14px 0 22px;
+      max-width: 300px;
+    }
+
+    .ft-soc-w {
+      display: flex;
+      gap: 10px;
+    }
+
+    .ft-s {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.48);
+      transition: all .3s;
+    }
+
+    .ft-s:hover {
+      background: var(--y);
+      color: var(--bk);
+      border-color: var(--y);
+    }
+
+    .ft-col h5 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 18px;
+    }
+
+    .ft-ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .ft-ul li a {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.38);
+      transition: color .3s;
+    }
+
+    .ft-ul li a:hover {
+      color: var(--y);
+    }
+
+    .ft-bot {
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .ft-copy {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.24);
+    }
+
+    .ft-copy span {
+      color: var(--y);
+    }
+
+    /* MOBILE DRAWER */
+    .mob-drw {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 76%;
+      max-width: 300px;
+      height: 100vh;
+      background: var(--dk2);
+      z-index: 2000;
+      padding: 24px 30px 40px;
+      transition: right .4s;
+      border-left: 1px solid rgba(255, 214, 0, 0.09);
+    }
+
+    .mob-drw.open {
+      right: 0;
+    }
+
+    .mob-drw ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mob-drw ul a {
+      display: block;
+      padding: 12px 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.68);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      transition: color .3s;
+    }
+
+    .mob-drw ul a:hover {
+      color: var(--y);
+    }
+
+    .mob-cta {
+      display: block;
+      margin-top: 28px;
+      text-align: center;
+      background: var(--y);
+      color: var(--bk);
+      font-weight: 800;
+      padding: 14px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .mob-ov {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 1999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .4s;
+    }
+
+    .mob-ov.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    @media(max-width:1200px) {
+      .lead-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .dept-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media(max-width:1024px) {
+      .culture-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+
+      .lead-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .perks-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .perks-intro {
+        grid-template-columns: 1fr;
+      }
+
+      .vs-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dept-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .ss-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .ft-g {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+      }
+
+      #joinus {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media(max-width:826px){
+       .nav-links {
+        display: none;
+      }
+
+      .hbg {
+        display: flex;
+      }
+    }
+    @media(max-width:768px) {
+     
+
+      body {
+        cursor: auto;
+      }
+
+      #cur,
+      #cur2 {
+        display: none;
+      }
+
+      .lead-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .dept-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .perks-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ci-accent {
+        display: none;
+      }
+
+      .ft-g {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      section {
+        padding: 80px 5%;
+      }
+    }
+
+    @media(max-width:480px) {
+      .lead-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dept-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="cur"></div>
+  <div id="cur2"></div>
+  <div class="mob-ov" id="mOv" onclick="cM()"></div>
+  <div class="mob-drw" id="mDrw">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+          <button onclick="cM()" style="background:none;border:none;font-size:2rem;color:#fff;cursor:pointer;line-height:1;">&times;</button>
+        </div>
+    <ul>
+      <li><a href="index.html" onclick="cM()">Home</a></li>
+      <li><a href="about.html" onclick="cM()">About Us</a></li>
+      <li><a href="services.html" onclick="cM()">Services</a></li>
+      <li><a href="products.html" onclick="cM()">Products</a></li>
+      <li><a href="team.html" onclick="cM()">Our Team</a></li>
+      <li><a href="gallery.html" onclick="cM()">Gallery</a></li>
+      
+    </ul>
+    <a href="contact.html" class="mob-cta" onclick="cM()">Contact Us &rarr;</a>
+  </div>
+
+  <nav id="nav">
+    <a href="index.html" class="nav-logo">
+      <div class="nl-box">QN</div><span class="nl-text">QUAD <em>N</em></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="team.html" class="active">Team</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      
+      <li><a href="contact.html" class="nav-cta-btn">Contact Us</a></li>
+    </ul>
+    <div class="hbg" id="hbg" onclick="oM()"><span></span><span></span><span></span></div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="page-hero">
+    <div class="ph-bg"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600&q=80"
+        alt="Our Team"></div>
+    <div class="ph-grid"></div>
+    <div class="ph-blob"></div>
+    <div class="ph-blob2"></div>
+    <div class="ph-content">
+      
+      <h1 class="ph-h1">Meet<br><em>The Team</em></h1>
+      <p class="ph-sub">The passionate, skilled, and driven people behind every QUAD N success story &mdash; united by
+        expertise, purpose, and a genuine desire to make technology work better for our clients.</p>
+    </div>
+  </div>
+    <footer>
+      <div class="ft-soc-w">
+        <a href="https://x.com/" target="_blank" class="ft-s"><i class="fa-solid fa-x"></i></a>
+      </div>
+    </footer>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="t-track">
+      <span class="t-item"><span class="t-dot"></span>LEADERSHIP</span>
+      <span class="t-item"><span class="t-dot"></span>ENGINEERING</span>
+      <span class="t-item"><span class="t-dot"></span>CLOUD EXPERTS</span>
+      <span class="t-item"><span class="t-dot"></span>SECURITY SPECIALISTS</span>
+      <span class="t-item"><span class="t-dot"></span>FACILITY TEAM</span>
+      <span class="t-item"><span class="t-dot"></span>SALES &amp; SUPPORT</span>
+      <span class="t-item"><span class="t-dot"></span>PROJECT MANAGERS</span>
+      <span class="t-item"><span class="t-dot"></span>80+ PROFESSIONALS</span>
+      <span class="t-item"><span class="t-dot"></span>LEADERSHIP</span>
+      <span class="t-item"><span class="t-dot"></span>ENGINEERING</span>
+      <span class="t-item"><span class="t-dot"></span>CLOUD EXPERTS</span>
+      <span class="t-item"><span class="t-dot"></span>SECURITY SPECIALISTS</span>
+      <span class="t-item"><span class="t-dot"></span>FACILITY TEAM</span>
+      <span class="t-item"><span class="t-dot"></span>SALES &amp; SUPPORT</span>
+      <span class="t-item"><span class="t-dot"></span>PROJECT MANAGERS</span>
+      <span class="t-item"><span class="t-dot"></span>80+ PROFESSIONALS</span>
+    </div>
+  </div>
+
+  <!-- CULTURE INTRO -->
+  <section id="culture">
+    <div class="culture-grid">
+      <div class="culture-img-stack rv">
+        <img class="ci-main" src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=800&q=80"
+          alt="Team culture">
+        <img class="ci-accent" src="https://images.unsplash.com/photo-1543269664-56d93c1b41a6?w=500&q=80"
+          alt="Team work">
+        <div class="ci-badge">
+          <div class="ci-badge-num">80+</div>
+          <div class="ci-badge-txt">Team Members</div>
+        </div>
+      </div>
+      <div class="culture-text rv" style="transition-delay:.2s">
+        <div class="stag" style="color:var(--y)">Our People</div>
+        <h2>More Than Colleagues &mdash;<br><em>A Family</em></h2>
+        <p>At QUAD N, we believe the quality of our people directly determines the quality of our work. That&rsquo;s why
+          we invest heavily in attracting, developing, and retaining the best talent in IT infrastructure and facility
+          management.</p>
+        <p>Our team is a diverse blend of seasoned professionals and energetic newcomers, all united by a shared passion
+          for solving complex challenges and delivering outcomes that genuinely matter to clients. We cultivate an
+          environment where ideas are celebrated, growth is constant, and every individual&rsquo;s contribution is
+          recognised.</p>
+        <div class="culture-pills">
+          <span class="cpill"><i class="fas fa-users"></i> Culture First</span>
+          <span class="cpill"><i class="fas fa-graduation-cap"></i> Continuous Learning</span>
+          <span class="cpill"><i class="fas fa-shield-alt"></i> Integrity</span>
+          <span class="cpill"><i class="fas fa-award"></i> Excellence</span>
+          <span class="cpill"><i class="fas fa-hands-helping"></i> Collaboration</span>
+          <span class="cpill"><i class="fas fa-chart-line"></i> Growth Mindset</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP -->
+  <section id="leadership">
+    <div class="lead-intro">
+      <div>
+        <div class="stag" style="color:var(--y)">The Top Floor</div>
+        <h2 class="sh1">Leadership <em style="color:var(--y)">Team</em></h2>
+      </div>
+      <p style="font-size:15px;color:rgba(255,255,255,0.42);max-width:380px;line-height:1.7;text-align:right">Visionary
+        leaders who set the strategic direction, inspire the team, and build lasting relationships with every client we
+        serve.</p>
+    </div>
+    <div class="lead-grid">
+      <div class="lc rv">
+        <div class="lc-img-w">
+          <img class="lc-img" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=80" alt="CEO">
+          <div class="lc-soc"><a href="#" class="lc-si">in</a><a href="#" class="lc-si">tw</a><a href="#"
+              class="lc-si">@</a></div>
+        </div>
+        <div class="lc-body">
+          <div class="lc-name">Rajesh Nair</div>
+          <div class="lc-role">Founder &amp; CEO</div>
+          <p class="lc-bio">20+ years shaping enterprise IT strategy. Rajesh founded QUAD N with a vision to become
+            Hyderabad&rsquo;s most trusted technology partner.</p>
+          <div class="lc-exp">Experience: <span>20+ Years</span></div>
+        </div>
+      </div>
+      <div class="lc rv" style="transition-delay:.1s">
+        <div class="lc-img-w">
+          <img class="lc-img" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80" alt="CTO">
+          <div class="lc-soc"><a href="#" class="lc-si">in</a><a href="#" class="lc-si">tw</a><a href="#"
+              class="lc-si">@</a></div>
+        </div>
+        <div class="lc-body">
+          <div class="lc-name">Priya Sharma</div>
+          <div class="lc-role">Chief Technology Officer</div>
+          <p class="lc-bio">Cloud architect and certified security specialist. Priya drives QUAD N&rsquo;s technical
+            strategy and leads engineering excellence across all service lines.</p>
+          <div class="lc-exp">Experience: <span>16 Years</span></div>
+        </div>
+      </div>
+      <div class="lc rv" style="transition-delay:.2s">
+        <div class="lc-img-w">
+          <img class="lc-img" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&q=80" alt="COO">
+          <div class="lc-soc"><a href="#" class="lc-si">in</a><a href="#" class="lc-si">tw</a><a href="#"
+              class="lc-si">@</a></div>
+        </div>
+        <div class="lc-body">
+          <div class="lc-name">Arjun Mehta</div>
+          <div class="lc-role">Chief Operations Officer</div>
+          <p class="lc-bio">Operational perfectionist with a track record of zero-delay project delivery. Arjun ensures
+            every client engagement runs smoothly from kickoff to handover.</p>
+          <div class="lc-exp">Experience: <span>14 Years</span></div>
+        </div>
+      </div>
+      <div class="lc rv" style="transition-delay:.3s">
+        <div class="lc-img-w">
+          <img class="lc-img" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=600&q=80" alt="CSM">
+          <div class="lc-soc"><a href="#" class="lc-si">in</a><a href="#" class="lc-si">tw</a><a href="#"
+              class="lc-si">@</a></div>
+        </div>
+        <div class="lc-body">
+          <div class="lc-name">Sneha Kulkarni</div>
+          <div class="lc-role">Head of Client Success</div>
+          <p class="lc-bio">Sneha is the bridge between QUAD N and every client. Her team ensures relationships deliver
+            lasting, measurable value well beyond project completion.</p>
+          <div class="lc-exp">Experience: <span>12 Years</span></div>
+        </div>
+      </div>
+      <div class="lc rv" style="transition-delay:.1s">
+        <div class="lc-img-w">
+          <img class="lc-img" src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=600&q=80" alt="CFO">
+          <div class="lc-soc"><a href="#" class="lc-si">in</a><a href="#" class="lc-si">tw</a><a href="#"
+              class="lc-si">@</a></div>
+        </div>
+        <div class="lc-body">
+          <div class="lc-name">Vikram Bose</div>
+          <div class="lc-role">Chief Financial Officer</div>
+          <p class="lc-bio">Seasoned CFO with deep expertise in technology sector finance, procurement strategy, and
+            vendor contract negotiations at enterprise scale.</p>
+          <div class="lc-exp">Experience: <span>18 Years</span></div>
+        </div>
+      </div>
+      <div class="lc rv" style="transition-delay:.2s">
+        <div class="lc-img-w">
+          <img class="lc-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80"
+            alt="VP Sales">
+          <div class="lc-soc"><a href="#" class="lc-si">in</a><a href="#" class="lc-si">tw</a><a href="#"
+              class="lc-si">@</a></div>
+        </div>
+        <div class="lc-body">
+          <div class="lc-name">Kiran Reddy</div>
+          <div class="lc-role">VP &mdash; Sales &amp; Partnerships</div>
+          <p class="lc-bio">Builder of long-term client relationships and strategic alliances. Kiran has been
+            instrumental in growing QUAD N&rsquo;s enterprise client base to 200+.</p>
+          <div class="lc-exp">Experience: <span>13 Years</span></div>
+        </div>
+      </div>
+      <div class="lc rv" style="transition-delay:.3s">
+        <div class="lc-img-w">
+          <img class="lc-img" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&q=80"
+            alt="Facility Head">
+          <div class="lc-soc"><a href="#" class="lc-si">in</a><a href="#" class="lc-si">tw</a><a href="#"
+              class="lc-si">@</a></div>
+        </div>
+        <div class="lc-body">
+          <div class="lc-name">Ananya Rao</div>
+          <div class="lc-role">Head of Facility Management</div>
+          <p class="lc-bio">Ananya leads QUAD N&rsquo;s facility management division with exceptional operational
+            discipline, managing 150+ active sites across multiple industries.</p>
+          <div class="lc-exp">Experience: <span>11 Years</span></div>
+        </div>
+      </div>
+      <div class="lc rv" style="transition-delay:.4s">
+        <div class="lc-img-w">
+          <img class="lc-img" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&q=80" alt="PM">
+          <div class="lc-soc"><a href="#" class="lc-si">in</a><a href="#" class="lc-si">tw</a><a href="#"
+              class="lc-si">@</a></div>
+        </div>
+        <div class="lc-body">
+          <div class="lc-name">Suresh Patel</div>
+          <div class="lc-role">Head of Project Delivery</div>
+          <p class="lc-bio">PMP-certified delivery head with a 100% on-time project record in 2024. Suresh champions
+            structured delivery methodology and quality assurance.</p>
+          <div class="lc-exp">Experience: <span>15 Years</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPARTMENTS -->
+  <section id="departments">
+    <div class="dept-intro rv">
+      <div class="stag" style="justify-content:center;">Department Teams</div>
+      <h2>Meet the <em style="color:var(--yd);font-style:normal">Specialists</em></h2>
+      <p>Our departments are staffed with certified professionals who live and breathe their respective domains every
+        single day.</p>
+    </div>
+    <div class="dept-tabs rv" style="transition-delay:.1s">
+      <button class="dt-btn active" onclick="switchDept('infra',this)"><i class="fas fa-server"></i> IT Infrastructure</button>
+      <button class="dt-btn" onclick="switchDept('cloud',this)"><i class="fas fa-cloud"></i> Cloud &amp; Security</button>
+      <button class="dt-btn" onclick="switchDept('facility',this)"><i class="fas fa-building"></i> Facility</button>
+      <button class="dt-btn" onclick="switchDept('support',this)"><i class="fas fa-headset"></i> Support &amp; Sales</button>
+    </div>
+
+    <!-- IT INFRASTRUCTURE -->
+    <div class="dept-panel active" id="dept-infra">
+      <div class="dept-grid">
+        <div class="dm-card rv">
+          <div class="dm-img-w"><img class="dm-img"
+              src="https://images.unsplash.com/photo-1584824486509-112e4181ff6b?w=500&q=80" alt=""></div>
+          <div class="dm-body">
+            <div class="dm-dept">IT Infrastructure</div>
+            <div class="dm-name">Rahul Verma</div>
+            <div class="dm-role">Senior Network Engineer</div>
+            <div class="dm-skills"><span class="dm-skill">Cisco CCNP</span><span class="dm-skill">SD-WAN</span><span
+                class="dm-skill">BGP</span></div>
+          </div>
+        </div>
+        <div class="dm-card rv" style="transition-delay:.08s">
+          <div class="dm-img-w"><img class="dm-img"
+              src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=500&q=80" alt=""></div>
+          <div class="dm-body">
+            <div class="dm-dept">IT Infrastructure</div>
+            <div class="dm-name">Divya Menon</div>
+            <div class="dm-role">Server Infrastructure Lead</div>
+            <div class="dm-skills"><span class="dm-skill">Dell EMC</span><span class="dm-skill">VMware</span><span
+                class="dm-skill">HPE</span></div>
+          </div>
+        </div>
+        <div class="dm-card rv" style="transition-delay:.16s">
+          <div class="dm-img-w"><img class="dm-img"
+              src="https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=500&q=80" alt=""></div>
+          <div class="dm-body">
+            <div class="dm-dept">IT Infrastructure</div>
+            <div class="dm-name">Manoj Kumar</div>
+            <div class="dm-role">Storage &amp; Backup Engineer</div>
+            <div class="dm-skills"><span class="dm-skill">NetApp</span><span class="dm-skill">Veeam</span><span
+                class="dm-skill">SAN</span></div>
+          </div>
+        </div>
+        <div class="dm-card rv" style="transition-delay:.24s">
+          <div class="dm-img-w"><img class="dm-img"
+              src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=500&q=80" alt=""></div>
+          <div class="dm-body">
+            <div class="dm-dept">IT Infrastructure</div>
+            <div class="dm-name">Pooja Iyer</div>
+            <div class="dm-role">Data Centre Specialist</div>
+            <div class="dm-skills"><span class="dm-skill">DCIM</span><span class="dm-skill">Structured
+                Cabling</span><span class="dm-skill">Cooling</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CLOUD & SECURITY -->
+    <div class="dept-panel" id="dept-cloud">
+      <div class="dept-grid">
+        <div class="dm-card rv">
+          <div class="dm-img-w"><img class="dm-img"
+              src="https://images.unsplash.com/photo-1551836022-4c4c79ecde51?w=500&q=80" alt=""></div>
+          <div class="dm-body">
+            <div class="dm-dept">Cloud &amp; Security</div>
+            <div class="dm-name">Aditya Shah</div>
+            <div class="dm-role">Cloud Solutions Architect</div>
+            <div class="dm-skills"><span class="dm-skill">AWS SAA</span><span class="dm-skill">Azure</span><span
+                class="dm-skill">Terraform</span></div>
+          </div>
+        </div>
+        <div class="dm-card rv" style="transition-delay:.08s">
+          <div class="dm-img-w"><img class="dm-img"
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&q=80" alt=""></div>
+          <div class="dm-body">
+            <div class="dm-dept">Cloud &amp; Security</div>
+            <div class="dm-name">Kavitha Nair</div>
+            <div class="dm-role">Cybersecurity Lead</div>
+            <div class="dm-skills"><span class="dm-skill">CISSP</span><span class="dm-skill">SOC</span><span
+                class="dm-skill">Zero Trust</span></div>
+          </div>
+        </div>
+        <div class="dm-card rv" style="transition-delay:.16s">
+          <div class="dm-img-w"><img class="dm-img"
+              src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&q=80" alt=""></div>
+          <div class="dm-body">
+            <div class="dm-dept">Cloud &amp; Security</div>
+            <div class="dm-name">Ravi Teja</div>
+            <div class="dm-role">DevSecOps Engineer</div>
+            <div class="dm-skills"><span class="dm-skill">Kubernetes</span><span class="dm-skill">CI/CD</span><span
+                class="dm-skill">SIEM</span></div>
+          </div>
+        </div>
+        <div class="dm-card rv" style="transition-delay:.24s">
+          <div class="dm-img-w"><img class="dm-img"
+              src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=500&q=80" alt=""></div>
+          <div class="dm-body">
+            <div class="dm-dept">Cloud &amp; Security</div>
+            <div class="dm-name">Meera Krishnan</div>
+            <div class="dm-role">Cloud FinOps Analyst</div>
+            <div class="dm-skills"><span class="dm-skill">FinOps</span><span class="dm-skill">Cost
+                Optimisation</span><span class="dm-skill">GCP</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FACILITY -->
+    <div class="dept-panel" id="dept-facility">
+      <div class="dept-grid">
+        <div class="dm-card rv">
+          <div class="dm-img-w"><img class="dm-img"
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=80" alt=""></div>
+          <div class="dm-body">
+            <div class="dm-dept">Facility Management</div>
+            <div class="dm-name">Santosh Reddy</div>
+            <div class="dm-role">Senior Facility Manager</div>
+            <div class="dm-skills"><span class="dm-skill">BMS</span><span class="dm-skill">PPM</span><span
+                class="dm-skill">HVAC</span></div>
+          </div>
+        </div>
+        <div class="dm-card rv" style="transition-delay:.08s">
+          <div class="dm-img-w"><img class="dm-img"
+              src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500&q=80" alt=""></div>
+          <div class="dm-body">
+            <div class="dm-dept">Facility Management</div>
+            <div class="dm-name">Lakshmi Devi</div>
+            <div class="dm-role">Housekeeping &amp; Hygiene Lead</div>
+            <div class="dm-skills"><span class="dm-skill">ISO 9001</span><span class="dm-skill">Hygiene
+                Audit</span><span class="dm-skill">Training</span></div>
+          </div>
+        </div>
+        <div class="dm-card rv" style="transition-delay:.16s">
+          <div class="dm-img-w"><img class="dm-img"
+              src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=500&q=80" alt=""></div>
+          <div class="dm-body">
+            <div class="dm-dept">Facility Management</div>
+            <div class="dm-name">Naveen Goud</div>
+            <div class="dm-role">Security Operations Supervisor</div>
+            <div class="dm-skills"><span class="dm-skill">CCTV</span><span class="dm-skill">Access Control</span><span
+                class="dm-skill">PSARA</span></div>
+          </div>
+        </div>
+        <div class="dm-card rv" style="transition-delay:.24s">
+          <div class="dm-img-w"><img class="dm-img"
+              src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=500&q=80" alt=""></div>
+          <div class="dm-body">
+            <div class="dm-dept">Facility Management</div>
+            <div class="dm-name">Chandra Sekhar</div>
+            <div class="dm-role">Energy &amp; Utilities Manager</div>
+            <div class="dm-skills"><span class="dm-skill">EMS</span><span class="dm-skill">ISO 50001</span><span
+                class="dm-skill">BAS</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUPPORT & SALES -->
+    <div class="dept-panel" id="dept-support">
+      <div class="dept-grid">
+        <div class="dm-card rv">
+          <div class="dm-img-w"><img class="dm-img"
+              src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500&q=80" alt=""></div>
+          <div class="dm-body">
+            <div class="dm-dept">Support &amp; Sales</div>
+            <div class="dm-name">Siddharth Joshi</div>
+            <div class="dm-role">Senior Account Manager</div>
+            <div class="dm-skills"><span class="dm-skill">Enterprise Sales</span><span class="dm-skill">CRM</span><span
+                class="dm-skill">Proposal Writing</span></div>
+          </div>
+        </div>
+        <div class="dm-card rv" style="transition-delay:.08s">
+          <div class="dm-img-w"><img class="dm-img"
+              src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=500&q=80" alt=""></div>
+          <div class="dm-body">
+            <div class="dm-dept">Support &amp; Sales</div>
+            <div class="dm-name">Nidhi Verma</div>
+            <div class="dm-role">L2 Support Engineer</div>
+            <div class="dm-skills"><span class="dm-skill">ITIL v4</span><span class="dm-skill">ServiceNow</span><span
+                class="dm-skill">Networking</span></div>
+          </div>
+        </div>
+        <div class="dm-card rv" style="transition-delay:.16s">
+          <div class="dm-img-w"><img class="dm-img"
+              src="https://images.unsplash.com/photo-1584824486509-112e4181ff6b?w=500&q=80" alt=""></div>
+          <div class="dm-body">
+            <div class="dm-dept">Support &amp; Sales</div>
+            <div class="dm-name">Abhishek Rao</div>
+            <div class="dm-role">Pre-Sales Solutions Consultant</div>
+            <div class="dm-skills"><span class="dm-skill">Solution Design</span><span class="dm-skill">RFP</span><span
+                class="dm-skill">BoQ</span></div>
+          </div>
+        </div>
+        <div class="dm-card rv" style="transition-delay:.24s">
+          <div class="dm-img-w"><img class="dm-img"
+              src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=500&q=80" alt=""></div>
+          <div class="dm-body">
+            <div class="dm-dept">Support &amp; Sales</div>
+            <div class="dm-name">Ritu Sharma</div>
+            <div class="dm-role">Customer Success Manager</div>
+            <div class="dm-skills"><span class="dm-skill">NPS</span><span class="dm-skill">SLA Management</span><span
+                class="dm-skill">Upsell</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="ss">
+    <div class="ss-row">
+      <div class="ssi rv">
+        <div class="ssi-n">80<span style="font-size:.45em">+</span></div>
+        <div class="ssi-l">Team Members</div>
+      </div>
+      <div class="ssi rv" style="transition-delay:.1s">
+        <div class="ssi-n">50<span style="font-size:.45em">+</span></div>
+        <div class="ssi-l">Certifications Held</div>
+      </div>
+      <div class="ssi rv" style="transition-delay:.2s">
+        <div class="ssi-n" data-count="15">0</div>
+        <div class="ssi-l">Avg. Years Experience</div>
+      </div>
+      <div class="ssi rv" style="transition-delay:.3s">
+        <div class="ssi-n">6</div>
+        <div class="ssi-l">Core Departments</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERKS -->
+  <section id="perks">
+    <div class="perks-intro">
+      <div class="rv">
+        <div class="stag" style="color:var(--y)">Why Work Here</div>
+        <h2 class="sh1">Life at <em style="color:var(--y)">QUAD N</em></h2>
+      </div>
+      <p class="rv" style="color:rgba(255,255,255,0.48);font-size:16px;line-height:1.8;transition-delay:.15s">We believe
+        happy, empowered people build the best solutions. Here&rsquo;s what makes QUAD N a place where careers genuinely
+        flourish.</p>
+    </div>
+    <div class="perks-grid">
+      <div class="perk-card rv">
+        <div class="perk-icon"><i class="fas fa-graduation-cap"></i></div>
+        <div class="perk-title">Continuous Learning</div>
+        <p class="perk-desc">Sponsored certifications, vendor training programmes, in-house workshops, and access to
+          premium online learning platforms &mdash; all fully funded.</p>
+      </div>
+      <div class="perk-card rv" style="transition-delay:.08s">
+        <div class="perk-icon"><i class="fas fa-briefcase"></i></div>
+        <div class="perk-title">Career Growth</div>
+        <p class="perk-desc">Defined career progression paths with regular performance reviews, transparent promotion
+          criteria, and internal mobility opportunities across departments.</p>
+      </div>
+      <div class="perk-card rv" style="transition-delay:.16s">
+        <div class="perk-icon"><i class="fas fa-laptop"></i></div>
+        <div class="perk-title">Flexible Work</div>
+        <p class="perk-desc">Hybrid work models, flexible timings for select roles, and a culture that values outcomes
+          over clock-watching &mdash; trust is central to how we work.</p>
+      </div>
+      <div class="perk-card rv" style="transition-delay:.08s">
+        <div class="perk-icon"><i class="fas fa-heartbeat"></i></div>
+        <div class="perk-title">Health &amp; Wellness</div>
+        <p class="perk-desc">Comprehensive health insurance for employees and dependents, annual wellness allowance, and
+          mental health support resources always available.</p>
+      </div>
+      <div class="perk-card rv" style="transition-delay:.16s">
+        <div class="perk-icon"><i class="fas fa-award"></i></div>
+        <div class="perk-title">Recognition Culture</div>
+        <p class="perk-desc">Monthly star performer awards, peer recognition programmes, and quarterly celebrations
+          ensure every contribution gets the appreciation it deserves.</p>
+      </div>
+      <div class="perk-card rv" style="transition-delay:.24s">
+        <div class="perk-icon"><i class="fas fa-users"></i></div>
+        <div class="perk-title">Team First</div>
+        <p class="perk-desc">Regular team outings, annual retreats, sports events, and a culture where collaboration is
+          default &mdash; at QUAD N, nobody succeeds alone.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section id="values-strip">
+    <div class="vs-grid">
+      <div class="rv">
+        <img class="vs-img" src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=900&q=80"
+          alt="Team values">
+      </div>
+      <div class="vs-content rv" style="transition-delay:.2s">
+        <div class="stag">What Drives Us</div>
+        <h2>The Values That<br><em>Bind Our Team</em></h2>
+        <p>Every QUAD N team member joins knowing what we stand for. These values aren&rsquo;t posters on a wall &mdash;
+          they are the daily lived experience of being part of this team.</p>
+        <div class="vs-list">
+          <div class="vl-item">
+            <div class="vl-dot"></div>
+            <div class="vl-text">We treat every client&rsquo;s problem as our own challenge to solve</div>
+          </div>
+          <div class="vl-item">
+            <div class="vl-dot"></div>
+            <div class="vl-text">We communicate openly &mdash; even when the news is difficult</div>
+          </div>
+          <div class="vl-item">
+            <div class="vl-dot"></div>
+            <div class="vl-text">We celebrate wins together and learn from setbacks as a team</div>
+          </div>
+          <div class="vl-item">
+            <div class="vl-dot"></div>
+            <div class="vl-text">We never stop learning &mdash; curiosity is non-negotiable here</div>
+          </div>
+          <div class="vl-item">
+            <div class="vl-dot"></div>
+            <div class="vl-text">We hold ourselves to a higher standard than the client expects</div>
+          </div>
+          <div class="vl-item">
+            <div class="vl-dot"></div>
+            <div class="vl-text">We respect every person &mdash; regardless of role, rank, or background</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOIN US CTA -->
+  <div id="joinus">
+    <div class="ju-l rv">
+      <h2>Want to Join<br>Our Team?</h2>
+      <p>We&rsquo;re always looking for talented, driven professionals who share our passion for technology and client
+        excellence. Check out open roles or send us your profile.</p>
+    </div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;" class="rv">
+      <a href="contact.html" class="btn-dk">Apply Now &rarr;</a>
+      <a href="about.html" class="btn-bdr">Learn About Us</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="ft-g">
+      <div>
+        <div class="ft-bn">QUAD <em>N</em> ENTERPRISES</div>
+        <p class="ft-tp">Your trusted partner in IT infrastructure and facility management excellence, delivering
+          innovative solutions that power business growth across diverse industries.</p>
+        <div class="ft-soc-w"><a href="#" class="ft-s"><i class="fab fa-linkedin-in"></i></a><a href="#" class="ft-s"><i class="fa-solid fa-x"></i></a><a href="#" class="ft-s"><i class="fab fa-facebook-f"></i></a><a href="#" class="ft-s"><i class="fab fa-youtube"></i></a></div>
+      </div>
+      <div class="ft-col">
+        <h5>Services</h5>
+        <ul class="ft-ul">
+          <li><a href="services.html">IT Infrastructure</a></li>
+          <li><a href="services.html">Cloud Solutions</a></li>
+          <li><a href="services.html">Network Security</a></li>
+          <li><a href="services.html">Facility Management</a></li>
+          <li><a href="services.html">Consulting</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h5>Company</h5>
+        <ul class="ft-ul">
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="team.html">Our Team</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          
+          <li><a href="contact.html">Careers</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h5>Contact</h5>
+        <ul class="ft-ul">
+          <li><a href="tel:+918886188861">+91 88861 88861</a></li>
+          <li><a href="mailto:info@quadnenterprises.com">info@quadnenterprises.com</a></li>
+          <li><a href="#">Ashok Nagar, Hyderabad</a></li>
+          <li><a href="#">500 020, Telangana, India</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <span class="ft-copy">Copyright © 2026 All rights reserved. Designed by <span>Saanvika Software Solutions</span></span>
+      <span class="ft-copy">Privacy Policy · Terms of Service</span>
+    </div>
+  </footer>
+
+  <script>
+    const cur = document.getElementById('cur'), cur2 = document.getElementById('cur2');
+    document.addEventListener('mousemove', e => { cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px'; cur2.style.left = e.clientX + 'px'; cur2.style.top = e.clientY + 'px'; });
+    window.addEventListener('scroll', () => document.getElementById('nav').classList.toggle('shrink', scrollY > 60));
+    function oM() { document.getElementById('mDrw').classList.add('open'); document.getElementById('mOv').classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function cM() { document.getElementById('mDrw').classList.remove('open'); document.getElementById('mOv').classList.remove('open'); document.body.style.overflow = ''; }
+    // Close sidebar on resize if width > 826px
+    window.addEventListener('resize', function() {
+      if (window.innerWidth > 826) {
+        cM();
+      }
+    });
+    const io = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) x.target.classList.add('on'); }), { threshold: 0.08 });
+    document.querySelectorAll('.rv').forEach(el => io.observe(el));
+    function runCount(el) { const t = parseInt(el.dataset.count); if (!t) return; let n = 0, s = t / 55; const iv = setInterval(() => { n = Math.min(n + s, t); el.textContent = Math.floor(n) + '+'; if (n >= t) clearInterval(iv); }, 20); }
+    const cio = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) { runCount(x.target); cio.unobserve(x.target); } }));
+    document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
+    function switchDept(id, btn) {
+      document.querySelectorAll('.dept-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.dt-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('dept-' + id).classList.add('active');
+      btn.classList.add('active');
+      document.querySelectorAll('#dept-' + id + ' .rv').forEach((el, i) => {
+        el.classList.remove('on');
+        setTimeout(() => el.classList.add('on'), i * 60);
+      });
+    }
+  </script>
+</body>
+
+</html>

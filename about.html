@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | QUAD N Enterprises</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --y: #FFD600;
+      --yd: #F9A825;
+      --bk: #080808;
+      --dk: #111111;
+      --dk2: #181818;
+      --wh: #FFFFFF;
+      --gl: #F5F5F5;
+      --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bk);
+      color: var(--wh);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--dk);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--y);
+      border-radius: 3px;
+    }
+
+    #cur {
+      width: 10px;
+      height: 10px;
+      background: var(--y);
+      border-radius: 50%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      mix-blend-mode: difference;
+    }
+
+    #cur2 {
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid rgba(255, 214, 0, 0.5);
+      border-radius: 50%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: left .12s, top .12s;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      background: rgba(8, 8, 8, 0.92);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(255, 214, 0, 0.07);
+      transition: height .4s;
+    }
+
+    nav.shrink {
+      height: 60px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .nl-box {
+      width: 38px;
+      height: 38px;
+      background: var(--y);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      color: var(--bk);
+      transition: transform .3s;
+    }
+
+    .nl-box:hover {
+      transform: rotate(-6deg) scale(1.1);
+    }
+
+    .nl-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 3px;
+      color: var(--wh);
+    }
+
+    .nl-text em {
+      color: var(--y);
+      font-style: normal;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-links a {
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.58);
+      padding: 8px 14px;
+      border-radius: 4px;
+      transition: color .3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--y);
+    }
+
+    .nav-cta-btn {
+      background: var(--y) !important;
+      color: var(--bk) !important;
+      font-weight: 700 !important;
+      padding: 9px 22px !important;
+      border-radius: 5px !important;
+    }
+
+    .hbg {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hbg span {
+      width: 24px;
+      height: 2px;
+      background: var(--wh);
+      border-radius: 2px;
+    }
+
+    .page-hero {
+        margin-top: 76px;
+      min-height: 65vh;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background: var(--bk);
+      padding: 0 5% 80px;
+    }
+
+    .ph-bg {
+      position: absolute;
+      inset: 0;
+    }
+
+    .ph-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.12;
+    }
+
+    .ph-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, var(--bk) 0%, rgba(8, 8, 8, 0.5) 60%, transparent 100%);
+      z-index: 1;
+    }
+
+    .ph-grid {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-image: linear-gradient(rgba(255, 214, 0, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 214, 0, 0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    .ph-blob {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(255, 214, 0, 0.1) 0%, transparent 65%);
+      top: -100px;
+      right: -80px;
+      animation: bf 10s ease-in-out infinite;
+    }
+
+    @keyframes bf {
+
+      0%,
+      100% {
+        transform: scale(1)
+      }
+
+      50% {
+        transform: scale(1.08) translateY(-16px)
+      }
+    }
+
+    .ph-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .ph-crumb {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.35);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .ph-crumb span {
+      color: var(--y);
+    }
+
+    .ph-crumb::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: rgba(255, 214, 0, 0.4);
+    }
+
+    .ph-h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(66px, 11vw, 130px);
+      line-height: 0.88;
+      opacity: 0;
+      animation: up .9s .2s forwards;
+      margin-top:60px;
+    }
+
+    .ph-h1 em {
+      color: var(--y);
+      font-style: normal;
+      display: block;
+    }
+
+    .ph-sub {
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.5);
+      max-width: 500px;
+      line-height: 1.7;
+      margin-top: 20px;
+      opacity: 0;
+      animation: up .9s .4s forwards;
+    }
+
+    @keyframes up {
+      from {
+        opacity: 0;
+        transform: translateY(28px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .ticker {
+      background: var(--y);
+      padding: 14px 0;
+      overflow: hidden;
+    }
+
+    .t-track {
+      display: flex;
+      white-space: nowrap;
+      animation: tick 28s linear infinite;
+    }
+
+    .t-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0 36px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      letter-spacing: 3px;
+      color: var(--bk);
+    }
+
+    .t-dot {
+      width: 5px;
+      height: 5px;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    @keyframes tick {
+      0% {
+        transform: translateX(0)
+      }
+
+      100% {
+        transform: translateX(-50%)
+      }
+    }
+
+    section {
+      padding: 110px 5%;
+    }
+
+    .stag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--yd);
+      margin-bottom: 14px;
+    }
+
+    .stag::before {
+      content: '';
+      width: 28px;
+      height: 2px;
+      background: var(--yd);
+    }
+
+    .sh1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(42px, 6vw, 74px);
+      line-height: 0.93;
+      margin-bottom: 20px;
+    }
+
+    .rv {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity .7s, transform .7s;
+    }
+
+    .rv.on {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #who {
+      background: var(--dk);
+    }
+
+    .who-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .who-img-wrap {
+      position: relative;
+    }
+
+    .who-img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+
+    .who-badge {
+      position: absolute;
+      bottom: 40px;
+      left: -30px;
+      background: var(--y);
+      padding: 24px 28px;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(255, 214, 0, 0.4);
+    }
+
+    .who-badge-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 52px;
+      color: var(--bk);
+      line-height: 1;
+    }
+
+    .who-badge-txt {
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(0, 0, 0, 0.65);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .who-img-label {
+      position: absolute;
+      top: 30px;
+      right: -24px;
+      background: var(--dk2);
+      border: 1px solid rgba(255, 214, 0, 0.2);
+      color: var(--wh);
+      padding: 14px 20px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .who-img-label span {
+      display: block;
+      color: var(--y);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+    }
+
+    .who-text h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1.15;
+      margin-bottom: 22px;
+      color: var(--wh);
+    }
+
+    .who-text h2 em {
+      color: var(--y);
+      font-style: italic;
+    }
+
+    .who-text p {
+      font-size: 16px;
+      line-height: 1.85;
+      color: rgba(255, 255, 255, 0.55);
+      margin-bottom: 18px;
+    }
+
+    .who-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .wf {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 8px;
+      transition: border-color .3s, transform .3s;
+    }
+
+    .wf:hover {
+      border-color: rgba(255, 214, 0, 0.35);
+      transform: translateX(5px);
+    }
+
+    .wf-icon {
+      font-size: 20px;
+    }
+
+    .wf-txt {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    #vm {
+      background: var(--gl);
+    }
+
+    .vm-intro {
+      max-width: 660px;
+      margin-bottom: 60px;
+    }
+
+    .vm-intro h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(42px, 6vw, 70px);
+      color: var(--bk);
+      line-height: 0.93;
+      margin-bottom: 16px;
+    }
+
+    .vm-intro p {
+      font-size: 16px;
+      color: #666;
+      line-height: 1.8;
+    }
+
+    .vm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .vm-card {
+      border-radius: 16px;
+      padding: 48px;
+      position: relative;
+      overflow: hidden;
+      transition: transform .4s, box-shadow .4s;
+    }
+
+    .vm-card.dark {
+      background: var(--bk);
+      border: 1px solid rgba(255, 214, 0, 0.15);
+    }
+
+    .vm-card.light {
+      background: var(--y);
+    }
+
+    .vm-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+    }
+
+    .vm-big {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 120px;
+      position: absolute;
+      top: -20px;
+      right: 20px;
+      line-height: 1;
+      opacity: 0.06;
+      color: var(--wh);
+      pointer-events: none;
+    }
+
+    .vm-card.light .vm-big {
+      color: var(--bk);
+    }
+
+    .vm-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .vm-card.dark .vm-lbl {
+      color: var(--y);
+    }
+
+    .vm-card.light .vm-lbl {
+      color: rgba(0, 0, 0, 0.6);
+    }
+
+    .vm-lbl::before {
+      content: '';
+      width: 22px;
+      height: 2px;
+    }
+
+    .vm-card.dark .vm-lbl::before {
+      background: var(--y);
+    }
+
+    .vm-card.light .vm-lbl::before {
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    .vm-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 30px;
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .vm-card.dark .vm-title {
+      color: var(--wh);
+    }
+
+    .vm-card.light .vm-title {
+      color: var(--bk);
+    }
+
+    .vm-text {
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .vm-card.dark .vm-text {
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .vm-card.light .vm-text {
+      color: rgba(0, 0, 0, 0.68);
+    }
+
+    #values {
+      background: var(--dk);
+    }
+
+    .val-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 56px;
+    }
+
+    .vc {
+      padding: 38px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      position: relative;
+      overflow: hidden;
+      transition: border-color .4s, transform .4s, box-shadow .4s;
+      background: var(--dk2);
+    }
+
+    .vc::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--y);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .4s;
+    }
+
+    .vc:hover {
+      border-color: rgba(255, 214, 0, 0.3);
+      transform: translateY(-7px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    .vc:hover::after {
+      transform: scaleX(1);
+    }
+
+    .vc-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 80px;
+      color: rgba(255, 255, 255, 0.04);
+      position: absolute;
+      top: 10px;
+      right: 18px;
+      line-height: 1;
+    }
+
+    .vc-icon {
+      font-size: 40px;
+      margin-bottom: 18px;
+    }
+
+    .vc-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--wh);
+      margin-bottom: 12px;
+    }
+
+    .vc-desc {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.48);
+      line-height: 1.75;
+    }
+
+    .ss {
+      background: var(--y);
+      padding: 80px 5%;
+    }
+
+    .ss-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .ssi {
+      text-align: center;
+      padding: 20px 10px;
+      border-right: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .ssi:last-child {
+      border-right: none;
+    }
+
+    .ssi-n {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 68px;
+      color: var(--bk);
+      line-height: 1;
+    }
+
+    .ssi-l {
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(0, 0, 0, 0.58);
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    #story {
+      background: var(--wh);
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .story-text h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(32px, 4vw, 48px);
+      color: var(--bk);
+      line-height: 1.15;
+      margin-bottom: 22px;
+    }
+
+    .story-text h2 em {
+      color: var(--yd);
+      font-style: italic;
+    }
+
+    .story-text p {
+      font-size: 15.5px;
+      line-height: 1.85;
+      color: #555;
+      margin-bottom: 16px;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tl-item {
+      display: flex;
+      gap: 24px;
+      padding-bottom: 38px;
+    }
+
+    .tl-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .tl-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .tl-dot {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--y);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 13px;
+      color: var(--bk);
+      flex-shrink: 0;
+      transition: transform .3s;
+    }
+
+    .tl-item:hover .tl-dot {
+      transform: scale(1.15);
+    }
+
+    .tl-line {
+      width: 2px;
+      flex: 1;
+      background: rgba(0, 0, 0, 0.08);
+      margin-top: 6px;
+    }
+
+    .tl-item:last-child .tl-line {
+      display: none;
+    }
+
+    .tl-content {
+      padding-top: 10px;
+    }
+
+    .tl-year {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--yd);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .tl-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--bk);
+      margin-bottom: 8px;
+    }
+
+    .tl-desc {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.65;
+    }
+
+    #leadership {
+      background: var(--dk);
+    }
+
+    .lead-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      margin-top: 56px;
+    }
+
+    .lc {
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--dk2);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: transform .4s, border-color .4s;
+    }
+
+    .lc:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255, 214, 0, 0.35);
+    }
+
+    .lc-img-w {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lc-img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      transition: transform .5s;
+    }
+
+    .lc:hover .lc-img {
+      transform: scale(1.06);
+    }
+
+    .lc-soc {
+      position: absolute;
+      bottom: -50px;
+      left: 0;
+      right: 0;
+      background: var(--y);
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px;
+      transition: bottom .4s;
+    }
+
+    .lc:hover .lc-soc {
+      bottom: 0;
+    }
+
+    .lc-si {
+      width: 32px;
+      height: 32px;
+      background: var(--bk);
+      color: var(--wh);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .lc-body {
+      padding: 22px;
+    }
+
+    .lc-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--wh);
+      margin-bottom: 4px;
+    }
+
+    .lc-role {
+      font-size: 12px;
+      color: var(--y);
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .lc-bio {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.45);
+      line-height: 1.6;
+    }
+
+    #approach {
+      background: var(--wh);
+    }
+
+    .app-intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: end;
+      margin-bottom: 56px;
+    }
+
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .ac {
+      padding: 36px;
+      border-radius: 12px;
+      background: var(--gl);
+      border: 2px solid transparent;
+      transition: border-color .35s, transform .35s, background .35s, box-shadow .35s;
+    }
+
+    .ac:hover {
+      border-color: var(--y);
+      transform: translateY(-6px);
+      background: var(--wh);
+      box-shadow: 0 16px 40px rgba(255, 214, 0, 0.12);
+    }
+
+    .ac-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 56px;
+      color: rgba(0, 0, 0, 0.06);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .ac-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--bk);
+      margin-bottom: 10px;
+    }
+
+    .ac-desc {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.7;
+    }
+
+    .ac-ico {
+      font-size: 32px;
+      margin-bottom: 14px;
+    }
+
+    #page-cta {
+      background: var(--y);
+      padding: 100px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .cta-l h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(44px, 7vw, 84px);
+      color: var(--bk);
+      line-height: 0.9;
+    }
+
+    .cta-l p {
+      font-size: 17px;
+      color: rgba(0, 0, 0, 0.62);
+      margin-top: 16px;
+      max-width: 480px;
+      line-height: 1.6;
+    }
+
+    .btn-dk {
+      background: var(--bk);
+      color: var(--wh);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 18px 42px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform .2s, box-shadow .2s;
+      border: none;
+      cursor: pointer;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .btn-dk:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-bdr {
+      background: transparent;
+      color: rgba(0, 0, 0, 0.7);
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 17px 36px;
+      border-radius: 5px;
+      border: 1.5px solid rgba(0, 0, 0, 0.25);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: border-color .3s, color .3s;
+      cursor: pointer;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .btn-bdr:hover {
+      border-color: var(--bk);
+      color: var(--bk);
+    }
+
+    footer {
+      background: var(--bk);
+      padding: 80px 5% 36px;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .ft-g {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 54px;
+      margin-bottom: 54px;
+    }
+
+    .ft-bn {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px;
+      letter-spacing: 3px;
+    }
+
+    .ft-bn em {
+      color: var(--y);
+      font-style: normal;
+    }
+
+    .ft-tag {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.38);
+      line-height: 1.7;
+      margin: 14px 0 22px;
+      max-width: 300px;
+    }
+
+    .ft-soc-w {
+      display: flex;
+      gap: 10px;
+    }
+
+    .ft-s {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.48);
+      transition: all .3s;
+    }
+
+    .ft-s:hover {
+      background: var(--y);
+      color: var(--bk);
+      border-color: var(--y);
+    }
+
+    .ft-col h5 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 18px;
+    }
+
+    .ft-ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .ft-ul li a {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.38);
+      transition: color .3s;
+    }
+
+    .ft-ul li a:hover {
+      color: var(--y);
+    }
+
+    .ft-bot {
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .ft-copy {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.24);
+    }
+
+    .ft-copy span {
+      color: var(--y);
+    }
+
+    .mob-drw {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 76%;
+      max-width: 300px;
+      height: 100vh;
+      background: var(--dk2);
+      z-index: 2000;
+      padding: 24px 30px 40px;
+      transition: right .4s;
+      border-left: 1px solid rgba(255, 214, 0, 0.09);
+    }
+
+    .mob-drw.open {
+      right: 0;
+    }
+
+    .mob-drw ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mob-drw ul a {
+      display: block;
+      padding: 12px 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.68);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      transition: color .3s;
+    }
+
+    .mob-drw ul a:hover {
+      color: var(--y);
+    }
+
+    .mob-cta {
+      display: block;
+      margin-top: 28px;
+      text-align: center;
+      background: var(--y);
+      color: var(--bk);
+      font-weight: 800;
+      padding: 14px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .mob-ov {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 1999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .4s;
+    }
+
+    .mob-ov.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    @media(max-width:1100px) {
+      .lead-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .who-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .who-badge {
+        left: 0;
+      }
+
+      .who-img-label {
+        right: 0;
+      }
+    }
+
+    @media(max-width:1024px) {
+      .vm-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .val-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .story-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .app-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .app-intro {
+        grid-template-columns: 1fr;
+      }
+
+      .ft-g {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+      }
+
+      .ss-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width:826px){
+      .nav-links {
+        display: none;
+      }
+
+      .hbg {
+        display: flex;
+      }
+    }
+    @media(max-width:768px) {
+      
+
+      body {
+        cursor: auto;
+      }
+
+      #cur,
+      #cur2 {
+        display: none;
+      }
+
+      .val-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .app-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .lead-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      #page-cta {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .ft-g {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      section {
+        padding: 80px 5%;
+      }
+
+      .page-hero {
+        padding: 0 5% 60px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="cur"></div>
+  <div id="cur2"></div>
+  <div class="mob-ov" id="mOv" onclick="cM()"></div>
+  <div class="mob-drw" id="mDrw">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+          <button onclick="cM()" style="background:none;border:none;font-size:2rem;color:#fff;cursor:pointer;line-height:1;">&times;</button>
+        </div>
+    <ul>
+      <li><a href="index.html" onclick="cM()">Home</a></li>
+      <li><a href="about.html" onclick="cM()">About Us</a></li>
+      <li><a href="services.html" onclick="cM()">Services</a></li>
+      <li><a href="products.html" onclick="cM()">Products</a></li>
+      <li><a href="team.html" onclick="cM()">Our Team</a></li>
+      <li><a href="gallery.html" onclick="cM()">Gallery</a></li>
+    </ul>
+    <a href="contact.html" class="mob-cta" onclick="cM()">Contact Us &rarr;</a>
+  </div>
+  <nav id="nav">
+    <a href="index.html" class="nav-logo">
+      <div class="nl-box">QN</div><span class="nl-text">QUAD <em>N</em></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      
+      <li><a href="contact.html" class="nav-cta-btn">Contact Us</a></li>
+    </ul>
+    <div class="hbg" id="hbg" onclick="oM()"><span></span><span></span><span></span></div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="ph-bg"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&q=80" alt="About">
+    </div>
+    <div class="ph-grid"></div>
+    <div class="ph-blob"></div>
+    <div class="ph-content">
+      <h1 class="ph-h1">Who We<br><em>Are</em></h1>
+      <p class="ph-sub">A forward-looking technology partner built on trust, deep expertise, and a relentless drive to
+        deliver excellence at every touchpoint.</p>
+    </div>
+  </div>
+
+  <div class="ticker">
+    <div class="t-track">
+      <span class="t-item"><span class="t-dot"></span>FORWARD-LOOKING</span><span class="t-item"><span
+          class="t-dot"></span>CLIENT-FIRST</span><span class="t-item"><span class="t-dot"></span>INTEGRITY</span><span
+        class="t-item"><span class="t-dot"></span>INNOVATION</span><span class="t-item"><span
+          class="t-dot"></span>EXCELLENCE</span><span class="t-item"><span class="t-dot"></span>TRUSTED
+        PARTNER</span><span class="t-item"><span class="t-dot"></span>TEAMWORK</span><span class="t-item"><span
+          class="t-dot"></span>ADAPTABILITY</span>
+      <span class="t-item"><span class="t-dot"></span>FORWARD-LOOKING</span><span class="t-item"><span
+          class="t-dot"></span>CLIENT-FIRST</span><span class="t-item"><span class="t-dot"></span>INTEGRITY</span><span
+        class="t-item"><span class="t-dot"></span>INNOVATION</span><span class="t-item"><span
+          class="t-dot"></span>EXCELLENCE</span><span class="t-item"><span class="t-dot"></span>TRUSTED
+        PARTNER</span><span class="t-item"><span class="t-dot"></span>TEAMWORK</span><span class="t-item"><span
+          class="t-dot"></span>ADAPTABILITY</span>
+    </div>
+  </div>
+
+  <section id="who">
+    <div class="who-grid">
+      <div class="who-img-wrap rv">
+        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=900&q=80" alt="Team" class="who-img">
+        <div class="who-badge">
+          <div class="who-badge-num">10+</div>
+          <div class="who-badge-txt">Years of Excellence</div>
+        </div>
+        <div class="who-img-label"><span>500+</span>Projects Delivered</div>
+      </div>
+      <div class="who-text rv" style="transition-delay:.2s">
+        <div class="stag" style="color:var(--y)">Who We Are</div>
+        <h2>A Partner Built on<br><em>Trust &amp; Expertise</em></h2>
+        <p>QUAD N Enterprises is a forward-looking organization at the forefront of delivering comprehensive,
+          high-quality IT Infrastructure and Facility Management solutions. We understand that in today's rapidly
+          evolving digital landscape, businesses need more than just technology &mdash; they need strategic partners who
+          can anticipate challenges, innovate solutions, and deliver consistent excellence.</p>
+        <p>Our approach combines deep technical expertise with a client-first philosophy. We don't just implement
+          systems; we build relationships based on trust, transparency, and tangible results. Every project we undertake
+          is guided by our commitment to operational excellence and our understanding that your success is the ultimate
+          measure of our performance.</p>
+        <p>We serve clients across various sectors with unwavering integrity and a value-driven mindset. Our team of
+          seasoned professionals brings together decades of combined experience in IT infrastructure, facility
+          management, and digital transformation.</p>
+        <div class="who-features">
+          <div class="wf rv" style="transition-delay:.3s">
+            <div class="wf-icon">
+              <i class="fas fa-project-diagram"></i>
+            </div>
+            <div class="wf-txt">End-to-End Solutions</div>
+          </div>
+          <div class="wf rv" style="transition-delay:.35s">
+            <div class="wf-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <div class="wf-txt">Secure by Design</div>
+          </div>
+          <div class="wf rv" style="transition-delay:.4s">
+            <div class="wf-icon">
+              <i class="fas fa-cogs"></i>
+            </div>
+            <div class="wf-txt">Future Ready</div>
+          </div>
+          <div class="wf rv" style="transition-delay:.45s">
+            <div class="wf-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <div class="wf-txt">Client-First Always</div>
+          </div>
+          <div class="wf rv" style="transition-delay:.5s">
+            <div class="wf-icon">
+              <i class="fas fa-lightbulb"></i>
+            </div>
+            <div class="wf-txt">Continuous Innovation</div>
+          </div>
+          <div class="wf rv" style="transition-delay:.55s">
+            <div class="wf-icon">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="wf-txt">Measurable ROI</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vm">
+    <div class="vm-intro rv">
+      <div class="stag">Our Purpose</div>
+      <h2>Vision &amp; <em style="color:var(--yd);font-style:normal">Mission</em></h2>
+      <p>Our vision and mission are the twin engines driving every decision we make, every solution we build, and every
+        relationship we nurture.</p>
+    </div>
+    <div class="vm-grid">
+      <div class="vm-card dark rv">
+        <div class="vm-big">V</div>
+        <div class="vm-lbl">Our Vision</div>
+        <h3 class="vm-title">Empowering Businesses Through Innovation</h3>
+        <p class="vm-text">To be a trusted partner empowering businesses through innovative, reliable and future-ready
+          solutions that transform challenges into opportunities for growth and competitive advantage.</p>
+        <br>
+        <p class="vm-text">We envision a future where technology seamlessly supports business objectives, where
+          infrastructure is resilient and adaptive, and where our clients can confidently navigate digital
+          transformation with a partner who truly understands their needs.</p>
+      </div>
+      <div class="vm-card light rv" style="transition-delay:.15s">
+        <div class="vm-big">M</div>
+        <div class="vm-lbl">Our Mission</div>
+        <h3 class="vm-title">Delivering Consistent Value at Every Touchpoint</h3>
+        <p class="vm-text">To deliver consistent value through superior execution, ethical practices and continuous
+          innovation that exceeds client expectations at every touchpoint.</p>
+        <br>
+        <p class="vm-text">We are committed to building long-term partnerships by providing proactive solutions,
+          maintaining the highest standards of service delivery, and continuously investing in our people, processes,
+          and technology.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="values">
+    <div class="stag" style="color:var(--y)">What We Stand For</div>
+    <h2 class="sh1">Our Core <em style="color:var(--y)">Values</em></h2>
+    <p style="font-size:16px;color:rgba(255,255,255,0.48);max-width:580px;line-height:1.8">These principles guide every
+      decision, interaction, and delivery across QUAD N Enterprises.</p>
+    <div class="val-grid">
+      <div class="vc rv">
+        <div class="vc-num">01</div>
+        <div class="vc-icon">
+          <i class="fas fa-user-check"></i>
+        </div>
+        <h3 class="vc-title">Integrity</h3>
+        <p class="vc-desc">We uphold transparency and honesty in all interactions. Our clients can count on us to
+          communicate openly, honor commitments, and operate with complete transparency in pricing, timelines, and
+          deliverables.</p>
+      </div>
+      <div class="vc rv" style="transition-delay:.1s">
+        <div class="vc-num">02</div>
+        <div class="vc-icon">
+          <i class="fas fa-users"></i>
+        </div>
+        <h3 class="vc-title">Customer Focus</h3>
+        <p class="vc-desc">Our clients' success defines our success. We listen actively, understand deeply, and respond
+          with solutions tailored to unique business contexts. Every decision is filtered through the lens of client
+          value.</p>
+      </div>
+      <div class="vc rv" style="transition-delay:.2s">
+        <div class="vc-num">03</div>
+        <div class="vc-icon">
+          <i class="fas fa-crown"></i>
+        </div>
+        <h3 class="vc-title">Excellence</h3>
+        <p class="vc-desc">We pursue the highest standards in performance, never settling for "good enough" when
+          exceptional is possible. Our commitment drives continuous improvement in processes and technical capabilities.
+        </p>
+      </div>
+      <div class="vc rv" style="transition-delay:.1s">
+        <div class="vc-num">04</div>
+        <div class="vc-icon">
+          <i class="fas fa-lightbulb"></i>
+        </div>
+        <h3 class="vc-title">Innovation &amp; Adaptability</h3>
+        <p class="vc-desc">We evolve with technology and change, staying ahead of industry trends. Our culture
+          encourages creative problem-solving and exploration of new approaches that deliver measurable business value.
+        </p>
+      </div>
+      <div class="vc rv" style="transition-delay:.2s">
+        <div class="vc-num">05</div>
+        <div class="vc-icon">
+          <i class="fas fa-users"></i>
+        </div>
+        <h3 class="vc-title">Teamwork &amp; Respect</h3>
+        <p class="vc-desc">We foster collaboration and inclusion, recognizing diverse perspectives lead to better
+          solutions. Our culture emphasizes mutual respect, knowledge sharing, and collective achievement.</p>
+      </div>
+      <div class="vc rv" style="transition-delay:.3s">
+        <div class="vc-num">06</div>
+        <div class="vc-icon">
+          <i class="fas fa-leaf"></i>
+        </div>
+        <h3 class="vc-title">Sustainability</h3>
+        <p class="vc-desc">We are committed to responsible business practices considering long-term environmental and
+          social impact. Our solutions maximize efficiency and minimize waste across every engagement.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="ss">
+    <div class="ss-row">
+      <div class="ssi rv">
+        <div class="ssi-n" data-count="500">0</div>
+        <div class="ssi-l">Projects Completed</div>
+      </div>
+      <div class="ssi rv" style="transition-delay:.1s">
+        <div class="ssi-n" data-count="200">0</div>
+        <div class="ssi-l">Enterprise Clients</div>
+      </div>
+      <div class="ssi rv" style="transition-delay:.2s">
+        <div class="ssi-n">99.9<span style="font-size:.45em">%</span></div>
+        <div class="ssi-l">Uptime Guarantee</div>
+      </div>
+      <div class="ssi rv" style="transition-delay:.3s">
+        <div class="ssi-n">15<span style="font-size:.45em">+</span></div>
+        <div class="ssi-l">Years of Excellence</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="story">
+    <div class="story-grid">
+      <div class="story-text rv">
+        <div class="stag">Our Journey</div>
+        <h2>The Story Behind <em>QUAD N</em></h2>
+        <p>From humble beginnings as a lean IT services consultancy to a full-scale IT infrastructure and facility
+          management powerhouse, QUAD N has grown by staying true to one principle: putting clients first.</p>
+        <p>Our journey is marked by consistent growth, deepening expertise, and an ever-expanding portfolio that now
+          covers the full spectrum of enterprise IT and facility needs.</p>
+        <p>Each milestone reflects not just business growth, but the trust that clients, partners, and team members have
+          placed in us &mdash; trust we take seriously and work hard to honor every single day.</p>
+        <a href="contact.html" class="btn-dk" style="margin-top:24px;display:inline-flex;">Partner With Us &rarr;</a>
+      </div>
+      <div class="rv" style="transition-delay:.2s">
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-left">
+              <div class="tl-dot">10</div>
+              <div class="tl-line"></div>
+            </div>
+            <div class="tl-content">
+              <div class="tl-year">2010 &mdash; Founded</div>
+              <div class="tl-title">The Beginning</div>
+              <p class="tl-desc">QUAD N Enterprises was established in Hyderabad with a focused vision: to deliver
+                reliable IT support and infrastructure services to growing businesses across Telangana.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left">
+              <div class="tl-dot">13</div>
+              <div class="tl-line"></div>
+            </div>
+            <div class="tl-content">
+              <div class="tl-year">2013 &mdash; Expansion</div>
+              <div class="tl-title">Growing the Portfolio</div>
+              <p class="tl-desc">Expanded into network design, security management, and facility services, serving our
+                first 50 enterprise clients and establishing our reputation for reliability.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left">
+              <div class="tl-dot">17</div>
+              <div class="tl-line"></div>
+            </div>
+            <div class="tl-content">
+              <div class="tl-year">2017 &mdash; Cloud Era</div>
+              <div class="tl-title">Embracing the Cloud</div>
+              <p class="tl-desc">Launched our cloud and data centre practice, helping clients migrate to modern cloud
+                architectures while maintaining security, compliance, and cost efficiency.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left">
+              <div class="tl-dot">20</div>
+              <div class="tl-line"></div>
+            </div>
+            <div class="tl-content">
+              <div class="tl-year">2020 &mdash; Digital First</div>
+              <div class="tl-title">Consulting &amp; Transformation</div>
+              <p class="tl-desc">Established our consulting division to guide clients through digital transformation,
+                adding strategic advisory to our end-to-end service portfolio.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left">
+              <div class="tl-dot">25</div>
+              <div class="tl-line"></div>
+            </div>
+            <div class="tl-content">
+              <div class="tl-year">2025 &mdash; Today</div>
+              <div class="tl-title">500+ Projects Strong</div>
+              <p class="tl-desc">Now serving 200+ enterprise clients across India with full-spectrum IT infrastructure,
+                facility management, and digital transformation excellence.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="leadership">
+    <div class="stag" style="color:var(--y)">The People</div>
+    <h2 class="sh1">Leadership <em style="color:var(--y)">Team</em></h2>
+    <p style="font-size:16px;color:rgba(255,255,255,0.48);max-width:560px;line-height:1.8">Our leaders bring decades of
+      combined expertise across IT infrastructure, facility management, cloud, and digital transformation.</p>
+    <div class="lead-grid">
+      <div class="lc rv">
+        <div class="lc-img-w"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&q=80" alt=""
+            class="lc-img">
+          <div class="lc-soc"><a href="#" class="lc-si">in</a><a href="#" class="lc-si">tw</a></div>
+        </div>
+        <div class="lc-body">
+          <div class="lc-name">Rajesh Nair</div>
+          <div class="lc-role">Founder &amp; CEO</div>
+          <p class="lc-bio">20+ years in IT infrastructure leadership. Visionary strategist driving QUAD N's growth and
+            long-term client partnerships across India.</p>
+        </div>
+      </div>
+      <div class="lc rv" style="transition-delay:.1s">
+        <div class="lc-img-w"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&q=80" alt=""
+            class="lc-img">
+          <div class="lc-soc"><a href="#" class="lc-si">in</a><a href="#" class="lc-si">tw</a></div>
+        </div>
+        <div class="lc-body">
+          <div class="lc-name">Priya Sharma</div>
+          <div class="lc-role">Chief Technology Officer</div>
+          <p class="lc-bio">Cloud architect and security specialist with a passion for building resilient, future-ready
+            enterprise systems at scale.</p>
+        </div>
+      </div>
+      <div class="lc rv" style="transition-delay:.2s">
+        <div class="lc-img-w"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=500&q=80" alt=""
+            class="lc-img">
+          <div class="lc-soc"><a href="#" class="lc-si">in</a><a href="#" class="lc-si">tw</a></div>
+        </div>
+        <div class="lc-body">
+          <div class="lc-name">Arjun Mehta</div>
+          <div class="lc-role">Chief Operations Officer</div>
+          <p class="lc-bio">Operations champion ensuring flawless, on-time delivery and the highest quality standards
+            across every client engagement.</p>
+        </div>
+      </div>
+      <div class="lc rv" style="transition-delay:.3s">
+        <div class="lc-img-w"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=500&q=80" alt=""
+            class="lc-img">
+          <div class="lc-soc"><a href="#" class="lc-si">in</a><a href="#" class="lc-si">tw</a></div>
+        </div>
+        <div class="lc-body">
+          <div class="lc-name">Sneha Kulkarni</div>
+          <div class="lc-role">Head of Client Success</div>
+          <p class="lc-bio">Dedicated to ensuring every client relationship delivers measurable business outcomes,
+            satisfaction, and lasting value.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="approach">
+    <div class="app-intro">
+      <div class="rv">
+        <div class="stag">How We Think</div>
+        <h2 class="sh1" style="color:var(--bk)">Our <em style="color:var(--yd);font-style:normal">Approach</em></h2>
+      </div>
+      <p class="rv" style="color:#555;font-size:16px;line-height:1.8;transition-delay:.15s">Every engagement follows a
+        time-tested methodology balancing strategic thinking with practical execution &mdash; ensuring solutions that
+        are technically sound and genuinely transformative.</p>
+    </div>
+    <div class="app-grid">
+      <div class="ac rv">
+        <div class="ac-ico">
+          <i class="fas fa-search" style="color:black;"></i>
+        </div>
+        <div class="ac-num">01</div>
+        <div class="ac-title">Deep Discovery</div>
+        <p class="ac-desc">We invest time to truly understand your business &mdash; your goals, constraints, pain
+          points, and growth ambitions &mdash; before recommending a single solution.</p>
+      </div>
+      <div class="ac rv" style="transition-delay:.1s">
+        <div class="ac-ico">
+          <i class="fas fa-lightbulb" style="color:black;"></i>
+        </div>
+        <div class="ac-num">02</div>
+        <div class="ac-title">Strategic Design</div>
+        <p class="ac-desc">Our architects craft a tailored blueprint that aligns technology capabilities with your
+          specific business objectives and budget realities.</p>
+      </div>
+      <div class="ac rv" style="transition-delay:.2s">
+        <div class="ac-ico">
+          <i class="fas fa-cogs" style="color:black;"></i>
+        </div>
+        <div class="ac-num">03</div>
+        <div class="ac-title">Precise Execution</div>
+        <p class="ac-desc">We implement with rigorous project management and zero tolerance for disruption &mdash;
+          delivering on time, on budget, every single time.</p>
+      </div>
+      <div class="ac rv" style="transition-delay:.1s">
+        <div class="ac-ico">
+          <i class="fas fa-chart-line" style="color:black;"></i>
+        </div>
+        <div class="ac-num">04</div>
+        <div class="ac-title">Continuous Optimization</div>
+        <p class="ac-desc">Post-deployment, we monitor, tune, and continuously improve your environment, ensuring peak
+          performance as your business scales.</p>
+      </div>
+      <div class="ac rv" style="transition-delay:.2s">
+        <div class="ac-ico">
+          <i class="fas fa-headset" style="color:black;"></i>
+        </div>
+        <div class="ac-num">05</div>
+        <div class="ac-title">Proactive Support</div>
+        <p class="ac-desc">Our 24x7 support teams proactively detect, prevent, and resolve problems before they impact
+          your operations.</p>
+      </div>
+      <div class="ac rv" style="transition-delay:.3s">
+        <div class="ac-ico">
+          <i class="fas fa-handshake" style="color:black;"></i>
+        </div>
+        <div class="ac-num">06</div>
+        <div class="ac-title">Long-Term Partnership</div>
+        <p class="ac-desc">We build lasting partnerships that grow deeper with every engagement, creating compounding
+          value over time for your organization.</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="page-cta">
+    <div class="cta-l rv">
+      <h2>Ready to Work<br>With Us?</h2>
+      <p>Whether starting fresh or elevating your existing infrastructure, QUAD N Enterprises is ready to be your most
+        valuable technology partner.</p>
+    </div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;" class="rv">
+      <a href="contact.html" class="btn-dk">Start a Conversation &rarr;</a>
+      <a href="services.html" class="btn-bdr">View Our Services</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="ft-g">
+      <div>
+        <div class="ft-bn">QUAD <em>N</em> ENTERPRISES</div>
+        <p class="ft-tag">Your trusted partner in IT infrastructure and facility management excellence, delivering
+          innovative solutions that power business growth across diverse industries.</p>
+        <div class="ft-soc-w"><a href="#" class="ft-s"><i class="fab fa-linkedin-in"></i></a><a href="#" class="ft-s"><i class="fa-solid fa-x"></i></a><a href="#" class="ft-s"><i class="fab fa-facebook-f"></i></a><a href="#" class="ft-s"><i class="fab fa-youtube"></i></a></div>
+      </div>
+      <div class="ft-col">
+        <h5>Services</h5>
+        <ul class="ft-ul">
+          <li><a href="services.html">IT Infrastructure</a></li>
+          <li><a href="services.html">Cloud Solutions</a></li>
+          <li><a href="services.html">Network Security</a></li>
+          <li><a href="services.html">Facility Management</a></li>
+          <li><a href="services.html">Consulting</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h5>Company</h5>
+        <ul class="ft-ul">
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="team.html">Our Team</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          
+          <li><a href="contact.html">Careers</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h5>Contact</h5>
+        <ul class="ft-ul">
+          <li><a href="tel:+918886188861">+91 88861 88861</a></li>
+          <li><a href="mailto:info@quadnenterprises.com">info@quadnenterprises.com</a></li>
+          <li><a href="#">Ashok Nagar, Hyderabad</a></li>
+          <li><a href="#">500 020, Telangana, India</a></li>
+        </ul>
+      </div>
+    </div>
+   <div class="ft-bot">
+      <span class="ft-copy">Copyright © 2026 All rights reserved. Designed by <span>Saanvika Software Solutions</span></span>
+      <span class="ft-copy">Privacy Policy · Terms of Service</span>
+    </div>
+  </footer>
+  <script>
+        // Close sidebar on resize if width > 826px
+        window.addEventListener('resize', function() {
+          if (window.innerWidth > 826) {
+            if (typeof cM === 'function') cM();
+          }
+        });
+    const cur = document.getElementById('cur'), cur2 = document.getElementById('cur2');
+    document.addEventListener('mousemove', e => { cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px'; cur2.style.left = e.clientX + 'px'; cur2.style.top = e.clientY + 'px'; });
+    window.addEventListener('scroll', () => document.getElementById('nav').classList.toggle('shrink', scrollY > 60));
+    function oM() { document.getElementById('mDrw').classList.add('open'); document.getElementById('mOv').classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function cM() { document.getElementById('mDrw').classList.remove('open'); document.getElementById('mOv').classList.remove('open'); document.body.style.overflow = ''; }
+    const io = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) x.target.classList.add('on'); }), { threshold: 0.1 });
+    document.querySelectorAll('.rv').forEach(el => io.observe(el));
+    function runCount(el) { const t = parseInt(el.dataset.count); if (!t) return; let n = 0, s = t / 55; const iv = setInterval(() => { n = Math.min(n + s, t); el.textContent = Math.floor(n) + '+'; if (n >= t) clearInterval(iv); }, 20); }
+    const cio = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) { runCount(x.target); cio.unobserve(x.target); } }));
+    document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
+  </script>
+</body>
+
+</html>

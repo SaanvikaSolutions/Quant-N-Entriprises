@@ -1,0 +1,2012 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | QUAD N Enterprises</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --y: #FFD600;
+      --yd: #F9A825;
+      --bk: #080808;
+      --dk: #111111;
+      --dk2: #181818;
+      --wh: #FFFFFF;
+      --gl: #F5F5F5;
+      --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bk);
+      color: var(--wh);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--dk);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--y);
+      border-radius: 3px;
+    }
+
+    #cur {
+      width: 10px;
+      height: 10px;
+      background: var(--y);
+      border-radius: 50%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      mix-blend-mode: difference;
+    }
+
+    #cur2 {
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid rgba(255, 214, 0, 0.5);
+      border-radius: 50%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: left .12s, top .12s;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      background: rgba(8, 8, 8, 0.92);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(255, 214, 0, 0.07);
+      transition: height .4s;
+    }
+
+    nav.shrink {
+      height: 60px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .nl-box {
+      width: 38px;
+      height: 38px;
+      background: var(--y);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      color: var(--bk);
+      transition: transform .3s;
+    }
+
+    .nl-box:hover {
+      transform: rotate(-6deg) scale(1.1);
+    }
+
+    .nl-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 3px;
+      color: var(--wh);
+    }
+
+    .nl-text em {
+      color: var(--y);
+      font-style: normal;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-links a {
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.58);
+      padding: 8px 14px;
+      border-radius: 4px;
+      transition: color .3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--y);
+    }
+
+    .nav-cta-btn {
+      background: var(--y) !important;
+      color: var(--bk) !important;
+      font-weight: 700 !important;
+      padding: 9px 22px !important;
+      border-radius: 5px !important;
+    }
+
+    .hbg {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hbg span {
+      width: 24px;
+      height: 2px;
+      background: var(--wh);
+      border-radius: 2px;
+    }
+
+    /* HERO */
+    .page-hero {
+        margin-top: 76px;
+      min-height: 65vh;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background: var(--bk);
+      padding: 0 5% 80px;
+    }
+
+    .ph-bg {
+      position: absolute;
+      inset: 0;
+    }
+
+    .ph-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.15;
+    }
+
+    .ph-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, var(--bk) 0%, rgba(8, 8, 8, 0.4) 60%, transparent 100%);
+      z-index: 1;
+    }
+
+    .ph-grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255, 214, 0, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 214, 0, 0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    .ph-blob {
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(255, 214, 0, 0.1) 0%, transparent 65%);
+      top: -150px;
+      right: -120px;
+      animation: bf 10s ease-in-out infinite;
+    }
+
+    @keyframes bf {
+
+      0%,
+      100% {
+        transform: scale(1)
+      }
+
+      50% {
+        transform: scale(1.08) translateY(-20px)
+      }
+    }
+
+    .ph-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+    }
+
+    .ph-crumb {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.35);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .ph-crumb span {
+      color: var(--y);
+    }
+
+    .ph-crumb::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: rgba(255, 214, 0, 0.4);
+    }
+
+    .ph-h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(66px, 11vw, 130px);
+      line-height: 0.88;
+      opacity: 0;
+      animation: up .9s .2s forwards;
+      margin-top:60px;
+    }
+
+    .ph-h1 em {
+      color: var(--y);
+      font-style: normal;
+      display: block;
+    }
+
+    .ph-sub {
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.5);
+      max-width: 540px;
+      line-height: 1.7;
+      margin-top: 20px;
+      opacity: 0;
+      animation: up .9s .4s forwards;
+    }
+
+    @keyframes up {
+      from {
+        opacity: 0;
+        transform: translateY(28px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    /* TICKER */
+    .ticker {
+      background: var(--y);
+      padding: 14px 0;
+      overflow: hidden;
+    }
+
+    .t-track {
+      display: flex;
+      white-space: nowrap;
+      animation: tick 30s linear infinite;
+    }
+
+    .t-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0 36px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      letter-spacing: 3px;
+      color: var(--bk);
+    }
+
+    .t-dot {
+      width: 5px;
+      height: 5px;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    @keyframes tick {
+      0% {
+        transform: translateX(0)
+      }
+
+      100% {
+        transform: translateX(-50%)
+      }
+    }
+
+    /* SHARED */
+    .stag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--yd);
+      margin-bottom: 14px;
+    }
+
+    .stag::before {
+      content: '';
+      width: 28px;
+      height: 2px;
+      background: var(--yd);
+    }
+
+    .rv {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity .7s var(--ease), transform .7s var(--ease);
+    }
+
+    .rv.on {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== CATEGORY FILTER ===== */
+    #gallery-section {
+      background: var(--dk);
+      padding: 80px 5% 60px;
+    }
+
+    .gal-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .gal-header h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(42px, 6vw, 74px);
+      line-height: 0.93;
+      margin-bottom: 14px;
+    }
+
+    .gal-header p {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.44);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    .cat-filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 56px;
+    }
+
+    .cat-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 24px;
+      border-radius: 50px;
+      border: 1.5px solid rgba(255, 255, 255, 0.1);
+      background: transparent;
+      color: rgba(255, 255, 255, 0.48);
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all .3s;
+    }
+
+    .cat-btn:hover {
+      border-color: rgba(255, 214, 0, 0.45);
+      color: rgba(255, 214, 0, 0.8);
+    }
+
+    .cat-btn.active {
+      background: var(--y);
+      border-color: var(--y);
+      color: var(--bk);
+    }
+
+    .cat-btn .c-ico {
+      font-size: 15px;
+    }
+
+    .cat-btn .c-count {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .cat-btn.active .c-count {
+      background: rgba(0, 0, 0, 0.15);
+    }
+
+    /* ===== MASONRY GALLERY ===== */
+    .gal-grid {
+      columns: 4;
+      column-gap: 14px;
+      padding: 0 5%;
+      background: var(--dk);
+      padding-bottom: 100px;
+    }
+
+    .gal-item {
+      break-inside: avoid;
+      margin-bottom: 14px;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      display: none;
+    }
+
+    .gal-item.show {
+      display: block;
+    }
+
+    .gal-item img {
+      width: 100%;
+      display: block;
+      transition: transform .6s var(--ease);
+    }
+
+    .gal-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .gal-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(8, 8, 8, 0.88) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity .4s;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 22px;
+    }
+
+    .gal-item:hover .gal-overlay {
+      opacity: 1;
+    }
+
+    .gal-cat-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--y);
+      margin-bottom: 6px;
+    }
+
+    .gal-caption {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--wh);
+      line-height: 1.3;
+    }
+
+    .gal-zoom {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      background: rgba(255, 214, 0, 0.85);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      opacity: 0;
+      transform: scale(0.7);
+      transition: opacity .3s, transform .3s;
+    }
+
+    .gal-item:hover .gal-zoom {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* ===== FEATURED STRIP ===== */
+    #featured-strip {
+      background: var(--bk);
+      padding: 80px 5%;
+    }
+
+    .fs-intro {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .fs-intro h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(38px, 5vw, 62px);
+      margin-bottom: 12px;
+    }
+
+    .fs-intro p {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.42);
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .fs-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 14px;
+    }
+
+    .fs-big {
+      grid-row: 1/3;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .fs-big img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      min-height: 460px;
+      transition: transform .6s var(--ease);
+    }
+
+    .fs-big:hover img {
+      transform: scale(1.05);
+    }
+
+    .fs-sm {
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .fs-sm img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform .6s var(--ease);
+    }
+
+    .fs-sm:hover img {
+      transform: scale(1.06);
+    }
+
+    .fs-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 18px 20px;
+      background: linear-gradient(to top, rgba(8, 8, 8, 0.9), transparent);
+      opacity: 0;
+      transition: opacity .35s;
+    }
+
+    .fs-big:hover .fs-label,
+    .fs-sm:hover .fs-label {
+      opacity: 1;
+    }
+
+    .fs-label-cat {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--y);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .fs-label-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--wh);
+    }
+
+    .fs-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: var(--y);
+      color: var(--bk);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 50px;
+    }
+
+    /* ===== STATS ===== */
+    .ss {
+      background: var(--y);
+      padding: 70px 5%;
+    }
+
+    .ss-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .ssi {
+      text-align: center;
+      padding: 20px 10px;
+      border-right: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .ssi:last-child {
+      border-right: none;
+    }
+
+    .ssi-n {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 64px;
+      color: var(--bk);
+      line-height: 1;
+    }
+
+    .ssi-l {
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(0, 0, 0, 0.58);
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    /* ===== VIDEO SECTION ===== */
+    #moments {
+      background: var(--dk);
+      padding: 100px 5%;
+    }
+
+    .moments-intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      margin-bottom: 56px;
+    }
+
+    .moments-intro h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1.15;
+    }
+
+    .moments-intro h2 em {
+      color: var(--y);
+      font-style: italic;
+    }
+
+    .moments-intro p {
+      font-size: 15.5px;
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1.85;
+    }
+
+    .moments-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .moment-card {
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--dk2);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: transform .4s, border-color .3s;
+    }
+
+    .moment-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(255, 214, 0, 0.3);
+    }
+
+    .mc-img-w {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mc-img-w img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform .5s var(--ease);
+    }
+
+    .moment-card:hover .mc-img-w img {
+      transform: scale(1.06);
+    }
+
+    .mc-cat {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: var(--y);
+      color: var(--bk);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      padding: 4px 12px;
+      border-radius: 50px;
+      text-transform: uppercase;
+    }
+
+    .mc-body {
+      padding: 22px;
+    }
+
+    .mc-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--wh);
+      margin-bottom: 8px;
+    }
+
+    .mc-desc {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.43);
+      line-height: 1.65;
+    }
+
+    .mc-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .mc-meta span {
+      color: var(--y);
+    }
+
+    /* ===== LIGHTBOX ===== */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 9000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .35s;
+      padding: 20px;
+    }
+
+    #lightbox.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .lb-inner {
+      position: relative;
+      max-width: 900px;
+      width: 100%;
+    }
+
+    #lb-img {
+      width: 100%;
+      border-radius: 10px;
+      max-height: 80vh;
+      object-fit: contain;
+    }
+
+    .lb-close {
+      position: absolute;
+      top: -48px;
+      right: 0;
+      width: 38px;
+      height: 38px;
+      background: var(--y);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: var(--bk);
+      cursor: pointer;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .lb-prev,
+    .lb-next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      background: rgba(255, 214, 0, 0.85);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: var(--bk);
+      cursor: pointer;
+      transition: background .2s;
+    }
+
+    .lb-prev {
+      left: -60px;
+    }
+
+    .lb-next {
+      right: -60px;
+    }
+
+    .lb-prev:hover,
+    .lb-next:hover {
+      background: var(--y);
+    }
+
+    .lb-caption {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .lb-caption span {
+      color: var(--y);
+      font-weight: 700;
+    }
+
+    /* ===== CTA ===== */
+    #page-cta {
+      background: var(--y);
+      padding: 100px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .cta-l h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(44px, 7vw, 84px);
+      color: var(--bk);
+      line-height: 0.9;
+    }
+
+    .cta-l p {
+      font-size: 17px;
+      color: rgba(0, 0, 0, 0.62);
+      margin-top: 16px;
+      max-width: 480px;
+      line-height: 1.6;
+    }
+
+    .btn-dk {
+      background: var(--bk);
+      color: var(--wh);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 17px 40px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform .2s, box-shadow .2s;
+      border: none;
+      cursor: pointer;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .btn-dk:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-bdr {
+      background: transparent;
+      color: rgba(0, 0, 0, 0.7);
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 15px 34px;
+      border-radius: 5px;
+      border: 1.5px solid rgba(0, 0, 0, 0.25);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all .3s;
+      cursor: pointer;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .btn-bdr:hover {
+      border-color: var(--bk);
+      color: var(--bk);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--bk);
+      padding: 80px 5% 36px;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .ft-g {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 54px;
+      margin-bottom: 54px;
+    }
+
+    .ft-bn {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px;
+      letter-spacing: 3px;
+    }
+
+    .ft-bn em {
+      color: var(--y);
+      font-style: normal;
+    }
+
+    .ft-tag-p {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.38);
+      line-height: 1.7;
+      margin: 14px 0 22px;
+      max-width: 300px;
+    }
+
+    .ft-soc-w {
+      display: flex;
+      gap: 10px;
+    }
+
+    .ft-s {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.48);
+      transition: all .3s;
+    }
+
+    .ft-s:hover {
+      background: var(--y);
+      color: var(--bk);
+      border-color: var(--y);
+    }
+
+    .ft-col h5 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 18px;
+    }
+
+    .ft-ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .ft-ul li a {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.38);
+      transition: color .3s;
+    }
+
+    .ft-ul li a:hover {
+      color: var(--y);
+    }
+
+    .ft-bot {
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .ft-copy {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.24);
+    }
+
+    .ft-copy span {
+      color: var(--y);
+    }
+
+    /* MOBILE DRAWER */
+    .mob-drw {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 76%;
+      max-width: 300px;
+      height: 100vh;
+      background: var(--dk2);
+      z-index: 2000;
+      padding: 24px 30px 40px;
+      transition: right .4s;
+      border-left: 1px solid rgba(255, 214, 0, 0.09);
+    }
+
+    .mob-drw.open {
+      right: 0;
+    }
+
+    .mob-drw ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mob-drw ul a {
+      display: block;
+      padding: 12px 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.68);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      transition: color .3s;
+    }
+
+    .mob-drw ul a:hover {
+      color: var(--y);
+    }
+
+    .mob-cta {
+      display: block;
+      margin-top: 28px;
+      text-align: center;
+      background: var(--y);
+      color: var(--bk);
+      font-weight: 800;
+      padding: 14px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .mob-ov {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 1999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .4s;
+    }
+
+    .mob-ov.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* ANIMATIONS */
+    .gal-item {
+      animation: fadeUp .5s var(--ease) both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    @media(max-width:1200px) {
+      .gal-grid {
+        columns: 3;
+      }
+    }
+
+    @media(max-width:1024px) {
+      .fs-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .fs-big {
+        grid-row: auto;
+      }
+
+      .moments-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .moments-intro {
+        grid-template-columns: 1fr;
+      }
+
+      .ss-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .ft-g {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+      }
+    }
+    @media(max-width:826px){
+       .nav-links {
+        display: none;
+      }
+
+      .hbg {
+        display: flex;
+      }
+    }
+
+    @media(max-width:768px) {
+     
+
+      body {
+        cursor: auto;
+      }
+
+      #cur,
+      #cur2 {
+        display: none;
+      }
+
+      .gal-grid {
+        columns: 2;
+        padding: 0 4%;
+      }
+
+      .fs-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .moments-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .lb-prev {
+        left: -10px;
+      }
+
+      .lb-next {
+        right: -10px;
+      }
+
+      #page-cta {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .ft-g {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .cat-filters {
+        gap: 8px;
+      }
+
+      .cat-btn {
+        padding: 9px 16px;
+        font-size: 12px;
+      }
+    }
+
+    @media(max-width:480px) {
+      .gal-grid {
+        columns: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="cur"></div>
+  <div id="cur2"></div>
+  <div class="mob-ov" id="mOv" onclick="cM()"></div>
+  <div class="mob-drw" id="mDrw">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+          <button onclick="cM()" style="background:none;border:none;font-size:2rem;color:#fff;cursor:pointer;line-height:1;">&times;</button>
+        </div>
+    <ul>
+      <li><a href="index.html" onclick="cM()">Home</a></li>
+      <li><a href="about.html" onclick="cM()">About Us</a></li>
+      <li><a href="services.html" onclick="cM()">Services</a></li>
+      <li><a href="products.html" onclick="cM()">Products</a></li>
+      <li><a href="team.html" onclick="cM()">Our Team</a></li>
+      <li><a href="gallery.html" onclick="cM()">Gallery</a></li>
+
+    </ul>
+    <a href="contact.html" class="mob-cta" onclick="cM()">Contact Us &rarr;</a>
+  </div>
+
+  <nav id="nav">
+    <a href="index.html" class="nav-logo">
+      <div class="nl-box">QN</div><span class="nl-text">QUAD <em>N</em></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="gallery.html" class="active">Gallery</a></li>
+      <!-- <li><a href="testimonials.html">Testimonials</a></li> -->
+      <li><a href="contact.html" class="nav-cta-btn">Contact Us</a></li>
+    </ul>
+    <div class="hbg" id="hbg" onclick="oM()"><span></span><span></span><span></span></div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="page-hero">
+    <div class="ph-bg"><img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=1600&q=80" alt="Gallery">
+    </div>
+    <div class="ph-grid"></div>
+    <div class="ph-blob"></div>
+    <div class="ph-content">
+      
+      <h1 class="ph-h1">Our<br><em>Moments</em></h1>
+      <p class="ph-sub">A visual journey through our team milestones, client partnerships, workshops, achievements, and
+        everything that makes QUAD N more than a workplace &mdash; it&rsquo;s a community.</p>
+    </div>
+  </div>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="t-track">
+      <span class="t-item"><span class="t-dot"></span>TEAM MOMENTS</span>
+      <span class="t-item"><span class="t-dot"></span>ACHIEVEMENTS</span>
+      <span class="t-item"><span class="t-dot"></span>CLIENT MEETINGS</span>
+      <span class="t-item"><span class="t-dot"></span>WORKSHOPS</span>
+      <span class="t-item"><span class="t-dot"></span>ACTIVITIES</span>
+      <span class="t-item"><span class="t-dot"></span>CELEBRATIONS</span>
+      <span class="t-item"><span class="t-dot"></span>SITE WORK</span>
+      <span class="t-item"><span class="t-dot"></span>TRAINING</span>
+      <span class="t-item"><span class="t-dot"></span>TEAM MOMENTS</span>
+      <span class="t-item"><span class="t-dot"></span>ACHIEVEMENTS</span>
+      <span class="t-item"><span class="t-dot"></span>CLIENT MEETINGS</span>
+      <span class="t-item"><span class="t-dot"></span>WORKSHOPS</span>
+      <span class="t-item"><span class="t-dot"></span>ACTIVITIES</span>
+      <span class="t-item"><span class="t-dot"></span>CELEBRATIONS</span>
+      <span class="t-item"><span class="t-dot"></span>SITE WORK</span>
+      <span class="t-item"><span class="t-dot"></span>TRAINING</span>
+    </div>
+  </div>
+
+  <!-- GALLERY FILTER + GRID -->
+  <section id="gallery-section">
+    <div class="gal-header rv">
+      <div class="stag" style="justify-content:center;color:var(--y)">Photo Gallery</div>
+      <h2>Explore Our <em style="color:var(--y)">Story</em></h2>
+      <p>Browse through memories captured across categories. Click any image to view it full size.</p>
+    </div>
+    <div class="cat-filters rv" style="transition-delay:.15s">
+      <button class="cat-btn active" onclick="filterGal('all',this)"><span class="c-ico"><i class="fas fa-camera"></i></span> All Photos
+        <span class="c-count">42</span></button>
+      <button class="cat-btn" onclick="filterGal('team',this)"><span class="c-ico"><i class="fas fa-users"></i></span> Team Moments <span
+          class="c-count">9</span></button>
+      <button class="cat-btn" onclick="filterGal('activities',this)"><span class="c-ico"><i class="fas fa-calendar-alt"></i></span> Activities
+        <span class="c-count">7</span></button>
+      <button class="cat-btn" onclick="filterGal('achievements',this)"><span class="c-ico"><i class="fas fa-award"></i></span> Achievements
+        <span class="c-count">7</span></button>
+      <button class="cat-btn" onclick="filterGal('clients',this)"><span class="c-ico"><i class="fas fa-users"></i></span> Client Meetings
+        <span class="c-count">8</span></button>
+      <button class="cat-btn" onclick="filterGal('workshops',this)"><span class="c-ico"><i class="fas fa-chalkboard-teacher"></i></span> Workshops <span
+          class="c-count">6</span></button>
+      <button class="cat-btn" onclick="filterGal('celebrations',this)"><span class="c-ico"><i class="fas fa-gift"></i></span> Celebrations
+        <span class="c-count">5</span></button>
+    </div>
+  </section>
+
+  <!-- MASONRY GRID -->
+  <div class="gal-grid" id="galGrid">
+
+    <!-- TEAM MOMENTS -->
+    <div class="gal-item show" data-cat="team" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&q=80" alt="Team meeting">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Team Moments</div>
+        <div class="gal-caption">Weekly team sync — strategy &amp; alignment</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="team" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&q=80" alt="Office team">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Team Moments</div>
+        <div class="gal-caption">The QUAD N core team at HQ</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="team" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=600&q=80" alt="Team collaboration">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Team Moments</div>
+        <div class="gal-caption">Collaborative project planning session</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="team" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600&q=80" alt="Team lunch">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Team Moments</div>
+        <div class="gal-caption">Team lunch — bonding beyond the desk</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="team" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1543269664-56d93c1b41a6?w=600&q=80" alt="Brainstorm">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Team Moments</div>
+        <div class="gal-caption">Whiteboard brainstorm — product roadmap</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="team" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=600&q=80" alt="Team photo">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Team Moments</div>
+        <div class="gal-caption">Annual team day — Hyderabad 2024</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="team" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?w=600&q=80" alt="Discussion">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Team Moments</div>
+        <div class="gal-caption">Engineering team design review</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="team" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&q=80" alt="Team present">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Team Moments</div>
+        <div class="gal-caption">Cross-team quarterly review presentation</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="team" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1530099486328-e021101a494a?w=600&q=80" alt="Office fun">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Team Moments</div>
+        <div class="gal-caption">Friday wind-down with the crew</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+
+    <!-- ACTIVITIES -->
+    <div class="gal-item show" data-cat="activities" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&q=80" alt="Sports">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Activities</div>
+        <div class="gal-caption">QUAD N cricket league finals</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="activities" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1593810451137-5dc55105dace?w=600&q=80" alt="Hiking">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Activities</div>
+        <div class="gal-caption">Team trekking trip — Araku Valley</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="activities" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80" alt="Outing">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Activities</div>
+        <div class="gal-caption">Team outing &amp; dinner night out</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="activities" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=600&q=80" alt="Volunteering">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Activities</div>
+        <div class="gal-caption">CSR volunteering at local school</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="activities" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80" alt="Run">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Activities</div>
+        <div class="gal-caption">QUAD N team at Hyderabad Marathon 2024</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="activities" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=600&q=80" alt="Games">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Activities</div>
+        <div class="gal-caption">Indoor games &amp; team quiz night</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="activities" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1506869640319-fe1a24fd76dc?w=600&q=80" alt="Cycle">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Activities</div>
+        <div class="gal-caption">Sunday cycling initiative — go green</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+
+    <!-- ACHIEVEMENTS -->
+    <div class="gal-item show" data-cat="achievements" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=600&q=80" alt="Award">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Achievements</div>
+        <div class="gal-caption">Best IT Partner Award — TechSummit 2024</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="achievements" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=600&q=80" alt="Milestone">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Achievements</div>
+        <div class="gal-caption">500+ projects milestone celebration</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="achievements" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=600&q=80" alt="Certification">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Achievements</div>
+        <div class="gal-caption">ISO 27001 certification handover ceremony</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="achievements" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1551836022-4c4c79ecde51?w=600&q=80" alt="Trophy">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Achievements</div>
+        <div class="gal-caption">Regional IT Excellence Trophy — 2023</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="achievements" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&q=80" alt="Partnership">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Achievements</div>
+        <div class="gal-caption">Cisco Gold Partner status awarded</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="achievements" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1587560699334-cc4ff634909a?w=600&q=80" alt="Launch">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Achievements</div>
+        <div class="gal-caption">New service vertical launch — Cloud 2024</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="achievements" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1569025690938-a00729c9e1f9?w=600&q=80" alt="10year">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Achievements</div>
+        <div class="gal-caption">10-year anniversary gala dinner</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+
+    <!-- CLIENT MEETINGS -->
+    <div class="gal-item show" data-cat="clients" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1560472355-536de3962603?w=600&q=80" alt="Client meeting">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Client Meetings</div>
+        <div class="gal-caption">Quarterly business review with TECHCORP</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="clients" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&q=80" alt="Boardroom">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Client Meetings</div>
+        <div class="gal-caption">Boardroom project kick-off — FinServe</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="clients" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?w=600&q=80" alt="Handshake">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Client Meetings</div>
+        <div class="gal-caption">Contract signing — PharmaNextus deal</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="clients" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80" alt="Presentation">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Client Meetings</div>
+        <div class="gal-caption">Solution demo &amp; technical presentation</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="clients" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&q=80" alt="Client site">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Client Meetings</div>
+        <div class="gal-caption">On-site infrastructure walkthrough — BankTech</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="clients" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=600&q=80" alt="Networking event">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Client Meetings</div>
+        <div class="gal-caption">Industry networking summit — Hyderabad</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="clients" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=600&q=80" alt="Client dinner">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Client Meetings</div>
+        <div class="gal-caption">Annual client appreciation dinner 2024</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="clients" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1497032628192-86f99bcd76bc?w=600&q=80" alt="Product demo">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Client Meetings</div>
+        <div class="gal-caption">Live product demo — cloud migration</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+
+    <!-- WORKSHOPS -->
+    <div class="gal-item show" data-cat="workshops" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600&q=80" alt="Workshop">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Workshops</div>
+        <div class="gal-caption">Cybersecurity awareness workshop — 2024</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="workshops" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1558403194-611308249627?w=600&q=80" alt="Training session">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Workshops</div>
+        <div class="gal-caption">Cloud infrastructure hands-on lab</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="workshops" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1491975474562-1f4e30bc9468?w=600&q=80" alt="Tech talk">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Workshops</div>
+        <div class="gal-caption">Tech talk series — digital transformation</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="workshops" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1503428593586-e225b39bddfe?w=600&q=80" alt="Seminar">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Workshops</div>
+        <div class="gal-caption">ITIL certification prep workshop</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="workshops" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=600&q=80" alt="Hackathon">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Workshops</div>
+        <div class="gal-caption">Internal innovation hackathon 2024</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="workshops" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&q=80" alt="Lab">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Workshops</div>
+        <div class="gal-caption">Network lab setup &amp; troubleshooting drill</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+
+    <!-- CELEBRATIONS -->
+    <div class="gal-item show" data-cat="celebrations" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600&q=80" alt="Birthday">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Celebrations</div>
+        <div class="gal-caption">Office birthday surprises — team tradition</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="celebrations" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&q=80" alt="Diwali">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Celebrations</div>
+        <div class="gal-caption">Diwali pooja &amp; celebrations at HQ</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="celebrations" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600&q=80" alt="New Year">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Celebrations</div>
+        <div class="gal-caption">New Year's Eve office party 2024</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="celebrations" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?w=600&q=80" alt="Farewell">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Celebrations</div>
+        <div class="gal-caption">Warm farewell send-off for team member</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+    <div class="gal-item show" data-cat="celebrations" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=600&q=80" alt="Foundation Day">
+      <div class="gal-overlay">
+        <div class="gal-cat-tag">Celebrations</div>
+        <div class="gal-caption">QUAD N Foundation Day &mdash; 10 years strong</div>
+      </div>
+      <div class="gal-zoom"><i class="fas fa-search-plus"></i></div>
+    </div>
+
+  </div><!-- end gal-grid -->
+
+  <!-- FEATURED STRIP -->
+  <section id="featured-strip">
+    <div class="fs-intro rv">
+      <div class="stag" style="justify-content:center;color:var(--y)">Editor&rsquo;s Picks</div>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(38px,5vw,62px)">Featured <em
+          style="color:var(--y);font-style:normal">Highlights</em></h2>
+      <p>A handpicked selection of our most memorable captured moments.</p>
+    </div>
+    <div class="fs-grid rv" style="transition-delay:.2s">
+      <div class="fs-big"
+        onclick="openLBUrl('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&q=85','Annual Team Day 2024 — QUAD N Hyderabad')">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=900&q=80" alt="Featured Team">
+        <div class="fs-badge">&#11088; Featured</div>
+        <div class="fs-label">
+          <div class="fs-label-cat">Team Moments</div>
+          <div class="fs-label-title">Annual Team Day 2024 — Full squad, Hyderabad HQ</div>
+        </div>
+      </div>
+      <div class="fs-sm"
+        onclick="openLBUrl('https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=900&q=85','Best IT Partner Award — TechSummit 2024')">
+        <img src="https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=600&q=80" alt="Award">
+        <div class="fs-label">
+          <div class="fs-label-cat">Achievements</div>
+          <div class="fs-label-title">Best IT Partner Award — TechSummit 2024</div>
+        </div>
+      </div>
+      <div class="fs-sm"
+        onclick="openLBUrl('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=900&q=85','Cybersecurity Awareness Workshop')">
+        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600&q=80" alt="Workshop">
+        <div class="fs-label">
+          <div class="fs-label-cat">Workshops</div>
+          <div class="fs-label-title">Cybersecurity awareness workshop</div>
+        </div>
+      </div>
+      <div class="fs-sm"
+        onclick="openLBUrl('https://images.unsplash.com/photo-1560472355-536de3962603?w=900&q=85','Quarterly Business Review — TECHCORP')">
+        <img src="https://images.unsplash.com/photo-1560472355-536de3962603?w=600&q=80" alt="Client">
+        <div class="fs-label">
+          <div class="fs-label-cat">Client Meetings</div>
+          <div class="fs-label-title">QBR with TECHCORP leadership team</div>
+        </div>
+      </div>
+      <div class="fs-sm"
+        onclick="openLBUrl('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=900&q=85','Diwali Celebrations at HQ')">
+        <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&q=80" alt="Diwali">
+        <div class="fs-label">
+          <div class="fs-label-cat">Celebrations</div>
+          <div class="fs-label-title">Diwali pooja &amp; festivities at HQ</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="ss">
+    <div class="ss-row">
+      <div class="ssi rv">
+        <div class="ssi-n">42<span style="font-size:.45em">+</span></div>
+        <div class="ssi-l">Photos in Gallery</div>
+      </div>
+      <div class="ssi rv" style="transition-delay:.1s">
+        <div class="ssi-n">6</div>
+        <div class="ssi-l">Categories</div>
+      </div>
+      <div class="ssi rv" style="transition-delay:.2s">
+        <div class="ssi-n" data-count="10">0</div>
+        <div class="ssi-l">Years Documented</div>
+      </div>
+      <div class="ssi rv" style="transition-delay:.3s">
+        <div class="ssi-n" data-count="200">0</div>
+        <div class="ssi-l">Team Smiles</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOMENTS CARDS -->
+  <section id="moments">
+    <div class="moments-intro">
+      <div class="rv">
+        <div class="stag" style="color:var(--y)">Behind the Scenes</div>
+        <h2>Life at <em>QUAD N</em></h2>
+      </div>
+      <p class="rv" style="transition-delay:.15s;color:rgba(255,255,255,0.5);font-size:15.5px;line-height:1.85;">Beyond
+        the projects and deliverables, QUAD N is a place where relationships are built, growth is celebrated, and every
+        person feels genuinely valued. Here's a glimpse into what makes our culture special.</p>
+    </div>
+    <div class="moments-grid">
+      <div class="moment-card rv">
+        <div class="mc-img-w">
+          <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=600&q=80" alt="Team culture">
+          <div class="mc-cat">Team Moments</div>
+        </div>
+        <div class="mc-body">
+          <div class="mc-title">Building More Than Projects</div>
+          <p class="mc-desc">Our team doesn't just build IT infrastructure — they build friendships, trust, and a
+            culture of shared purpose that reflects in every client interaction.</p>
+          <div class="mc-meta"><span><i class="fas fa-users"></i></span> 80+ Team Members &nbsp;&middot;&nbsp; <span><i class="fas fa-map-marker-alt"></i></span>
+            Hyderabad, India</div>
+        </div>
+      </div>
+      <div class="moment-card rv" style="transition-delay:.1s">
+        <div class="mc-img-w">
+          <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600&q=80" alt="Learning">
+          <div class="mc-cat">Workshops</div>
+        </div>
+        <div class="mc-body">
+          <div class="mc-title">A Culture of Continuous Learning</div>
+          <p class="mc-desc">We invest heavily in skills development — from vendor certifications to in-house workshops
+            and industry seminars — ensuring our team stays at the cutting edge.</p>
+          <div class="mc-meta"><span><i class="fas fa-chalkboard-teacher"></i></span> 20+ Workshops/Year &nbsp;&middot;&nbsp; <span><i class="fas fa-graduation-cap"></i></span> 50+
+            Certifications</div>
+        </div>
+      </div>
+      <div class="moment-card rv" style="transition-delay:.2s">
+        <div class="mc-img-w">
+          <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&q=80" alt="Celebrations">
+          <div class="mc-cat">Celebrations</div>
+        </div>
+        <div class="mc-body">
+          <div class="mc-title">We Celebrate Every Win</div>
+          <p class="mc-desc">From festivals and milestones to personal achievements and birthdays, we make every reason
+            an excuse to celebrate together as a QUAD N family.</p>
+          <div class="mc-meta"><span><i class="fas fa-gift"></i></span> Monthly Celebrations &nbsp;&middot;&nbsp;
+            <span><i class="fas fa-heart"></i></span> One Team
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div id="page-cta">
+    <div class="cta-l rv">
+      <h2>Want to Be<br>Part of Our<br>Story?</h2>
+      <p>We're always looking for talented, passionate people to join the QUAD N family. Explore career opportunities or
+        reach out to us directly.</p>
+    </div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;" class="rv">
+      <a href="contact.html" class="btn-dk">Join Our Team &rarr;</a>
+      <a href="about.html" class="btn-bdr">Learn About Us</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="ft-g">
+      <div>
+        <div class="ft-bn">QUAD <em>N</em> ENTERPRISES</div>
+        <p class="ft-tag-p">Your trusted partner in IT infrastructure and facility management excellence, delivering
+          innovative solutions that power business growth across diverse industries.</p>
+        <div class="ft-soc-w"><a href="#" class="ft-s"><i class="fab fa-linkedin-in"></i></a><a href="#" class="ft-s"><i class="fa-solid fa-x"></i></a><a href="#" class="ft-s"><i class="fab fa-facebook-f"></i></a><a href="#" class="ft-s"><i class="fab fa-youtube"></i></a></div>
+      </div>
+      <div class="ft-col">
+        <h5>Services</h5>
+        <ul class="ft-ul">
+          <li><a href="services.html">IT Infrastructure</a></li>
+          <li><a href="services.html">Cloud Solutions</a></li>
+          <li><a href="services.html">Network Security</a></li>
+          <li><a href="services.html">Facility Management</a></li>
+          <li><a href="services.html">Consulting</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h5>Company</h5>
+        <ul class="ft-ul">
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="team.html">Our Team</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="testimonials.html">Testimonials</a></li>
+          <li><a href="contact.html">Careers</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h5>Contact</h5>
+        <ul class="ft-ul">
+          <li><a href="tel:+918886188861">+91 88861 88861</a></li>
+          <li><a href="mailto:info@quadnenterprises.com">info@quadnenterprises.com</a></li>
+          <li><a href="#">Ashok Nagar, Hyderabad</a></li>
+          <li><a href="#">500 020, Telangana, India</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <span class="ft-copy">Copyright © 2026 All rights reserved. Designed by <span>Saanvika Software Solutions</span></span>
+      <span class="ft-copy">Privacy Policy · Terms of Service</span>
+    </div>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" onclick="closeLBOutside(event)">
+    <div class="lb-inner">
+      <div class="lb-close" onclick="closeLB()">&#215;</div>
+      <div class="lb-prev" onclick="lbNav(-1)">&#8592;</div>
+      <img id="lb-img" src="" alt="">
+      <div class="lb-next" onclick="lbNav(1)">&#8594;</div>
+      <div class="lb-caption" id="lb-caption"></div>
+    </div>
+  </div>
+
+  <script>
+        // Close sidebar on resize if width > 826px
+        window.addEventListener('resize', function() {
+          if (window.innerWidth > 826) {
+            if (typeof cM === 'function') cM();
+          }
+        });
+    /* CURSOR */
+    const cur = document.getElementById('cur'), cur2 = document.getElementById('cur2');
+    document.addEventListener('mousemove', e => { cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px'; cur2.style.left = e.clientX + 'px'; cur2.style.top = e.clientY + 'px'; });
+
+    /* NAV */
+    window.addEventListener('scroll', () => document.getElementById('nav').classList.toggle('shrink', scrollY > 60));
+    function oM() { document.getElementById('mDrw').classList.add('open'); document.getElementById('mOv').classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function cM() { document.getElementById('mDrw').classList.remove('open'); document.getElementById('mOv').classList.remove('open'); document.body.style.overflow = ''; }
+
+    /* SCROLL REVEAL */
+    const io = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) x.target.classList.add('on'); }), { threshold: 0.08 });
+    document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+    /* COUNTER */
+    function runCount(el) { const t = parseInt(el.dataset.count); if (!t) return; let n = 0, s = t / 55; const iv = setInterval(() => { n = Math.min(n + s, t); el.textContent = Math.floor(n) + '+'; if (n >= t) clearInterval(iv); }, 20); }
+    const cio = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) { runCount(x.target); cio.unobserve(x.target); } }));
+    document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
+
+    /* GALLERY FILTER */
+    function filterGal(cat, btn) {
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const items = document.querySelectorAll('.gal-item');
+      items.forEach((item, i) => {
+        const match = cat === 'all' || item.dataset.cat === cat;
+        item.classList.remove('show');
+        if (match) {
+          setTimeout(() => {
+            item.classList.add('show');
+            item.style.animationDelay = (i % 12) * 0.04 + 's';
+          }, i % 12 * 30);
+        }
+      });
+    }
+
+    /* LIGHTBOX */
+    let lbItems = [], lbIdx = 0;
+    function buildLBItems() {
+      lbItems = [];
+      document.querySelectorAll('.gal-item.show').forEach(item => {
+        const img = item.querySelector('img');
+        const cap = item.querySelector('.gal-caption');
+        const catTag = item.querySelector('.gal-cat-tag');
+        lbItems.push({ src: img.src.replace('w=600', 'w=1200'), caption: (catTag ? catTag.textContent + ' — ' : '' + (cap ? cap.textContent : '')) });
+      });
+    }
+    function openLB(item) {
+      buildLBItems();
+      const img = item.querySelector('img');
+      const src = img.src.replace('w=600', 'w=1200');
+      lbIdx = lbItems.findIndex(i => i.src === src);
+      if (lbIdx < 0) lbIdx = 0;
+      showLB();
+    }
+    function openLBUrl(src, caption) {
+      lbItems = [{ src, caption }]; lbIdx = 0; showLB();
+    }
+    function showLB() {
+      if (lbIdx < 0) lbIdx = lbItems.length - 1;
+      if (lbIdx >= lbItems.length) lbIdx = 0;
+      document.getElementById('lb-img').src = lbItems[lbIdx].src;
+      document.getElementById('lb-caption').innerHTML = '<span>' + lbItems[lbIdx].caption + '</span>';
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLB() { document.getElementById('lightbox').classList.remove('open'); document.body.style.overflow = ''; }
+    function closeLBOutside(e) { if (e.target === document.getElementById('lightbox')) closeLB(); }
+    function lbNav(dir) { lbIdx += dir; showLB(); }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLB();
+      if (e.key === 'ArrowLeft') lbNav(-1);
+      if (e.key === 'ArrowRight') lbNav(1);
+    });
+  </script>
+</body>
+
+</html>

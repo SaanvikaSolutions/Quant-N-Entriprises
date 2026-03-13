@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | QUAD N Enterprises</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --y: #FFD600;
+      --yd: #F9A825;
+      --bk: #080808;
+      --dk: #111111;
+      --dk2: #181818;
+      --dk3: #222222;
+      --wh: #FFFFFF;
+      --gl: #F5F5F5;
+      --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bk);
+      color: var(--wh);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--dk);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--y);
+      border-radius: 3px;
+    }
+
+    #cur {
+      width: 10px;
+      height: 10px;
+      background: var(--y);
+      border-radius: 50%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      mix-blend-mode: difference;
+    }
+
+    #cur2 {
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid rgba(255, 214, 0, 0.5);
+      border-radius: 50%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: left .12s, top .12s;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      background: rgba(8, 8, 8, 0.92);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(255, 214, 0, 0.07);
+      transition: height .4s;
+    }
+
+    nav.shrink {
+      height: 60px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .nl-box {
+      width: 38px;
+      height: 38px;
+      background: var(--y);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      color: var(--bk);
+      transition: transform .3s;
+    }
+
+    .nl-box:hover {
+      transform: rotate(-6deg) scale(1.1);
+    }
+
+    .nl-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 3px;
+    }
+
+    .nl-text em {
+      color: var(--y);
+      font-style: normal;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-links a {
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.58);
+      padding: 8px 14px;
+      border-radius: 4px;
+      transition: color .3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--y);
+    }
+
+    .nav-cta-btn {
+      background: var(--y) !important;
+      color: var(--bk) !important;
+      font-weight: 700 !important;
+      padding: 9px 22px !important;
+      border-radius: 5px !important;
+    }
+
+    .hbg {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hbg span {
+      width: 24px;
+      height: 2px;
+      background: var(--wh);
+      border-radius: 2px;
+    }
+
+    /* HERO */
+    .page-hero {
+      min-height: 65vh;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background: var(--bk);
+      padding: 0 5% 80px;
+      margin-top: 76px;
+    }
+
+    .ph-bg {
+      position: absolute;
+      inset: 0;
+    }
+
+    .ph-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.13;
+    }
+
+    .ph-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, var(--bk) 0%, rgba(8, 8, 8, 0.4) 60%, transparent 100%);
+      z-index: 1;
+    }
+
+    .ph-grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255, 214, 0, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 214, 0, 0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    .ph-blob {
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(255, 214, 0, 0.1) 0%, transparent 65%);
+      top: -150px;
+      right: -120px;
+      animation: bf 10s ease-in-out infinite;
+    }
+
+    @keyframes bf {
+
+      0%,
+      100% {
+        transform: scale(1)
+      }
+
+      50% {
+        transform: scale(1.08) translateY(-20px)
+      }
+    }
+
+    .ph-blob2 {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(255, 214, 0, 0.07) 0%, transparent 65%);
+      bottom: -80px;
+      left: 10%;
+      animation: bf 14s ease-in-out infinite reverse;
+    }
+
+    .ph-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+    }
+
+    .ph-crumb {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.35);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .ph-crumb span {
+      color: var(--y);
+    }
+
+    .ph-crumb::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: rgba(255, 214, 0, 0.4);
+    }
+
+    .ph-h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(66px, 11vw, 130px);
+      line-height: 0.88;
+      opacity: 0;
+      animation: up .9s .2s forwards;
+      margin-top:60px;
+    }
+
+    .ph-h1 em {
+      color: var(--y);
+      font-style: normal;
+      display: block;
+    }
+
+    .ph-sub {
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.5);
+      max-width: 540px;
+      line-height: 1.7;
+      margin-top: 20px;
+      opacity: 0;
+      animation: up .9s .4s forwards;
+    }
+
+    @keyframes up {
+      from {
+        opacity: 0;
+        transform: translateY(28px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    /* TICKER */
+    .ticker {
+      background: var(--y);
+      padding: 14px 0;
+      overflow: hidden;
+    }
+
+    .t-track {
+      display: flex;
+      white-space: nowrap;
+      animation: tick 28s linear infinite;
+    }
+
+    .t-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0 36px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      letter-spacing: 3px;
+      color: var(--bk);
+    }
+
+    .t-dot {
+      width: 5px;
+      height: 5px;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    @keyframes tick {
+      0% {
+        transform: translateX(0)
+      }
+
+      100% {
+        transform: translateX(-50%)
+      }
+    }
+
+    /* SHARED */
+    .stag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--yd);
+      margin-bottom: 14px;
+    }
+
+    .stag::before {
+      content: '';
+      width: 28px;
+      height: 2px;
+      background: var(--yd);
+    }
+
+    .rv {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity .7s var(--ease), transform .7s var(--ease);
+    }
+
+    .rv.on {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== QUICK CONTACT CARDS ===== */
+    #quick {
+      background: var(--dk);
+      padding: 90px 5%;
+    }
+
+    .qc-header {
+      text-align: center;
+      margin-bottom: 54px;
+    }
+
+    .qc-header h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(42px, 6vw, 70px);
+      line-height: 0.93;
+      margin-bottom: 14px;
+    }
+
+    .qc-header p {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.44);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    .qc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .qc-card {
+      background: var(--dk2);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      padding: 32px 26px;
+      text-align: center;
+      transition: transform .4s var(--ease), border-color .3s, box-shadow .4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .qc-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--y);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform .4s var(--ease);
+    }
+
+    .qc-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255, 214, 0, 0.35);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    .qc-card:hover::after {
+      transform: scaleX(1);
+    }
+
+    .qc-icon-wrap {
+      width: 64px;
+      height: 64px;
+      background: rgba(255, 214, 0, 0.1);
+      border: 1.5px solid rgba(255, 214, 0, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 28px;
+      transition: background .3s, transform .3s;
+    }
+
+    .qc-card:hover .qc-icon-wrap {
+      background: var(--y);
+      transform: scale(1.1);
+    }
+
+    .qc-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.36);
+      margin-bottom: 10px;
+    }
+
+    .qc-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--wh);
+      margin-bottom: 6px;
+      line-height: 1.4;
+      overflow-wrap: break-word;
+    word-break: break-all;
+    }
+
+    .qc-sub {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.38);
+    }
+
+    .qc-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--y);
+      letter-spacing: 0.5px;
+      transition: gap .3s;
+    }
+
+    .qc-card:hover .qc-action {
+      gap: 10px;
+    }
+
+    /* ===== MAIN CONTACT SECTION ===== */
+    #contact-main {
+      background: var(--bk);
+      padding: 100px 5%;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    /* Left info */
+    .ci-stag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--y);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ci-stag::before {
+      content: '';
+      width: 28px;
+      height: 2px;
+      background: var(--y);
+    }
+
+    .ci-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(32px, 4vw, 50px);
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+
+    .ci-title em {
+      color: var(--y);
+      font-style: italic;
+    }
+
+    .ci-body {
+      font-size: 15.5px;
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1.85;
+      margin-bottom: 38px;
+    }
+
+    .ci-items {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      margin-bottom: 38px;
+    }
+
+    .ci-item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .ci-ico {
+      width: 48px;
+      height: 48px;
+      background: rgba(255, 214, 0, 0.1);
+      border: 1px solid rgba(255, 214, 0, 0.2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      transition: background .3s;
+    }
+
+    .ci-item:hover .ci-ico {
+      background: var(--y);
+    }
+
+    .ci-item-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.32);
+      margin-bottom: 5px;
+    }
+
+    .ci-item-val {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--wh);
+      line-height: 1.5;
+    }
+
+    .ci-item-val a {
+      color: var(--wh);
+      transition: color .3s;
+    }
+
+    .ci-item-val a:hover {
+      color: var(--y);
+    }
+
+    .ci-hours {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 22px 24px;
+    }
+
+    .ch-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.36);
+      margin-bottom: 14px;
+    }
+
+    .ch-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 11.5px;
+    }
+
+    .ch-row:last-child {
+      border-bottom: none;
+    }
+
+    .ch-day {
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .ch-time {
+      font-weight: 700;
+      color: var(--wh);
+    }
+
+    .ch-time.open {
+      color: var(--y);
+    }
+
+    .ch-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: rgba(255, 214, 0, 0.15);
+      color: var(--y);
+    }
+
+    /* FORM */
+    .cf-wrap {
+      background: var(--dk2);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 18px;
+      padding: 46px;
+    }
+
+    .cf-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      margin-bottom: 6px;
+      letter-spacing: 1px;
+    }
+
+    .cf-sub {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.42);
+      margin-bottom: 32px;
+    }
+
+    .cf-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .cf-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .cf-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .cf-label span {
+      color: var(--y);
+    }
+
+    .cf-input,
+    .cf-select,
+    .cf-textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1.5px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      color: var(--wh);
+      outline: none;
+      transition: border-color .3s, background .3s;
+    }
+
+    .cf-input:focus,
+    .cf-select:focus,
+    .cf-textarea:focus {
+      border-color: var(--y);
+      background: rgba(255, 214, 0, 0.04);
+    }
+
+    .cf-input::placeholder,
+    .cf-textarea::placeholder {
+      color: rgba(255, 255, 255, 0.22);
+    }
+
+    .cf-select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23FFD600' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+    }
+
+    .cf-select option {
+      background: var(--dk2);
+      color: var(--wh);
+    }
+
+    .cf-textarea {
+      resize: vertical;
+      min-height: 130px;
+      line-height: 1.7;
+    }
+
+    .cf-check-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .cf-check {
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      cursor: pointer;
+      appearance: none;
+      transition: background .2s, border-color .2s;
+    }
+
+    .cf-check:checked {
+      background: var(--y);
+      border-color: var(--y);
+    }
+
+    .cf-check-txt {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.42);
+      line-height: 1.6;
+    }
+
+    .cf-check-txt a {
+      color: var(--y);
+    }
+
+    .cf-submit {
+      width: 100%;
+      background: var(--y);
+      color: var(--bk);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 18px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .cf-submit:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 40px rgba(255, 214, 0, 0.45);
+    }
+
+    .cf-submit svg {
+      transition: transform .3s;
+    }
+
+    .cf-submit:hover svg {
+      transform: translateX(5px);
+    }
+
+    .cf-success {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .cf-success-icon {
+      font-size: 56px;
+      margin-bottom: 16px;
+    }
+
+    .cf-success h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      margin-bottom: 8px;
+      color: var(--y);
+    }
+
+    .cf-success p {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1.7;
+    }
+
+    /* ===== MAP SECTION ===== */
+    #map-section {
+      background: var(--dk);
+      padding: 0;
+    }
+
+    .map-header {
+      padding: 80px 5% 50px;
+      text-align: center;
+    }
+
+    .map-header h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(42px, 6vw, 70px);
+      line-height: 0.93;
+      margin-bottom: 14px;
+    }
+
+    .map-header p {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.44);
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    .map-wrap {
+      position: relative;
+      width: 100%;
+      height: 460px;
+      overflow: hidden;
+    }
+
+    .map-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      filter: invert(90%) hue-rotate(180deg) grayscale(20%);
+    }
+
+    .map-pin {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--y);
+      padding: 12px 22px;
+      border-radius: 50px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--bk);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 30px rgba(255, 214, 0, 0.5);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .map-offices {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding: 0 5% 80px;
+      background: var(--dk);
+    }
+
+    .mo-card {
+      background: var(--dk2);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      padding: 28px;
+      transition: border-color .3s, transform .3s;
+    }
+
+    .mo-card:hover {
+      border-color: rgba(255, 214, 0, 0.3);
+      transform: translateY(-5px);
+    }
+
+    .mo-flag {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .mo-city {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--wh);
+      margin-bottom: 4px;
+    }
+
+    .mo-type {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--y);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .mo-addr {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.45);
+      line-height: 1.7;
+    }
+
+    .mo-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--y);
+      transition: gap .3s;
+    }
+
+    .mo-card:hover .mo-cta {
+      gap: 11px;
+    }
+
+    /* ===== SOCIAL / CONNECT ===== */
+    #connect {
+      background: var(--wh);
+      padding: 90px 5%;
+    }
+
+    .connect-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .connect-left h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(32px, 4vw, 48px);
+      color: var(--bk);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .connect-left h2 em {
+      color: var(--yd);
+      font-style: italic;
+    }
+
+    .connect-left p {
+      font-size: 15.5px;
+      color: #555;
+      line-height: 1.85;
+      margin-bottom: 32px;
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .soc-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      background: var(--gl);
+      transition: border-color .3s, transform .3s, box-shadow .3s;
+    }
+
+    .soc-card:hover {
+      border-color: var(--y);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(255, 214, 0, 0.1);
+    }
+
+    .soc-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      font-weight: 700;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 16px;
+    }
+
+    .soc-ico.li {
+      background: #0077B5;
+      color: var(--wh);
+    }
+
+    .soc-ico.tw {
+      background: #1DA1F2;
+      color: var(--wh);
+    }
+
+    .soc-ico.fb {
+      background: #1877F2;
+      color: var(--wh);
+    }
+
+    .soc-ico.yt {
+      background: #FF0000;
+      color: var(--wh);
+    }
+
+    .soc-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--bk);
+    }
+
+    .soc-handle {
+      font-size: 12px;
+      color: #888;
+    }
+
+    .connect-right {
+      position: relative;
+    }
+
+    .connect-img {
+      width: 100%;
+      border-radius: 16px;
+      aspect-ratio: 1;
+      object-fit: cover;
+    }
+
+    .connect-badge {
+      position: absolute;
+      bottom: -18px;
+      left: -18px;
+      background: var(--y);
+      padding: 20px 24px;
+      border-radius: 12px;
+      box-shadow: 0 16px 40px rgba(255, 214, 0, 0.4);
+    }
+
+    .cb-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 40px;
+      color: var(--bk);
+      line-height: 1;
+    }
+
+    .cb-txt {
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(0, 0, 0, 0.6);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ===== FAQ ===== */
+    #faq {
+      background: var(--dk);
+      padding: 100px 5%;
+    }
+
+    .faq-header {
+      text-align: center;
+      margin-bottom: 54px;
+    }
+
+    .faq-header h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(42px, 6vw, 70px);
+      line-height: 0.93;
+      margin-bottom: 14px;
+    }
+
+    .faq-header p {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.44);
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    .faq-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .faq-item {
+      border: 1.5px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color .3s;
+    }
+
+    .faq-item.open {
+      border-color: rgba(255, 214, 0, 0.45);
+    }
+
+    .faq-q {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 24px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--wh);
+      gap: 14px;
+      user-select: none;
+    }
+
+    .faq-arr {
+      width: 30px;
+      height: 30px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+      transition: transform .3s, background .3s;
+    }
+
+    .faq-item.open .faq-arr {
+      transform: rotate(45deg);
+      background: var(--y);
+      color: var(--bk);
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s var(--ease), padding .3s;
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 200px;
+      padding: 0 24px 20px;
+    }
+
+    .faq-a p {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.48);
+      line-height: 1.75;
+    }
+
+    /* ===== STATS ===== */
+    .ss {
+      background: var(--y);
+      padding: 70px 5%;
+    }
+
+    .ss-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .ssi {
+      text-align: center;
+      padding: 20px 10px;
+      border-right: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .ssi:last-child {
+      border-right: none;
+    }
+
+    .ssi-n {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 64px;
+      color: var(--bk);
+      line-height: 1;
+    }
+
+    .ssi-l {
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(0, 0, 0, 0.58);
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--bk);
+      padding: 80px 5% 36px;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .ft-g {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 54px;
+      margin-bottom: 54px;
+    }
+
+    .ft-bn {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px;
+      letter-spacing: 3px;
+    }
+
+    .ft-bn em {
+      color: var(--y);
+      font-style: normal;
+    }
+
+    .ft-tp {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.38);
+      line-height: 1.7;
+      margin: 14px 0 22px;
+      max-width: 300px;
+    }
+
+    .ft-soc-w {
+      display: flex;
+      gap: 10px;
+    }
+
+    .ft-s {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.48);
+      transition: all .3s;
+    }
+
+    .ft-s:hover {
+      background: var(--y);
+      color: var(--bk);
+      border-color: var(--y);
+    }
+
+    .ft-col h5 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 18px;
+    }
+
+    .ft-ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .ft-ul li a {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.38);
+      transition: color .3s;
+    }
+
+    .ft-ul li a:hover {
+      color: var(--y);
+    }
+
+    .ft-bot {
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .ft-copy {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.24);
+    }
+
+    .ft-copy span {
+      color: var(--y);
+    }
+
+    /* MOBILE */
+    .mob-drw {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 76%;
+      max-width: 300px;
+      height: 100vh;
+      background: var(--dk2);
+      z-index: 2000;
+      padding: 24px 30px 40px;
+      transition: right .4s;
+      border-left: 1px solid rgba(255, 214, 0, 0.09);
+    }
+
+    .mob-drw.open {
+      right: 0;
+    }
+
+    .mob-drw ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mob-drw ul a {
+      display: block;
+      padding: 12px 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.68);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      transition: color .3s;
+    }
+
+    .mob-drw ul a:hover {
+      color: var(--y);
+    }
+
+    .mob-cta {
+      display: block;
+      margin-top: 28px;
+      text-align: center;
+      background: var(--y);
+      color: var(--bk);
+      font-weight: 800;
+      padding: 14px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .mob-ov {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 1999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .4s;
+    }
+
+    .mob-ov.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    @media(max-width:1024px) {
+      .qc-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+
+      .map-offices {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .connect-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .faq-cols {
+        grid-template-columns: 1fr;
+      }
+
+      .ft-g {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+      }
+
+      .ss-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width:826px){
+      .nav-links {
+        display: none;
+      }
+
+      .hbg {
+        display: flex;
+      }
+    }
+
+    @media(max-width:768px) {
+      
+
+      body {
+        cursor: auto;
+      }
+
+      #cur,
+      #cur2 {
+        display: none;
+      }
+
+      .qc-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .cf-row {
+        grid-template-columns: 1fr;
+      }
+
+      .map-offices {
+        grid-template-columns: 1fr;
+      }
+
+      .social-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .connect-right {
+        display: none;
+      }
+
+      .ft-g {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .map-wrap {
+        height: 320px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="cur"></div>
+  <div id="cur2"></div>
+  <div class="mob-ov" id="mOv" onclick="cM()"></div>
+  <div class="mob-drw" id="mDrw">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+      <button onclick="cM()" style="background:none;border:none;font-size:2rem;color:#fff;cursor:pointer;line-height:1;">&times;</button>
+    </div>
+    <ul>
+      <li><a href="index.html" onclick="cM()">Home</a></li>
+      <li><a href="about.html" onclick="cM()">About Us</a></li>
+      <li><a href="services.html" onclick="cM()">Services</a></li>
+      <li><a href="products.html" onclick="cM()">Products</a></li>
+      <li><a href="team.html" onclick="cM()">Our Team</a></li>
+      <li><a href="gallery.html" onclick="cM()">Gallery</a></li>
+    </ul>
+    <a href="contact.html" class="mob-cta" onclick="cM()">Contact Us &rarr;</a>
+  </div>
+
+  <nav id="nav">
+    <a href="index.html" class="nav-logo">
+      <div class="nl-box">QN</div><span class="nl-text">QUAD <em>N</em></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <!-- <li><a href="testimonials.html">Testimonials</a></li> -->
+      <li><a href="contact.html" class="active nav-cta-btn">Contact Us</a></li>
+    </ul>
+    <div class="hbg" id="hbg" onclick="oM()"><span></span><span></span><span></span></div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="page-hero">
+    <div class="ph-bg"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&q=80"
+        alt="Contact"></div>
+    <div class="ph-grid"></div>
+    <div class="ph-blob"></div>
+    <div class="ph-blob2"></div>
+    <div class="ph-content">
+      
+      <h1 class="ph-h1">Let's<br><em>Connect</em></h1>
+      <p class="ph-sub">Whether you have a project in mind, a question about our services, or simply want to explore how
+        QUAD N can help &mdash; we&rsquo;re ready to listen and respond fast.</p>
+    </div>
+  </div>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="t-track">
+      <span class="t-item"><span class="t-dot"></span>GET IN TOUCH</span>
+      <span class="t-item"><span class="t-dot"></span>REQUEST A QUOTE</span>
+      <span class="t-item"><span class="t-dot"></span>SCHEDULE A CALL</span>
+      <span class="t-item"><span class="t-dot"></span>VISIT OUR OFFICE</span>
+      <span class="t-item"><span class="t-dot"></span>24/7 SUPPORT</span>
+      <span class="t-item"><span class="t-dot"></span>FAST RESPONSE</span>
+      <span class="t-item"><span class="t-dot"></span>HYDERABAD, INDIA</span>
+      <span class="t-item"><span class="t-dot"></span>GET IN TOUCH</span>
+      <span class="t-item"><span class="t-dot"></span>REQUEST A QUOTE</span>
+      <span class="t-item"><span class="t-dot"></span>SCHEDULE A CALL</span>
+      <span class="t-item"><span class="t-dot"></span>VISIT OUR OFFICE</span>
+      <span class="t-item"><span class="t-dot"></span>24/7 SUPPORT</span>
+      <span class="t-item"><span class="t-dot"></span>FAST RESPONSE</span>
+      <span class="t-item"><span class="t-dot"></span>HYDERABAD, INDIA</span>
+    </div>
+  </div>
+
+  <!-- QUICK CONTACT CARDS -->
+  <section id="quick">
+    <div class="qc-header rv">
+      <div class="stag" style="justify-content:center;color:var(--y)">Reach Us Instantly</div>
+      <h2>Four Ways to <em style="color:var(--y)">Reach Us</em></h2>
+      <p>Pick the channel that works best for you &mdash; we promise a prompt, professional response every time.</p>
+    </div>
+    <div class="qc-grid">
+      <div class="qc-card rv">
+        <div class="qc-icon-wrap"><i class="fas fa-phone-alt"></i></div>
+        <div class="qc-label">Call Us</div>
+        <div class="qc-value">+91 88861 88861</div>
+        <div class="qc-sub">Mon&ndash;Sat, 9am&ndash;7pm IST</div>
+        <a href="tel:+918886188861" class="qc-action">Call Now &rarr;</a>
+      </div>
+      <div class="qc-card rv" style="transition-delay:.1s">
+        <div class="qc-icon-wrap"><i class="fas fa-envelope"></i></div>
+        <div class="qc-label">Email Us</div>
+        <div class="qc-value">info@quadnenterprises.com</div>
+        <div class="qc-sub">Reply within 4 business hours</div>
+        <a href="mailto:info@quadnenterprises.com" class="qc-action">Send Email &rarr;</a>
+      </div>
+      <div class="qc-card rv" style="transition-delay:.2s">
+        <div class="qc-icon-wrap"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="qc-label">Visit Us</div>
+        <div class="qc-value">Ashok Nagar, Hyderabad</div>
+        <div class="qc-sub">500 020, Telangana, India</div>
+        <a href="https://maps.google.com" target="_blank" class="qc-action">Get Directions &rarr;</a>
+      </div>
+      <div class="qc-card rv" style="transition-delay:.3s">
+        <div class="qc-icon-wrap"><i class="fas fa-headset"></i></div>
+        <div class="qc-label">24/7 Support</div>
+        <div class="qc-value">support@quadnenterprises.com</div>
+        <div class="qc-sub">For existing clients only</div>
+        <a href="mailto:support@quadnenterprises.com" class="qc-action">Open Ticket &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTACT -->
+  <section id="contact-main">
+    <div class="contact-grid">
+      <!-- LEFT INFO -->
+      <div class="rv">
+        <div class="ci-stag">Talk to Us</div>
+        <h2 class="ci-title">We&rsquo;d Love to<br><em>Hear from You</em></h2>
+        <p class="ci-body">Tell us about your project, your challenges, or even just your curiosity about what we do.
+          Our team of experts responds to every genuine inquiry — and we typically turn around proposals within 24 hours
+          of an initial call.</p>
+        <div class="ci-items">
+          <div class="ci-item">
+            <div class="ci-ico"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <div class="ci-item-label">Head Office</div>
+              <div class="ci-item-val">1-10-16, Flat No. 502, Raja Ratnam Mansion,<br>Street No. 4, Ashok
+                Nagar,<br>Hyderabad &mdash; 500 020, Telangana, India</div>
+            </div>
+          </div>
+          <div class="ci-item">
+            <div class="ci-ico"><i class="fas fa-phone-alt"></i></div>
+            <div>
+              <div class="ci-item-label">Phone</div>
+              <div class="ci-item-val"><a href="tel:+918886188861">+91 88861 88861</a></div>
+            </div>
+          </div>
+          <div class="ci-item">
+            <div class="ci-ico"><i class="fas fa-envelope"></i></div>
+            <div>
+              <div class="ci-item-label">Email</div>
+              <div class="ci-item-val"><a href="mailto:info@quadnenterprises.com">info@quadnenterprises.com</a></div>
+            </div>
+          </div>
+          <div class="ci-item">
+            <div class="ci-ico"><i class="fas fa-globe"></i></div>
+            <div>
+              <div class="ci-item-label">Website</div>
+              <div class="ci-item-val"><a href="http://www.quadnenterprises.com"
+                  target="_blank">www.quadnenterprises.com</a></div>
+            </div>
+          </div>
+        </div>
+        <div class="ci-hours">
+          <div class="ch-title">&#128336;&nbsp; Business Hours</div>
+          <div class="ch-row"><span class="ch-day">Monday &ndash; Friday</span><span class="ch-time open">9:00 AM
+              &ndash; 7:00 PM <span class="ch-badge">Open</span></span></div>
+          <div class="ch-row"><span class="ch-day">Saturday</span><span class="ch-time open">10:00 AM &ndash; 4:00 PM
+              <span class="ch-badge">Open</span></span></div>
+          <div class="ch-row"><span class="ch-day">Sunday</span><span class="ch-time"
+              style="color:rgba(255,255,255,0.35)">Closed</span></div>
+          <div class="ch-row"><span class="ch-day">24/7 Support (existing clients)</span><span
+              class="ch-time open">Always On</span></div>
+        </div>
+      </div>
+
+      <!-- FORM -->
+      <div class="cf-wrap rv" style="transition-delay:.2s">
+        <div id="cf-form-area">
+          <div class="cf-title">Send Us a Message</div>
+          <div class="cf-sub">Fill in your details below and we&rsquo;ll get back to you within one business day.</div>
+          <div class="cf-row">
+            <div class="cf-group">
+              <label class="cf-label">First Name <span>*</span></label>
+              <input class="cf-input" type="text" placeholder="Rajesh" id="cf-fname">
+            </div>
+            <div class="cf-group">
+              <label class="cf-label">Last Name <span>*</span></label>
+              <input class="cf-input" type="text" placeholder="Kumar" id="cf-lname">
+            </div>
+          </div>
+          <div class="cf-row">
+            <div class="cf-group">
+              <label class="cf-label">Email Address <span>*</span></label>
+              <input class="cf-input" type="email" placeholder="you@company.com" id="cf-email">
+            </div>
+            <div class="cf-group">
+              <label class="cf-label">Phone Number</label>
+              <input class="cf-input" type="tel" placeholder="+91 98765 43210" id="cf-phone">
+            </div>
+          </div>
+          <div class="cf-group">
+            <label class="cf-label">Company / Organisation</label>
+            <input class="cf-input" type="text" placeholder="Your company name" id="cf-company">
+          </div>
+          <div class="cf-group">
+            <label class="cf-label">Service of Interest <span>*</span></label>
+            <select class="cf-select" id="cf-service">
+              <option value="" disabled selected>Select a service...</option>
+              <option>IT Infrastructure Setup &amp; Management</option>
+              <option>Cloud &amp; Data Centre Solutions</option>
+              <option>Network &amp; Security Management</option>
+              <option>Facility Management &amp; Outsourcing</option>
+              <option>Consulting &amp; Digital Transformation</option>
+              <option>Managed IT Support</option>
+              <option>Product / Hardware Procurement</option>
+              <option>General Enquiry</option>
+            </select>
+          </div>
+          <div class="cf-group">
+            <label class="cf-label">Budget Range</label>
+            <select class="cf-select" id="cf-budget">
+              <option value="" disabled selected>Select approximate budget...</option>
+              <option>Under &#8377;5 Lakhs</option>
+              <option>&#8377;5 &ndash; 25 Lakhs</option>
+              <option>&#8377;25 &ndash; 100 Lakhs</option>
+              <option>&#8377;1 Crore+</option>
+              <option>Prefer not to say</option>
+            </select>
+          </div>
+          <div class="cf-group">
+            <label class="cf-label">Your Message <span>*</span></label>
+            <textarea class="cf-textarea"
+              placeholder="Tell us about your project, requirements, or any questions you have..."
+              id="cf-msg"></textarea>
+          </div>
+          <div class="cf-check-wrap">
+            <input type="checkbox" class="cf-check" id="cf-consent">
+            <label class="cf-check-txt" for="cf-consent">I agree to the <a href="#">Privacy Policy</a> and consent to
+              QUAD N Enterprises contacting me regarding my enquiry.</label>
+          </div>
+          <button class="cf-submit" onclick="submitForm()">
+            Send Message
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </button>
+        </div>
+        <div class="cf-success" id="cf-success">
+          <div class="cf-success-icon">&#127881;</div>
+          <h3>Message Sent!</h3>
+          <p>Thank you for reaching out. A member of our team will review your enquiry and get back to you within one
+            business day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <div id="map-section">
+    <div class="map-header rv">
+      <div class="stag" style="justify-content:center;color:var(--y)">Find Us</div>
+      <h2
+        style="font-family:'Bebas Neue',sans-serif;font-size:clamp(42px,6vw,70px);line-height:0.93;margin-bottom:14px;">
+        Our <em style="color:var(--y);font-style:normal">Location</em></h2>
+      <p>Conveniently located in Ashok Nagar, one of Hyderabad's most accessible business districts.</p>
+    </div>
+    <div class="map-wrap">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.4!2d78.4867!3d17.4399!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb99daeaebd2c3%3A0xae93b78392bafbc2!2sAshok+Nagar%2C+Hyderabad%2C+Telangana!5e0!3m2!1sen!2sin!4v1234567890"
+        allowfullscreen="" loading="lazy"></iframe>
+    </div>
+    <div class="map-offices">
+      <div class="mo-card rv">
+        <div class="mo-flag"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="mo-city">Hyderabad &mdash; Head Office</div>
+        <div class="mo-type"><i class="fas fa-building"></i> Headquarters</div>
+        <div class="mo-addr">1-10-16, Flat No. 502, Raja Ratnam Mansion,<br>Street No. 4, Ashok Nagar,<br>Hyderabad
+          &mdash; 500 020<br>Telangana, India</div>
+        <a href="https://maps.google.com" target="_blank" class="mo-cta">Get Directions &rarr;</a>
+      </div>
+      <div class="mo-card rv" style="transition-delay:.1s">
+        <div class="mo-flag"><i class="fas fa-phone-alt"></i></div>
+        <div class="mo-city">General Enquiries</div>
+        <div class="mo-type"><i class="fas fa-envelope"></i> Email &amp; Phone</div>
+        <div class="mo-addr">
+          Phone: <strong style="color:var(--wh)">+91 88861 88861</strong><br>
+          Email: <strong style="color:var(--wh)">info@quadnenterprises.com</strong><br>
+          Support: <strong style="color:var(--wh)">support@quadnenterprises.com</strong>
+        </div>
+        <a href="mailto:info@quadnenterprises.com" class="mo-cta">Email Us &rarr;</a>
+      </div>
+      <div class="mo-card rv" style="transition-delay:.2s">
+        <div class="mo-flag"><i class="fas fa-globe"></i></div>
+        <div class="mo-city">Online Presence</div>
+        <div class="mo-type"><i class="fas fa-globe"></i> Web &amp; Social</div>
+        <div class="mo-addr">
+          Web: <strong style="color:var(--wh)">www.quadnenterprises.com</strong><br><br>
+          Follow us on LinkedIn, Twitter, Facebook and YouTube for the latest news and updates.
+        </div>
+        <a href="http://www.quadnenterprises.com" target="_blank" class="mo-cta">Visit Website &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONNECT / SOCIAL -->
+  <section id="connect">
+    <div class="connect-inner">
+      <div class="rv">
+        <div class="stag">Stay Connected</div>
+        <h2>Follow Us <em>Everywhere</em></h2>
+        <p>Stay up to date with our latest projects, industry insights, team stories, and company announcements by
+          following us across social platforms.</p>
+        <div class="social-grid">
+          <a href="#" class="soc-card">
+            <div class="soc-ico li"><i class="fab fa-linkedin-in"></i></div>
+            <div>
+              <div class="soc-name">LinkedIn</div>
+              <div class="soc-handle">@quadnenterprises</div>
+            </div>
+          </a>
+          <a href="#" class="soc-card">
+            <div class="soc-ico tw"><i class="fa-solid fa-x"></i></div>
+            <div>
+              <div class="soc-name">X</div>
+              <div class="soc-handle">@quadntech</div>
+            </div>
+          </a>
+          <a href="#" class="soc-card">
+            <div class="soc-ico fb"><i class="fab fa-facebook-f"></i></div>
+            <div>
+              <div class="soc-name">Facebook</div>
+              <div class="soc-handle">/quadnenterprises</div>
+            </div>
+          </a>
+          <a href="#" class="soc-card">
+            <div class="soc-ico yt"><i class="fab fa-youtube"></i></div>
+            <div>
+              <div class="soc-name">YouTube</div>
+              <div class="soc-handle">QUAD N Enterprises</div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="connect-right rv" style="transition-delay:.2s">
+        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&q=80" alt="Team"
+          class="connect-img">
+        <div class="connect-badge">
+          <div class="cb-num">&lt;4hr</div>
+          <div class="cb-txt">Response Time</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="faq-header rv">
+      <div class="stag" style="justify-content:center;color:var(--y)">Common Questions</div>
+      <h2>Before You <em style="color:var(--y)">Reach Out</em></h2>
+      <p>Quick answers to the most common questions we receive from new and existing clients.</p>
+    </div>
+    <div class="faq-cols">
+      <div class="faq-item open rv">
+        <div class="faq-q" onclick="toggleFaq(this)">How quickly do you respond to enquiries?<span
+            class="faq-arr">+</span></div>
+        <div class="faq-a">
+          <p>We respond to all website enquiries within 4 business hours. For urgent project requests, please call us
+            directly on +91 88861 88861 and we will connect you with the right person immediately.</p>
+        </div>
+      </div>
+      <div class="faq-item rv" style="transition-delay:.05s">
+        <div class="faq-q" onclick="toggleFaq(this)">Do you offer free consultations?<span class="faq-arr">+</span>
+        </div>
+        <div class="faq-a">
+          <p>Yes. We offer a complimentary 30-minute discovery call for all new enquiries. This helps us understand your
+            needs and allows us to provide a more accurate proposal tailored to your requirements.</p>
+        </div>
+      </div>
+      <div class="faq-item rv" style="transition-delay:.1s">
+        <div class="faq-q" onclick="toggleFaq(this)">What information should I include in my enquiry?<span
+            class="faq-arr">+</span></div>
+        <div class="faq-a">
+          <p>The more context you can provide, the better. Ideally include your business size, the service area you're
+            interested in, your timeline, and a rough budget range. This helps us match you with the right specialist
+            quickly.</p>
+        </div>
+      </div>
+      <div class="faq-item rv" style="transition-delay:.15s">
+        <div class="faq-q" onclick="toggleFaq(this)">Do you serve clients outside Hyderabad?<span
+            class="faq-arr">+</span></div>
+        <div class="faq-a">
+          <p>Yes. While our head office is in Hyderabad, we have delivered projects across Telangana, Andhra Pradesh,
+            Karnataka, and Maharashtra. Remote management services are available pan-India.</p>
+        </div>
+      </div>
+      <div class="faq-item rv" style="transition-delay:.1s">
+        <div class="faq-q" onclick="toggleFaq(this)">How do I raise a support ticket?<span class="faq-arr">+</span>
+        </div>
+        <div class="faq-a">
+          <p>Existing clients can reach our 24/7 support team by emailing support@quadnenterprises.com or calling our
+            direct support line. We will assign a ticket number and keep you updated throughout resolution.</p>
+        </div>
+      </div>
+      <div class="faq-item rv" style="transition-delay:.15s">
+        <div class="faq-q" onclick="toggleFaq(this)">Can I schedule an office visit or demo?<span
+            class="faq-arr">+</span></div>
+        <div class="faq-a">
+          <p>Absolutely. We welcome visits to our Hyderabad office. You can also request an on-site demo or a virtual
+            walkthrough of our capabilities. Use the contact form above to request a meeting.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="ss">
+    <div class="ss-row">
+      <div class="ssi rv">
+        <div class="ssi-n">&lt;4hr</div>
+        <div class="ssi-l">Response Time</div>
+      </div>
+      <div class="ssi rv" style="transition-delay:.1s">
+        <div class="ssi-n" data-count="200">0</div>
+        <div class="ssi-l">Happy Clients</div>
+      </div>
+      <div class="ssi rv" style="transition-delay:.2s">
+        <div class="ssi-n">24/7</div>
+        <div class="ssi-l">Support Available</div>
+      </div>
+      <div class="ssi rv" style="transition-delay:.3s">
+        <div class="ssi-n" data-count="500">0</div>
+        <div class="ssi-l">Projects Delivered</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="ft-g">
+      <div>
+        <div class="ft-bn">QUAD <em>N</em> ENTERPRISES</div>
+        <p class="ft-tp">Your trusted partner in IT infrastructure and facility management excellence, delivering
+          innovative solutions that power business growth across diverse industries.</p>
+        <div class="ft-soc-w"><a href="#" class="ft-s"><i class="fab fa-linkedin-in"></i></a><a href="#" class="ft-s"><i class="fa-solid fa-x"></i></a><a href="#" class="ft-s"><i class="fab fa-facebook-f"></i></a><a href="#" class="ft-s"><i class="fab fa-youtube"></i></a></div>
+      </div>
+      <div class="ft-col">
+        <h5>Services</h5>
+        <ul class="ft-ul">
+          <li><a href="services.html">IT Infrastructure</a></li>
+          <li><a href="services.html">Cloud Solutions</a></li>
+          <li><a href="services.html">Network Security</a></li>
+          <li><a href="services.html">Facility Management</a></li>
+          <li><a href="services.html">Consulting</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h5>Company</h5>
+        <ul class="ft-ul">
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="team.html">Our Team</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          
+          <li><a href="contact.html">Careers</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h5>Contact</h5>
+        <ul class="ft-ul">
+          <li><a href="tel:+918886188861">+91 88861 88861</a></li>
+          <li><a href="mailto:info@quadnenterprises.com">info@quadnenterprises.com</a></li>
+          <li><a href="#">Ashok Nagar, Hyderabad</a></li>
+          <li><a href="#">500 020, Telangana, India</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <span class="ft-copy">Copyright © 2026 All rights reserved. Designed by <span>Saanvika Software Solutions</span></span>
+      <span class="ft-copy">Privacy Policy · Terms of Service</span>
+    </div>
+      </footer>
+
+  <script>
+        // Close sidebar on resize if width > 826px
+        window.addEventListener('resize', function() {
+          if (window.innerWidth > 826) {
+            if (typeof cM === 'function') cM();
+          }
+        });
+    const cur = document.getElementById('cur'), cur2 = document.getElementById('cur2');
+    document.addEventListener('mousemove', e => { cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px'; cur2.style.left = e.clientX + 'px'; cur2.style.top = e.clientY + 'px'; });
+    window.addEventListener('scroll', () => document.getElementById('nav').classList.toggle('shrink', scrollY > 60));
+    function oM() { document.getElementById('mDrw').classList.add('open'); document.getElementById('mOv').classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function cM() { document.getElementById('mDrw').classList.remove('open'); document.getElementById('mOv').classList.remove('open'); document.body.style.overflow = ''; }
+    const io = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) x.target.classList.add('on'); }), { threshold: 0.08 });
+    document.querySelectorAll('.rv').forEach(el => io.observe(el));
+    function runCount(el) { const t = parseInt(el.dataset.count); if (!t) return; let n = 0, s = t / 55; const iv = setInterval(() => { n = Math.min(n + s, t); el.textContent = Math.floor(n) + '+'; if (n >= t) clearInterval(iv); }, 20); }
+    const cio = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) { runCount(x.target); cio.unobserve(x.target); } }));
+    document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
+    function toggleFaq(el) { const item = el.parentElement; const wasOpen = item.classList.contains('open'); document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open')); if (!wasOpen) item.classList.add('open'); }
+    function submitForm() {
+      const fname = document.getElementById('cf-fname').value.trim();
+      const email = document.getElementById('cf-email').value.trim();
+      const service = document.getElementById('cf-service').value;
+      const msg = document.getElementById('cf-msg').value.trim();
+      const consent = document.getElementById('cf-consent').checked;
+      if (!fname || !email || !service || !msg) {
+        alert('Please fill in all required fields marked with *'); return;
+      }
+      if (!consent) { alert('Please agree to the Privacy Policy to proceed.'); return; }
+      document.getElementById('cf-form-area').style.display = 'none';
+      document.getElementById('cf-success').style.display = 'block';
+    }
+  </script>
+</body>
+
+</html>
