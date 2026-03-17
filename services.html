@@ -3,55 +3,50 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Services | QUAD N Enterprises</title>
-
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Services – QUAD N Enterprises</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
-    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700;800;900&family=Poppins:wght@300;400;500;600&family=Bebas+Neue&display=swap"
     rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
     :root {
-      --y: #FFD600;
-      --yd: #F9A825;
-      --bk: #080808;
-      --dk: #111111;
-      --dk2: #181818;
-      --dk3: #222222;
-      --wh: #FFFFFF;
-      --gl: #F5F5F5;
-      --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --blue: #29ABE2;
+      --green: #6BBE27;
+      --orange: #E84125;
+      --yellow: #F5A623;
+      --dark: #1a2332;
+      --text: #2c3e50;
+      --text2: #566573;
+      --off: #f8fafc;
+      --off2: #eef2f7;
+      --border: #dde3ec;
+      --font-d: 'Bebas Neue', sans-serif;
+      --font-h: 'Raleway', sans-serif;
+      --font-b: 'Poppins', sans-serif;
     }
 
     *,
     *::before,
     *::after {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
     }
 
     html {
       scroll-behavior: smooth;
+      width: 100%;
+      overflow-x: hidden;
     }
 
     body {
-      font-family: 'Outfit', sans-serif;
-      background: var(--bk);
-      color: var(--wh);
+      background: #fff;
+      color: var(--text);
+      font-family: var(--font-b);
       overflow-x: hidden;
-      cursor: none;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
+      width: 100%;
     }
 
     ::-webkit-scrollbar {
@@ -59,2149 +54,1963 @@
     }
 
     ::-webkit-scrollbar-track {
-      background: var(--dk);
+      background: #f0f4fa;
     }
 
     ::-webkit-scrollbar-thumb {
-      background: var(--y);
+      background: var(--blue);
       border-radius: 3px;
     }
 
-    #cur {
-      width: 10px;
-      height: 10px;
-      background: var(--y);
-      border-radius: 50%;
-      position: fixed;
-      top: 0;
-      left: 0;
-      pointer-events: none;
-      z-index: 9999;
-      transform: translate(-50%, -50%);
-      mix-blend-mode: difference;
-    }
-
-    #cur2 {
-      width: 36px;
-      height: 36px;
-      border: 1.5px solid rgba(255, 214, 0, 0.5);
-      border-radius: 50%;
-      position: fixed;
-      top: 0;
-      left: 0;
-      pointer-events: none;
-      z-index: 9998;
-      transform: translate(-50%, -50%);
-      transition: left .12s, top .12s;
-    }
-
-    /* NAV */
     nav {
       position: fixed;
       top: 0;
-      width: 100%;
+      left: 0;
+      right: 0;
       z-index: 1000;
       height: 76px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0 5%;
-      background: rgba(8, 8, 8, 0.92);
-      backdrop-filter: blur(24px);
-      border-bottom: 1px solid rgba(255, 214, 0, 0.07);
-      transition: height .4s var(--ease);
-    }
-
-    nav.shrink {
-      height: 60px;
+      background: rgba(255, 255, 255, .97);
+      box-shadow: 0 2px 20px rgba(0, 0, 0, .07);
+      border-bottom: 3px solid transparent;
+      border-image: linear-gradient(90deg, var(--blue), var(--green), var(--orange), var(--yellow)) 1;
     }
 
     .nav-logo {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
+      text-decoration: none;
     }
 
-    .nl-box {
-      width: 38px;
-      height: 38px;
-      background: var(--y);
-      border-radius: 7px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 20px;
-      color: var(--bk);
-      transition: transform .3s;
+    .nav-logo img {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
     }
 
-    .nl-box:hover {
-      transform: rotate(-6deg) scale(1.1);
+    .nav-logo-text .t1 {
+      font-family: var(--font-h);
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: var(--dark);
+      letter-spacing: 2px;
+      display: block;
     }
 
-    .nl-text {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 22px;
-      letter-spacing: 3px;
-      color: var(--wh);
-    }
-
-    .nl-text em {
-      color: var(--y);
-      font-style: normal;
+    .nav-logo-text .t2 {
+      font-size: .58rem;
+      color: var(--text2);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: block;
+      margin-top: 2px;
     }
 
     .nav-links {
       display: flex;
-      list-style: none;
       align-items: center;
       gap: 2px;
+      list-style: none;
     }
 
     .nav-links a {
-      font-size: 12.5px;
-      font-weight: 500;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.58);
-      padding: 8px 14px;
-      border-radius: 4px;
-      transition: color .3s;
+      text-decoration: none;
+      color: var(--text2);
+      font-family: var(--font-h);
+      font-weight: 600;
+      font-size: .84rem;
+      padding: 7px;
+      border-radius: 6px;
+      transition: all .25s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 12px;
+      right: 12px;
+      height: 2px;
+      background: var(--blue);
+      transform: scaleX(0);
+      transition: .25s;
+      border-radius: 2px;
     }
 
     .nav-links a:hover,
     .nav-links a.active {
-      color: var(--y);
+      color: var(--dark);
     }
 
-    .nav-cta-btn {
-      background: var(--y) !important;
-      color: var(--bk) !important;
-      font-weight: 700 !important;
-      padding: 9px 22px !important;
-      border-radius: 5px !important;
-      transition: transform .2s, box-shadow .2s !important;
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
     }
 
-    .nav-cta-btn:hover {
-      transform: translateY(-2px) !important;
-      box-shadow: 0 8px 22px rgba(255, 214, 0, 0.45) !important;
+    .nav-cta {
+      background: linear-gradient(135deg, var(--blue), #1a90c4) !important;
+      color: #fff !important;
+      border-radius: 8px !important;
+      padding: 6px !important;
+      box-shadow: 0 4px 14px rgba(41, 171, 226, .3) !important;
     }
 
-    .hbg {
+    .nav-cta::after {
+      display: none !important;
+    }
+
+    .hamburger {
       display: none;
       flex-direction: column;
       gap: 5px;
       cursor: pointer;
-      padding: 4px;
+      padding: 5px;
     }
 
-    .hbg span {
+    .hamburger span {
       width: 24px;
       height: 2px;
-      background: var(--wh);
+      background: var(--dark);
       border-radius: 2px;
       transition: .3s;
     }
 
-    /* PAGE HERO */
-    .page-hero {
-        margin-top: 76px;
-      min-height: 65vh;
-      position: relative;
-      display: flex;
-      align-items: flex-end;
-      overflow: hidden;
-      background: var(--bk);
-      padding: 0 5% 80px;
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: -300px;
+      width: 280px;
+      height: 100vh;
+      background: #fff;
+      z-index: 999;
+      box-shadow: 2px 0 20px rgba(0, 0, 0, .15);
+      transition: left .3s ease;
+      overflow-y: auto;
+      padding-top: 76px;
     }
 
-    .ph-bg {
+    .sidebar.open {
+      left: 0;
+    }
+
+    .sidebar-close {
       position: absolute;
-      inset: 0;
-    }
-
-    .ph-bg img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.13;
-    }
-
-    .ph-bg::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, var(--bk) 0%, rgba(8, 8, 8, 0.4) 60%, transparent 100%);
-      z-index: 1;
-    }
-
-    .ph-grid {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      background-image: linear-gradient(rgba(255, 214, 0, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 214, 0, 0.04) 1px, transparent 1px);
-      background-size: 64px 64px;
-    }
-
-    .ph-blob {
-      position: absolute;
-      width: 700px;
-      height: 700px;
-      background: radial-gradient(circle, rgba(255, 214, 0, 0.1) 0%, transparent 65%);
-      top: -150px;
-      right: -120px;
-      animation: bf 10s ease-in-out infinite;
-    }
-
-    @keyframes bf {
-
-      0%,
-      100% {
-        transform: scale(1)
-      }
-
-      50% {
-        transform: scale(1.08) translateY(-20px)
-      }
-    }
-
-    .ph-content {
-      position: relative;
-      z-index: 2;
-      max-width: 700px;
-    }
-
-    .ph-crumb {
+      top: 90px;
+      right: 20px;
+      width: 32px;
+      height: 32px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 12px;
-      letter-spacing: 1px;
-      color: rgba(255, 255, 255, 0.35);
-      margin-bottom: 20px;
-      text-transform: uppercase;
+      justify-content: center;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.5rem;
+      color: var(--dark);
+      transition: .2s;
     }
 
-    .ph-crumb span {
-      color: var(--y);
+    .sidebar-close:hover {
+      color: var(--blue);
+      transform: rotate(90deg);
     }
 
-    .ph-crumb::before {
-      content: '';
-      width: 24px;
-      height: 1px;
-      background: rgba(255, 214, 0, 0.4);
-    }
-
-    .ph-h1 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(66px, 11vw, 130px);
-      line-height: 0.88;
-      opacity: 0;
-      animation: up .9s .2s forwards;
-      margin-top:60px;
-    }
-
-    .ph-h1 em {
-      color: var(--y);
-      font-style: normal;
-      display: block;
-    }
-
-    .ph-sub {
-      font-size: 18px;
-      color: rgba(255, 255, 255, 0.5);
-      max-width: 540px;
-      line-height: 1.7;
-      margin-top: 20px;
-      opacity: 0;
-      animation: up .9s .4s forwards;
-    }
-
-    @keyframes up {
-      from {
-        opacity: 0;
-        transform: translateY(28px)
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0)
-      }
-    }
-
-    /* TICKER */
-    .ticker {
-      background: var(--y);
-      padding: 14px 0;
-      overflow: hidden;
-    }
-
-    .t-track {
+    .sidebar-links {
       display: flex;
-      white-space: nowrap;
-      animation: tick 28s linear infinite;
-    }
-
-    .t-item {
-      display: inline-flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 60px 5%;
+      list-style: none;
       align-items: center;
-      gap: 14px;
-      padding: 0 36px;
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 18px;
-      letter-spacing: 3px;
-      color: var(--bk);
+      text-align: center;
     }
 
-    .t-dot {
-      width: 5px;
+    .sidebar-links a {
+      color: var(--text2);
+      text-decoration: none;
+      font-family: var(--font-h);
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 6px;
+      transition: .2s;
+      font-size: .9rem;
+    }
+
+    .sidebar-links a:hover,
+    .sidebar-links a.active {
+      background: var(--off2);
+      color: var(--blue);
+    }
+
+    .sidebar-contact-btn {
+      background: linear-gradient(135deg, var(--blue), #1a90c4) !important;
+      color: #fff !important;
+      border-radius: 8px !important;
+      padding: 10px 24px !important;
+      box-shadow: 0 4px 14px rgba(41, 171, 226, .3) !important;
+    }
+
+    .sidebar-contact-btn:hover {
+      background: var(--off2);
+      color: var(--blue);
+    }
+
+    .page-wrap {
+      padding-top: 76px;
+    }
+
+    .color-strip {
       height: 5px;
-      background: rgba(0, 0, 0, 0.35);
-      border-radius: 50%;
-      flex-shrink: 0;
+      background: linear-gradient(90deg, var(--blue) 0%, var(--green) 33%, var(--orange) 66%, var(--yellow) 100%);
     }
 
-    @keyframes tick {
-      0% {
-        transform: translateX(0)
-      }
-
-      100% {
-        transform: translateX(-50%)
-      }
-    }
-
-    /* SHARED */
-    section {
-      padding: 110px 5%;
-    }
-
-    .stag {
+    .sec-tag {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      font-size: 11px;
-      font-weight: 700;
+      gap: 7px;
+      color: var(--blue);
+      font-family: var(--font-h);
+      font-size: .7rem;
       letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--yd);
-      margin-bottom: 14px;
+      font-weight: 700;
+      margin-bottom: 10px;
     }
 
-    .stag::before {
-      content: '';
-      width: 28px;
-      height: 2px;
-      background: var(--yd);
+    .sec-title {
+      font-family: var(--font-d);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      letter-spacing: 2px;
+      line-height: 1.05;
+      color: var(--dark);
     }
 
-    .sh1 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(42px, 6vw, 74px);
-      line-height: 0.93;
-      margin-bottom: 20px;
+    .sec-title .cb {
+      color: var(--blue);
     }
 
-    .rv {
+    .sec-title .cg {
+      color: var(--green);
+    }
+
+    .sec-title .co {
+      color: var(--orange);
+    }
+
+    .sec-desc {
+      color: var(--text2);
+      font-size: .9rem;
+      line-height: 1.85;
+      margin-top: 12px;
+    }
+
+    .divider {
+      width: 52px;
+      height: 4px;
+      margin: 18px 0;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--blue), var(--green), var(--orange));
+    }
+
+    .divider.c {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), #1a90c4);
+      color: #fff;
+      padding: 12px 30px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-family: var(--font-h);
+      font-weight: 700;
+      font-size: .9rem;
+      letter-spacing: 1px;
+      transition: all .3s;
+      box-shadow: 0 4px 16px rgba(41, 171, 226, .3);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 26px rgba(41, 171, 226, .42);
+    }
+
+    .reveal {
       opacity: 0;
-      transform: translateY(34px);
-      transition: opacity .7s var(--ease), transform .7s var(--ease);
+      transform: translateY(30px);
+      transition: opacity .65s, transform .65s;
     }
 
-    .rv.on {
+    .reveal.v {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* ===== SERVICE OVERVIEW CARDS ===== */
-    #overview {
-      background: var(--dk);
+    .rev-l {
+      opacity: 0;
+      transform: translateX(-35px);
+      transition: opacity .65s, transform .65s;
     }
 
-    .ov-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      margin-bottom: 60px;
-      flex-wrap: wrap;
-      gap: 20px;
+    .rev-l.v {
+      opacity: 1;
+      transform: translateX(0);
     }
 
-    .ov-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+    .rev-r {
+      opacity: 0;
+      transform: translateX(35px);
+      transition: opacity .65s, transform .65s;
     }
 
-    .ov-card {
-      background: var(--dk2);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      border-radius: 14px;
-      overflow: hidden;
-      transition: transform .45s var(--ease), border-color .4s, box-shadow .4s;
-      cursor: pointer;
+    .rev-r.v {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .stagger>* {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .5s, transform .5s;
+    }
+
+    .stagger.v>*:nth-child(1) {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: .05s;
+    }
+
+    .stagger.v>*:nth-child(2) {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: .12s;
+    }
+
+    .stagger.v>*:nth-child(3) {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: .19s;
+    }
+
+    .stagger.v>*:nth-child(4) {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: .26s;
+    }
+
+    .stagger.v>*:nth-child(n+5) {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: .33s;
+    }
+
+    /* PAGE HERO */
+    .page-hero {
+      background: linear-gradient(145deg, #f0f8ff 0%, #fff 40%, #f8fff0 100%);
+      padding: 80px 5% 60px;
+      text-align: center;
       position: relative;
-    }
-
-    .ov-card:hover {
-      transform: translateY(-10px);
-      border-color: rgba(255, 214, 0, 0.4);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
-    }
-
-    .ov-img-w {
-      position: relative;
       overflow: hidden;
-      height: 200px;
     }
 
-    .ov-img-w img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform .6s var(--ease);
-    }
-
-    .ov-card:hover .ov-img-w img {
-      transform: scale(1.07);
-    }
-
-    .ov-img-w::after {
+    .page-hero::before {
       content: '';
       position: absolute;
-      inset: 0;
-      background: linear-gradient(to bottom, transparent 40%, rgba(8, 8, 8, 0.9));
+      right: -100px;
+      top: -100px;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(41, 171, 226, .06), transparent 70%);
+      pointer-events: none;
     }
 
-    .ov-num {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 48px;
-      color: rgba(255, 255, 255, 0.12);
-      line-height: 1;
-      z-index: 2;
-    }
-
-    .ov-body {
-      padding: 28px;
-    }
-
-    .ov-icon {
-      font-size: 32px;
-      margin-bottom: 14px;
-      display: block;
-    }
-
-    .ov-name {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--wh);
-      margin-bottom: 10px;
-    }
-
-    .ov-desc {
-      font-size: 14px;
-      color: rgba(255, 255, 255, 0.46);
-      line-height: 1.7;
-      margin-bottom: 20px;
-    }
-
-    .ov-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-
-    .ov-tag {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      padding: 4px 12px;
-      border-radius: 50px;
-      background: rgba(255, 214, 0, 0.1);
-      color: rgba(255, 214, 0, 0.7);
-    }
-
-    .ov-link {
+    .ph-tag {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      color: var(--y);
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 1px;
-      transition: gap .3s;
-    }
-
-    .ov-link:hover {
-      gap: 14px;
-    }
-
-    /* ===== DETAILED SERVICE SECTIONS ===== */
-    .svc-detail {
-      padding: 100px 5%;
-      position: relative;
-    }
-
-    .svc-detail:nth-child(odd) {
-      background: var(--wh);
-    }
-
-    .svc-detail:nth-child(even) {
-      background: var(--gl);
-    }
-
-    .sd-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: center;
-    }
-
-    .sd-grid.flip {
-      direction: rtl;
-    }
-
-    .sd-grid.flip>* {
-      direction: ltr;
-    }
-
-    .sd-img-wrap {
-      position: relative;
-    }
-
-    .sd-img {
-      width: 100%;
-      height: 440px;
-      object-fit: cover;
-      border-radius: 16px;
-    }
-
-    .sd-img-badge {
-      position: absolute;
-      bottom: -20px;
-      right: -20px;
-      background: var(--y);
-      padding: 22px 26px;
-      border-radius: 12px;
-      box-shadow: 0 16px 40px rgba(255, 214, 0, 0.4);
-      text-align: center;
-    }
-
-    .sd-badge-num {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 40px;
-      color: var(--bk);
-      line-height: 1;
-    }
-
-    .sd-badge-txt {
-      font-size: 11px;
+      background: rgba(41, 171, 226, .09);
+      border: 1px solid rgba(41, 171, 226, .22);
+      border-radius: 50px;
+      padding: 6px 18px;
+      font-size: .72rem;
+      color: var(--blue);
+      font-family: var(--font-h);
       font-weight: 700;
-      color: rgba(0, 0, 0, 0.6);
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .sd-num-bg {
-      position: absolute;
-      top: -30px;
-      left: -20px;
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 160px;
-      color: rgba(0, 0, 0, 0.04);
-      line-height: 1;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .svc-detail:nth-child(even) .sd-num-bg {
-      color: rgba(0, 0, 0, 0.04);
-    }
-
-    .sd-content {
-      position: relative;
-      z-index: 1;
-    }
-
-    .sd-tag {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--yd);
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .sd-tag::before {
-      content: '';
-      width: 24px;
-      height: 2px;
-      background: var(--yd);
-    }
-
-    .sd-title {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(28px, 4vw, 44px);
-      color: var(--bk);
-      line-height: 1.15;
+      letter-spacing: 2px;
       margin-bottom: 18px;
     }
 
-    .sd-title em {
-      color: var(--yd);
-      font-style: italic;
+    .ph-title {
+      font-family: var(--font-d);
+      font-size: clamp(3rem, 7vw, 6rem);
+      line-height: 1;
+      letter-spacing: 3px;
+      color: var(--dark);
+      margin-bottom: 14px;
     }
 
-    .sd-body {
-      font-size: 15.5px;
+    .ph-title span {
+      color: var(--blue);
+    }
+
+    .ph-sub {
+      color: var(--text2);
+      font-size: .95rem;
       line-height: 1.85;
-      color: #555;
-      margin-bottom: 28px;
+      max-width: 560px;
+      margin: 0 auto 20px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .78rem;
+      color: var(--text2);
+      font-family: var(--font-h);
+    }
+
+    .breadcrumb a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    .breadcrumb i {
+      font-size: .55rem;
+    }
+
+    /* SERVICE OVERVIEW CARDS */
+    .svc-sec {
+      padding: 90px 5%;
+      background: #fff;
+    }
+
+    .svc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 50px;
+      max-width: 1280px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .scard {
+      background: var(--off);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: all .3s;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .scard::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: .35s;
+      z-index: 2;
+    }
+
+    .scard:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, .09);
+    }
+
+    .scard:hover::before {
+      transform: scaleX(1);
+    }
+
+    .scard:nth-child(1)::before {
+      background: linear-gradient(90deg, var(--blue), var(--green));
+    }
+
+    .scard:nth-child(2)::before {
+      background: linear-gradient(90deg, var(--green), var(--orange));
+    }
+
+    .scard:nth-child(3)::before {
+      background: linear-gradient(90deg, var(--orange), var(--yellow));
+    }
+
+    .scard:nth-child(4)::before {
+      background: linear-gradient(90deg, var(--yellow), var(--blue));
+    }
+
+    .scard:nth-child(5)::before {
+      background: linear-gradient(90deg, var(--blue), var(--orange));
+    }
+
+    .scard:nth-child(6)::before {
+      background: linear-gradient(90deg, var(--green), var(--blue));
+    }
+
+    /* Service card image area */
+    .sc-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 190px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .sc-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .45s ease;
+      display: block;
+    }
+
+    .scard:hover .sc-img-wrap img {
+      transform: scale(1.07);
+    }
+
+    /* Gradient overlay on image */
+    .sc-img-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0) 40%, rgba(26, 35, 50, .65) 100%);
+      pointer-events: none;
+    }
+
+    /* Number badge on image */
+    .sc-num {
+      font-family: var(--font-d);
+      font-size: 2.6rem;
+      line-height: 1;
+      letter-spacing: 1px;
+      color: #fff;
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      z-index: 3;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, .4);
+      opacity: .9;
+    }
+
+    /* Label badge on image bottom */
+    .sc-img-label {
+      position: absolute;
+      bottom: 10px;
+      left: 14px;
+      z-index: 3;
+    }
+
+    .sc-img-label .sc-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-family: var(--font-h);
+      font-size: .6rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #fff;
+      background: rgba(255, 255, 255, .18);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, .3);
+    }
+
+    /* Card body */
+    .sc-body {
+      padding: 22px 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .scard h3 {
+      font-family: var(--font-h);
+      font-weight: 800;
+      font-size: .95rem;
+      color: var(--dark);
+      line-height: 1.4;
+    }
+
+    .scard p {
+      color: var(--text2);
+      font-size: .8rem;
+      line-height: 1.75;
+      flex: 1;
+    }
+
+    .scard ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .scard ul li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text2);
+      font-size: .78rem;
+    }
+
+    .scard ul li i {
+      color: var(--green);
+      font-size: .68rem;
+      flex-shrink: 0;
+    }
+
+    .sc-anchor {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--blue);
+      font-family: var(--font-h);
+      font-size: .78rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: gap .2s;
+      margin-top: 6px;
+    }
+
+    .sc-anchor:hover {
+      gap: 10px;
+    }
+
+    /* SERVICE DETAIL SECTIONS */
+    .sd-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .sd-num {
+      font-family: var(--font-d);
+      font-size: 1rem;
+      letter-spacing: 4px;
+      margin-bottom: 4px;
+      opacity: .6;
     }
 
     .sd-features {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-bottom: 32px;
+      gap: 16px;
+      margin-top: 24px;
     }
 
-    .sd-feat {
+    .sf-item {
       display: flex;
       align-items: flex-start;
       gap: 14px;
+      padding: 16px;
+      background: var(--off);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: .3s;
     }
 
-    .sd-feat-icon {
-      width: 36px;
-      height: 36px;
+    .sf-item:hover {
+      border-color: rgba(41, 171, 226, .3);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .06);
+    }
+
+    .sf-ico {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
       flex-shrink: 0;
-      background: var(--y);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
     }
 
-    .sd-feat-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--bk);
-      margin-bottom: 3px;
-    }
-
-    .sd-feat-desc {
-      font-size: 13px;
-      color: #666;
-      line-height: 1.5;
-    }
-
-    .btn-y {
-      background: var(--y);
-      color: var(--bk);
+    .sf-item h5 {
+      font-family: var(--font-h);
+      font-size: .85rem;
       font-weight: 800;
-      font-size: 13px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      padding: 15px 34px;
-      border-radius: 5px;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      transition: transform .2s, box-shadow .2s;
-      border: none;
-      cursor: pointer;
-      font-family: 'Outfit', sans-serif;
+      color: var(--dark);
+      margin-bottom: 4px;
     }
 
-    .btn-y:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 14px 35px rgba(255, 214, 0, 0.5);
-    }
-
-    .btn-dk {
-      background: var(--bk);
-      color: var(--wh);
-      font-weight: 700;
-      font-size: 13px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      padding: 15px 34px;
-      border-radius: 5px;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      transition: transform .2s, box-shadow .2s;
-      border: none;
-      cursor: pointer;
-      font-family: 'Outfit', sans-serif;
-    }
-
-    .btn-dk:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
-    }
-
-    /* ===== PROCESS ===== */
-    #process {
-      background: var(--bk);
-    }
-
-    .proc-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 0;
-      margin-top: 60px;
-      position: relative;
-    }
-
-    .proc-grid::before {
-      content: '';
-      position: absolute;
-      top: 36px;
-      left: 10%;
-      right: 10%;
-      height: 2px;
-      background: linear-gradient(to right, rgba(255, 214, 0, 0.15), rgba(255, 214, 0, 0.5), rgba(255, 214, 0, 0.15));
-      z-index: 0;
-    }
-
-    .proc-step {
-      text-align: center;
-      position: relative;
-      z-index: 1;
-      padding: 0 10px;
-    }
-
-    .ps-circle {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      background: var(--dk2);
-      border: 2px solid rgba(255, 214, 0, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 22px;
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 26px;
-      color: var(--y);
-      transition: all .4s var(--ease);
-    }
-
-    .proc-step:hover .ps-circle {
-      background: var(--y);
-      color: var(--bk);
-      border-color: var(--y);
-      transform: scale(1.12);
-    }
-
-    .ps-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--wh);
-      margin-bottom: 8px;
-    }
-
-    .ps-desc {
-      font-size: 12.5px;
-      color: rgba(255, 255, 255, 0.38);
-      line-height: 1.6;
-    }
-
-    /* ===== STATS ===== */
-    .ss {
-      background: var(--y);
-      padding: 80px 5%;
-    }
-
-    .ss-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-    }
-
-    .ssi {
-      text-align: center;
-      padding: 20px 10px;
-      border-right: 1px solid rgba(0, 0, 0, 0.1);
-    }
-
-    .ssi:last-child {
-      border-right: none;
-    }
-
-    .ssi-n {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 68px;
-      color: var(--bk);
-      line-height: 1;
-    }
-
-    .ssi-l {
-      font-size: 14px;
-      font-weight: 600;
-      color: rgba(0, 0, 0, 0.58);
-      letter-spacing: 1px;
-      margin-top: 4px;
-    }
-
-    /* ===== INDUSTRIES ===== */
-    #industries {
-      background: var(--dk);
-    }
-
-    .ind-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-      margin-top: 56px;
-    }
-
-    .ind-card {
-      background: var(--dk2);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      border-radius: 14px;
-      padding: 32px;
-      transition: border-color .35s, transform .35s;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .ind-card::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 3px;
-      background: var(--y);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform .4s var(--ease);
-    }
-
-    .ind-card:hover {
-      border-color: rgba(255, 214, 0, 0.3);
-      transform: translateY(-6px);
-    }
-
-    .ind-card:hover::after {
-      transform: scaleX(1);
-    }
-
-    .ind-icon {
-      font-size: 36px;
-      margin-bottom: 16px;
-    }
-
-    .ind-name {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--wh);
-      margin-bottom: 10px;
-    }
-
-    .ind-desc {
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.45);
+    .sf-item p {
+      color: var(--text2);
+      font-size: .78rem;
       line-height: 1.65;
     }
 
-    /* ===== FAQ ===== */
-    #faq {
-      background: var(--wh);
-    }
-
-    .faq-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: start;
-    }
-
-    .faq-left h2 {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(32px, 4vw, 48px);
-      color: var(--bk);
-      line-height: 1.15;
-      margin-bottom: 18px;
-    }
-
-    .faq-left h2 em {
-      color: var(--yd);
-      font-style: italic;
-    }
-
-    .faq-left p {
-      font-size: 15.5px;
-      color: #555;
-      line-height: 1.85;
-      margin-bottom: 28px;
-    }
-
-    .faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .faq-item {
-      border: 1.5px solid rgba(0, 0, 0, 0.08);
-      border-radius: 10px;
-      overflow: hidden;
-      transition: border-color .3s;
-    }
-
-    .faq-item.open {
-      border-color: var(--y);
-    }
-
-    .faq-q {
-      display: flex;
-      justify-content: space-between;
+    .sd-btn {
+      display: inline-flex;
       align-items: center;
-      padding: 18px 22px;
-      cursor: pointer;
-      font-size: 15px;
+      gap: 8px;
+      margin-top: 28px;
+      padding: 12px 26px;
+      border-radius: 8px;
+      border: 2px solid;
+      font-family: var(--font-h);
       font-weight: 700;
-      color: var(--bk);
-      gap: 14px;
-      user-select: none;
+      font-size: .85rem;
+      text-decoration: none;
+      transition: all .3s;
     }
 
-    .faq-arrow {
-      width: 28px;
-      height: 28px;
-      background: rgba(0, 0, 0, 0.06);
+    .sd-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .15);
+    }
+
+    /* Detail section visual — now an image instead of icon badge */
+    .sd-visual {
+      border-radius: 20px;
+      min-height: 420px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .sd-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      min-height: 420px;
+      transition: transform .5s ease;
+    }
+
+    .sd-visual:hover img {
+      transform: scale(1.04);
+    }
+
+    .sd-visual-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(26, 35, 50, .35) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .sd-stat-badge {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, .95);
+      backdrop-filter: blur(8px);
+      border-radius: 10px;
+      padding: 11px 22px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .15);
+      font-family: var(--font-h);
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--dark);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-top: 2px solid;
+    }
+
+    /* PROCESS */
+    .process-sec {
+      padding: 90px 5%;
+      background: var(--off);
+    }
+
+    .process-wrap {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+      margin-top: 50px;
+      max-width: 1280px;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+    }
+
+    .process-wrap::before {
+      content: '';
+      position: absolute;
+      top: 34px;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--blue), var(--green), var(--orange), var(--yellow));
+      z-index: 0;
+    }
+
+    .pstep {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      padding: 0 12px;
+    }
+
+    .ps-num {
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
+      margin: 0 auto 18px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 14px;
-      flex-shrink: 0;
-      transition: transform .3s, background .3s;
+      font-family: var(--font-d);
+      font-size: 1.6rem;
+      color: #fff;
     }
 
-    .faq-item.open .faq-arrow {
-      transform: rotate(45deg);
-      background: var(--y);
+    .pstep:nth-child(1) .ps-num {
+      background: linear-gradient(135deg, var(--blue), #1a90c4);
     }
 
-    .faq-a {
-      max-height: 0;
+    .pstep:nth-child(2) .ps-num {
+      background: linear-gradient(135deg, #1a90c4, var(--green));
+    }
+
+    .pstep:nth-child(3) .ps-num {
+      background: linear-gradient(135deg, var(--green), var(--orange));
+    }
+
+    .pstep:nth-child(4) .ps-num {
+      background: linear-gradient(135deg, var(--orange), #c47b00);
+    }
+
+    .pstep:nth-child(5) .ps-num {
+      background: linear-gradient(135deg, #c47b00, var(--blue));
+    }
+
+    .pstep h4 {
+      font-family: var(--font-h);
+      font-weight: 800;
+      font-size: .85rem;
+      color: var(--dark);
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .pstep p {
+      color: var(--text2);
+      font-size: .77rem;
+      line-height: 1.65;
+    }
+
+    /* STATS */
+    .stats-strip {
+      padding: 60px 5%;
+      background: linear-gradient(135deg, var(--dark), #243447);
+    }
+
+    .stats-inner {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      max-width: 1280px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, .08);
+      border-radius: 14px;
       overflow: hidden;
-      transition: max-height .4s var(--ease), padding .3s;
     }
 
-    .faq-item.open .faq-a {
-      max-height: 200px;
-      padding: 0 22px 18px;
+    .stat-i {
+      background: rgba(255, 255, 255, .04);
+      padding: 36px 20px;
+      text-align: center;
+      transition: .3s;
     }
 
-    .faq-a p {
-      font-size: 14px;
-      color: #666;
-      line-height: 1.75;
+    .stat-i:hover {
+      background: rgba(255, 255, 255, .09);
     }
 
-    /* ===== CTA ===== */
-    #page-cta {
-      background: var(--y);
-      padding: 100px 5%;
+    .stat-num {
+      font-family: var(--font-d);
+      font-size: 2.8rem;
+      background: linear-gradient(135deg, var(--blue), var(--green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1;
+    }
+
+    .stat-lbl {
+      color: rgba(255, 255, 255, .5);
+      font-size: .65rem;
+      letter-spacing: 2px;
+      font-family: var(--font-h);
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    /* CTA */
+    .cta-sec {
+      padding: 80px 5%;
+      background: linear-gradient(135deg, var(--dark), #243447);
+      text-align: center;
+    }
+
+    .cta-sec h2 {
+      font-family: var(--font-d);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      color: #fff;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+
+    .cta-sec p {
+      color: rgba(255, 255, 255, .6);
+      font-size: .92rem;
+      max-width: 560px;
+      margin: 0 auto 32px;
+      line-height: 1.85;
+    }
+
+    .cta-btns {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 40px;
+      gap: 16px;
+      justify-content: center;
       flex-wrap: wrap;
     }
 
-    .cta-l h2 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(44px, 7vw, 84px);
-      color: var(--bk);
-      line-height: 0.9;
-    }
-
-    .cta-l p {
-      font-size: 17px;
-      color: rgba(0, 0, 0, 0.62);
-      margin-top: 16px;
-      max-width: 480px;
-      line-height: 1.6;
-    }
-
-    .btn-bdr {
-      background: transparent;
-      color: rgba(0, 0, 0, 0.7);
-      font-weight: 600;
-      font-size: 13px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      padding: 15px 34px;
-      border-radius: 5px;
-      border: 1.5px solid rgba(0, 0, 0, 0.25);
+    .btn-white {
+      background: linear-gradient(135deg, var(--blue), #1a90c4);
+      color: #fff;
+      padding: 13px 32px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-family: var(--font-h);
+      font-weight: 800;
+      font-size: .92rem;
+      transition: all .3s;
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      transition: border-color .3s, color .3s;
-      cursor: pointer;
-      font-family: 'Outfit', sans-serif;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(41, 171, 226, .3);
     }
 
-    .btn-bdr:hover {
-      border-color: var(--bk);
-      color: var(--bk);
+    .btn-white:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 26px rgba(41, 171, 226, .42);
     }
 
     /* FOOTER */
     footer {
-      background: var(--bk);
-      padding: 80px 5% 36px;
-      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      background: var(--dark);
+      padding: 60px 5% 24px;
     }
 
-    .ft-g {
+    .fg {
       display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: 54px;
-      margin-bottom: 54px;
+      grid-template-columns: 1.7fr 1fr 1fr 1fr;
+      gap: 46px;
+      margin-bottom: 44px;
+      max-width: 1280px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
-    .ft-bn {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 26px;
-      letter-spacing: 3px;
-    }
-
-    .ft-bn em {
-      color: var(--y);
-      font-style: normal;
-    }
-
-    .ft-tag {
-      font-size: 13.5px;
-      color: rgba(255, 255, 255, 0.38);
-      line-height: 1.7;
-      margin: 14px 0 22px;
+    .fb p {
+      color: rgba(255, 255, 255, .45);
+      font-size: .82rem;
+      line-height: 1.85;
       max-width: 300px;
+      margin-top: 14px;
     }
 
-    .ft-soc-w {
+    .fb-logo {
       display: flex;
-      gap: 10px;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 4px;
     }
 
-    .ft-s {
-      width: 38px;
-      height: 38px;
+    .fb-logo img {
+      height: 46px;
+      object-fit: contain;
+    }
+
+    .fb-logo span {
+      font-family: var(--font-h);
+      font-weight: 900;
+      font-size: 1rem;
+      color: #fff;
+      letter-spacing: 2px;
+    }
+
+    .fb-soc {
+      display: flex;
+      gap: 9px;
+      margin-top: 16px;
+    }
+
+    .fb-soc a {
+      width: 36px;
+      height: 36px;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, .12);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.48);
-      transition: all .3s;
+      color: rgba(255, 255, 255, .45);
+      text-decoration: none;
+      font-size: .86rem;
+      transition: .25s;
     }
 
-    .ft-s:hover {
-      background: var(--y);
-      color: var(--bk);
-      border-color: var(--y);
+    .fb-soc a:hover {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
     }
 
-    .ft-col h5 {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.82);
-      margin-bottom: 18px;
+    .fc h4 {
+      font-family: var(--font-h);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #fff;
+      margin-bottom: 16px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid rgba(255, 255, 255, .09);
     }
 
-    .ft-ul {
+    .fc ul {
       list-style: none;
+    }
+
+    .fc ul li {
+      margin-bottom: 8px;
+    }
+
+    .fc ul li a {
+      color: rgba(255, 255, 255, .45);
+      text-decoration: none;
+      font-size: .81rem;
+      transition: .2s;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .fc ul li a i {
+      font-size: .6rem;
+      color: var(--blue);
+    }
+
+    .fc ul li a:hover {
+      color: var(--blue);
+      padding-left: 4px;
+    }
+
+    .footer-bot {
+      border-top: 1px solid rgba(255, 255, 255, .09);
+      padding-top: 20px;
       display: flex;
       flex-direction: column;
-      gap: 11px;
-    }
-
-    .ft-ul li a {
-      font-size: 13.5px;
-      color: rgba(255, 255, 255, 0.38);
-      transition: color .3s;
-    }
-
-    .ft-ul li a:hover {
-      color: var(--y);
-    }
-
-    .ft-bot {
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
-      padding-top: 28px;
-      display: flex;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
+      max-width: 1280px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .footer-bot p {
+      color: rgba(255, 255, 255, .36);
+      font-size: .78rem;
+    }
+
+    .footer-bot-links {
+      display: flex;
+      gap: 16px;
+    }
+
+    .footer-bot-links a {
+      color: rgba(255, 255, 255, .36);
+      text-decoration: none;
+      font-size: .76rem;
+      transition: .2s;
+    }
+
+    .footer-bot-links a:hover {
+      color: var(--blue);
     }
 
     .ft-copy {
       font-size: 12.5px;
-      color: rgba(255, 255, 255, 0.24);
+      color: rgba(255, 255, 255, 0.65);
     }
 
-    .ft-copy span {
-      color: var(--y);
+    .cr-com {
+      color: #0d99ff;
+      font-size: 13px;
+      text-decoration: none;
     }
 
-    /* MOBILE DRAWER */
-    .mob-drw {
-      position: fixed;
-      top: 0;
-      right: -100%;
-      width: 76%;
-      max-width: 300px;
-      height: 100vh;
-      background: var(--dk2);
-      z-index: 2000;
-      padding: 24px 30px 40px;
-      transition: right .4s var(--ease);
-      border-left: 1px solid rgba(255, 214, 0, 0.09);
-    }
-
-    .mob-drw.open {
-      right: 0;
-    }
-
-    .mob-drw ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .mob-drw ul a {
-      display: block;
-      padding: 12px 0;
-      font-size: 16px;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.68);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      transition: color .3s;
-    }
-
-    .mob-drw ul a:hover {
-      color: var(--y);
-    }
-
-    .mob-cta {
-      display: block;
-      margin-top: 28px;
-      text-align: center;
-      background: var(--y);
-      color: var(--bk);
-      font-weight: 800;
-      padding: 14px;
-      border-radius: 6px;
-      font-size: 14px;
-    }
-
-    .mob-ov {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.7);
-      z-index: 1999;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity .4s;
-    }
-
-    .mob-ov.open {
-      opacity: 1;
-      pointer-events: all;
-    }
-
-    @media(max-width:1024px) {
-      .ov-grid {
+    @media(max-width:1000px) {
+      .svc-grid {
         grid-template-columns: repeat(2, 1fr);
       }
 
-      .sd-grid,
-      .sd-grid.flip {
+      .sd-inner {
         grid-template-columns: 1fr;
-        direction: ltr;
-        gap: 40px;
-      }
-
-      .ind-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .faq-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .proc-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-
-      .proc-grid::before {
-        display: none;
-      }
-
-      .ft-g {
-        grid-template-columns: 1fr 1fr;
         gap: 36px;
       }
 
-      .ss-row {
+      .sd-inner [class*="rev-r"] {
+        order: 0 !important;
+      }
+
+      .sd-inner [class*="rev-l"] {
+        order: 1 !important;
+      }
+
+      .sd-visual {
+        min-height: 260px;
+      }
+
+      .sd-visual img {
+        min-height: 260px;
+      }
+
+      .process-wrap {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+      }
+
+      .process-wrap::before {
+        display: none;
+      }
+
+      .stats-inner {
         grid-template-columns: repeat(2, 1fr);
       }
+
+      .fg {
+        grid-template-columns: 1fr 1fr;
+      }
     }
-    @media(max-width:826px){
+
+    @media(max-width:823px) {
+      .svc-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process-wrap {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
       .nav-links {
         display: none;
       }
 
-      .hbg {
+      .sidebar {
         display: flex;
+        flex-direction: column;
       }
     }
-    @media(max-width:768px) {
-      
 
-      body {
-        cursor: auto;
+    @media(min-width:824px) {
+      .sidebar {
+        display: none !important;
       }
+    }
 
-      #cur,
-      #cur2 {
-        display: none;
-      }
+    body.sidebar-open {
+      overflow: hidden;
+      width: 100%;
+    }
 
-      .ov-grid {
+    @media(max-width:480px) {
+      .fg {
         grid-template-columns: 1fr;
       }
+    }
 
-      .ind-grid {
-        grid-template-columns: 1fr 1fr;
+    @media(max-width:400px) {
+      .nav-logo-text .t1 {
+        font-size: 13px;
       }
 
-      .proc-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .sd-img-badge {
-        right: 10px;
-        bottom: -10px;
-      }
-
-      #page-cta {
-        flex-direction: column;
-        text-align: center;
-      }
-
-      .ft-g {
-        grid-template-columns: 1fr;
-        gap: 28px;
-      }
-
-      section {
-        padding: 80px 5%;
-      }
-
-      .page-hero {
-        padding: 0 5% 60px;
+      .nav-logo-text .t2 {
+        font-size: 7px;
       }
     }
   </style>
 </head>
 
 <body>
-  <div id="cur"></div>
-  <div id="cur2"></div>
-  <div class="mob-ov" id="mOv" onclick="cM()"></div>
-  <div class="mob-drw" id="mDrw">
-        <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
-          <button onclick="cM()" style="background:none;border:none;font-size:2rem;color:#fff;cursor:pointer;line-height:1;">&times;</button>
-        </div>
-    <ul>
-      <li><a href="index.html" onclick="cM()">Home</a></li>
-      <li><a href="about.html" onclick="cM()">About Us</a></li>
-      <li><a href="services.html" onclick="cM()">Services</a></li>
-      <li><a href="products.html" onclick="cM()">Products</a></li>
-      <li><a href="team.html" onclick="cM()">Our Team</a></li>
-      <li><a href="gallery.html" onclick="cM()">Gallery</a></li>
 
-    </ul>
-    <a href="contact.html" class="mob-cta" onclick="cM()">Contact Us &rarr;</a>
-  </div>
-
-  <nav id="nav">
+  <nav>
     <a href="index.html" class="nav-logo">
-      <div class="nl-box">QN</div><span class="nl-text">QUAD <em>N</em></span>
+      <img src="assets/images/logo.jpeg" alt="logo">
+      <div class="nav-logo-text">
+        <span class="t1">QUAD N ENTERPRISES</span>
+        <span class="t2">IT Infrastructure &amp; Facility Management</span>
+      </div>
     </a>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="services.html" class="active">Services</a></li>
       <li><a href="products.html">Products</a></li>
-      <li><a href="team.html">Team</a></li>
       <li><a href="gallery.html">Gallery</a></li>
-      <!-- <li><a href="testimonials.html">Testimonials</a></li> -->
-      <li><a href="contact.html" class="nav-cta-btn">Contact Us</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
     </ul>
-    <div class="hbg" id="hbg" onclick="oM()"><span></span><span></span><span></span></div>
+    <div class="hamburger" onclick="toggleSidebar()"><span></span><span></span><span></span></div>
   </nav>
-
-  <!-- PAGE HERO -->
-  <div class="page-hero">
-    <div class="ph-bg"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600&q=80"
-        alt="Services"></div>
-    <div class="ph-grid"></div>
-    <div class="ph-blob"></div>
-    <div class="ph-content">
-      <h1 class="ph-h1">What We<br><em>Deliver</em></h1>
-      <p class="ph-sub">A comprehensive portfolio of IT infrastructure and facility management services — scalable,
-        flexible, and built to power your growth at every stage.</p>
-    </div>
+  <div class="sidebar" id="sidebar">
+    <button class="sidebar-close" onclick="closeSidebar()">&times;</button>
+    <ul class="sidebar-links">
+      <li><a href="index.html" onclick="closeSidebar()">Home</a></li>
+      <li><a href="about.html" onclick="closeSidebar()">About</a></li>
+      <li><a href="services.html" class="active" onclick="closeSidebar()">Services</a></li>
+      <li><a href="products.html" onclick="closeSidebar()">Products</a></li>
+      <li><a href="gallery.html" onclick="closeSidebar()">Gallery</a></li>
+      <li><a href="contact.html" class="sidebar-contact-btn" onclick="closeSidebar()">Contact Us</a></li>
+    </ul>
   </div>
 
-  <!-- TICKER -->
-  <div class="ticker">
-    <div class="t-track">
-      <span class="t-item"><span class="t-dot"></span>IT INFRASTRUCTURE</span>
-      <span class="t-item"><span class="t-dot"></span>CLOUD SOLUTIONS</span>
-      <span class="t-item"><span class="t-dot"></span>NETWORK SECURITY</span>
-      <span class="t-item"><span class="t-dot"></span>FACILITY MANAGEMENT</span>
-      <span class="t-item"><span class="t-dot"></span>DIGITAL TRANSFORMATION</span>
-      <span class="t-item"><span class="t-dot"></span>MANAGED IT SUPPORT</span>
-      <span class="t-item"><span class="t-dot"></span>DATA CENTRE</span>
-      <span class="t-item"><span class="t-dot"></span>CONSULTING</span>
-      <span class="t-item"><span class="t-dot"></span>IT INFRASTRUCTURE</span>
-      <span class="t-item"><span class="t-dot"></span>CLOUD SOLUTIONS</span>
-      <span class="t-item"><span class="t-dot"></span>NETWORK SECURITY</span>
-      <span class="t-item"><span class="t-dot"></span>FACILITY MANAGEMENT</span>
-      <span class="t-item"><span class="t-dot"></span>DIGITAL TRANSFORMATION</span>
-      <span class="t-item"><span class="t-dot"></span>MANAGED IT SUPPORT</span>
-      <span class="t-item"><span class="t-dot"></span>DATA CENTRE</span>
-      <span class="t-item"><span class="t-dot"></span>CONSULTING</span>
-    </div>
-  </div>
+  <div class="page-wrap">
 
-  <!-- OVERVIEW CARDS -->
-  <section id="overview">
-    <div class="ov-header">
-      <div>
-        <div class="stag" style="color:var(--y)">All Services</div>
-        <h2 class="sh1">Our Full <em style="color:var(--y)">Portfolio</em></h2>
-      </div>
-      <p style="font-size:15px;color:rgba(255,255,255,0.45);max-width:380px;line-height:1.7">Every service we offer is
-        designed to work as a standalone solution or as part of a fully integrated ecosystem.</p>
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+      <div class="ph-tag"><i class="fa-solid fa-gears"></i>SERVICES</div>
+      <h1 class="ph-title">Our <span>Services</span></h1>
+      <p class="ph-sub">A comprehensive portfolio of IT infrastructure and facility management services designed to meet
+        the evolving needs of modern businesses.</p>
     </div>
-    <div class="ov-grid">
-      <div class="ov-card rv">
-        <div class="ov-img-w"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=700&q=80"
-            alt="IT Infrastructure">
-          <div class="ov-num">01</div>
-        </div>
-        <div class="ov-body">
-          <span class="ov-icon">
-            <div class="service-icon">
-              <i class="fas fa-server"></i>
-            </div>
-          </span>
-          <h3 class="ov-name">IT Infrastructure Setup &amp; Management</h3>
-          <p class="ov-desc">Complete design, deployment, and management of enterprise IT infrastructure from server
-            installations to full network architecture.</p>
-          <div class="ov-tags"><span class="ov-tag">Servers</span><span class="ov-tag">Networking</span><span
-              class="ov-tag">Storage</span></div>
-          <a href="#it-infra" class="ov-link">Explore Service &rarr;</a>
-        </div>
-      </div>
-      <div class="ov-card rv" style="transition-delay:.1s">
-        <div class="ov-img-w"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=700&q=80"
-            alt="Cloud">
-          <div class="ov-num">02</div>
-        </div>
-        <div class="ov-body">
-          <span class="ov-icon">
-            <div class="service-icon">
-              <i class="fas fa-cloud"></i>
-            </div>
-          </span>
-          <h3 class="ov-name">Cloud &amp; Data Centre Solutions</h3>
-          <p class="ov-desc">Strategic cloud migration, hybrid cloud implementation, and data center management
-            balancing performance, security and cost.</p>
-          <div class="ov-tags"><span class="ov-tag">AWS</span><span class="ov-tag">Azure</span><span
-              class="ov-tag">Hybrid Cloud</span></div>
-          <a href="#cloud" class="ov-link">Explore Service &rarr;</a>
-        </div>
-      </div>
-      <div class="ov-card rv" style="transition-delay:.2s">
-        <div class="ov-img-w"><img src="https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?w=700&q=80"
-            alt="Security">
-          <div class="ov-num">03</div>
-        </div>
-        <div class="ov-body">
-          <span class="ov-icon">
-            <div class="service-icon">
-              <i class="fas fa-shield-alt"></i>
-            </div>
-          </span>
-          <h3 class="ov-name">Network &amp; Security Management</h3>
-          <p class="ov-desc">Robust network design with comprehensive security protocols, threat monitoring, and
-            incident response to protect your digital assets.</p>
-          <div class="ov-tags"><span class="ov-tag">Firewall</span><span class="ov-tag">SOC</span><span
-              class="ov-tag">Zero Trust</span></div>
-          <a href="#security" class="ov-link">Explore Service &rarr;</a>
-        </div>
-      </div>
-      <div class="ov-card rv" style="transition-delay:.1s">
-        <div class="ov-img-w"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=700&q=80"
-            alt="Facility">
-          <div class="ov-num">04</div>
-        </div>
-        <div class="ov-body">
-          <span class="ov-icon">
-            <div class="service-icon">
-              <i class="fas fa-building"></i>
-            </div>
-          </span>
-          <h3 class="ov-name">Facility Management &amp; Outsourcing</h3>
-          <p class="ov-desc">Comprehensive facility services including maintenance, security, housekeeping, and admin
-            support for seamless operations.</p>
-          <div class="ov-tags"><span class="ov-tag">Maintenance</span><span class="ov-tag">Security</span><span
-              class="ov-tag">Housekeeping</span></div>
-          <a href="#facility" class="ov-link">Explore Service &rarr;</a>
-        </div>
-      </div>
-      <div class="ov-card rv" style="transition-delay:.2s">
-        <div class="ov-img-w"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=700&q=80"
-            alt="Consulting">
-          <div class="ov-num">05</div>
-        </div>
-        <div class="ov-body">
-          <span class="ov-icon">
-            <div class="service-icon">
-              <i class="fas fa-user-tie"></i>
-            </div>
-          </span>
-          <h3 class="ov-name">Consulting &amp; Digital Transformation</h3>
-          <p class="ov-desc">Strategic advisory services navigating digital transformation, optimizing technology
-            investments, and building competitive roadmaps.</p>
-          <div class="ov-tags"><span class="ov-tag">Strategy</span><span class="ov-tag">Roadmap</span><span
-              class="ov-tag">Advisory</span></div>
-          <a href="#consulting" class="ov-link">Explore Service &rarr;</a>
-        </div>
-      </div>
-      <div class="ov-card rv" style="transition-delay:.3s">
-        <div class="ov-img-w"><img src="https://images.unsplash.com/photo-1587560699334-cc4ff634909a?w=700&q=80"
-            alt="Support">
-          <div class="ov-num">06</div>
-        </div>
-        <div class="ov-body">
-          <span class="ov-icon">
-            <div class="service-icon">
-              <i class="fas fa-headset"></i>
-            </div>
-          </span>
-          <h3 class="ov-name">Managed IT Support</h3>
-          <p class="ov-desc">Proactive 24&times;7 monitoring, helpdesk, and on-site technical support keeping your IT
-            environment healthy and fully operational.</p>
-          <div class="ov-tags"><span class="ov-tag">24/7</span><span class="ov-tag">Helpdesk</span><span
-              class="ov-tag">On-site</span></div>
-          <a href="#support" class="ov-link">Explore Service &rarr;</a>
-        </div>
-      </div>
-    </div>
-  </section>
+    <div class="color-strip"></div>
 
-  <!-- SERVICE 1: IT INFRASTRUCTURE -->
-  <div class="svc-detail" id="it-infra">
-    <div class="sd-grid">
-      <div class="sd-img-wrap rv">
-        <div class="sd-num-bg">01</div>
-        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=900&q=80" alt="IT Infrastructure"
-          class="sd-img">
-        <div class="sd-img-badge">
-          <div class="sd-badge-num">500+</div>
-          <div class="sd-badge-txt">Infra Projects</div>
-        </div>
+    <!-- SERVICE OVERVIEW CARDS -->
+    <div class="svc-sec">
+      <div style="text-align:center;max-width:1280px;margin:0 auto;" class="reveal">
+        <div class="sec-tag" style="justify-content:center;"><i class="fa-solid fa-gears"></i>WHAT WE OFFER</div>
+        <h2 class="sec-title">Our <span class="cb">Services</span></h2>
+        <div class="divider c"></div>
+        <p class="sec-desc" style="max-width:600px;margin:0 auto;">Scalable, flexible solutions built to support your
+          growth trajectory while maintaining operational efficiency.</p>
       </div>
-      <div class="sd-content rv" style="transition-delay:.2s">
-        <div class="sd-tag">Service 01</div>
-        <h2 class="sd-title">IT Infrastructure<br><em>Setup &amp; Management</em></h2>
-        <p class="sd-body">We provide complete design, deployment, and ongoing management of enterprise IT
-          infrastructure. From server installations and storage solutions to complex network architecture, we ensure
-          your IT backbone delivers optimal performance, resilience, and scalability. Our certified engineers design
-          systems that grow with your business, minimising disruptions and maximising efficiency.</p>
-        <div class="sd-features">
-          <div class="sd-feat">
-            <div class="sd-feat-icon">
-              <i class="fas fa-server"></i>
-            </div>
-            <div>
-              <div class="sd-feat-title">Server &amp; Storage Deployment</div>
-              <div class="sd-feat-desc">Enterprise servers, SAN/NAS storage and hyper-converged infrastructure
-                configured for peak performance.</div>
-            </div>
+
+      <div class="svc-grid stagger">
+
+        <!-- Card 1: IT Infrastructure -->
+        <div class="scard">
+          <div class="sc-img-wrap">
+            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&h=380&fit=crop&q=80"
+              alt="IT Infrastructure Setup" loading="lazy">
+            <div class="sc-num">01</div>
+            <div class="sc-img-label"><span class="sc-tag">INFRASTRUCTURE</span></div>
           </div>
-          <div class="sd-feat">
-            <div class="sd-feat-icon">
-              <i class="fas fa-network-wired"></i>
-            </div>
-            <div>
-              <div class="sd-feat-title">Network Architecture Design</div>
-              <div class="sd-feat-desc">Scalable LAN/WAN architectures built with redundancy, QoS and future-growth
-                capacity in mind.</div>
-            </div>
-          </div>
-          <div class="sd-feat">
-            <div class="sd-feat-icon">
-              <i class="fas fa-fire"></i>
-            </div>
-            <div>
-              <div class="sd-feat-title">Disaster Recovery Planning</div>
-              <div class="sd-feat-desc">RPO/RTO-aligned DR strategies ensuring business continuity when the unexpected
-                happens.</div>
-            </div>
-          </div>
-          <div class="sd-feat">
-            <div class="sd-feat-icon">
-              <i class="fas fa-headset"></i>
-            </div>
-            <div>
-              <div class="sd-feat-title">Proactive Monitoring &amp; Maintenance</div>
-              <div class="sd-feat-desc">24&times;7 infrastructure monitoring with automated alerts and scheduled
-                preventive maintenance cycles.</div>
-            </div>
+          <div class="sc-body">
+            <h3>IT Infrastructure Setup &amp; Management</h3>
+            <p>Complete design, deployment, and ongoing management of enterprise IT infrastructure, ensuring optimal
+              performance and reliability.</p>
+            <ul>
+              <li><i class="fa-solid fa-check-circle"></i>Server setup &amp; configuration</li>
+              <li><i class="fa-solid fa-check-circle"></i>Network architecture design</li>
+              <li><i class="fa-solid fa-check-circle"></i>Hardware lifecycle management</li>
+              <li><i class="fa-solid fa-check-circle"></i>IT asset tracking &amp; reporting</li>
+            </ul>
+            <a href="#service-01" class="sc-anchor">Explore more <i class="fa-solid fa-arrow-down"
+                style="font-size:.7rem;"></i></a>
           </div>
         </div>
-        <a href="contact.html" class="btn-y">Get a Quote &rarr;</a>
+
+        <!-- Card 2: Cloud & Data Centre -->
+        <div class="scard">
+          <div class="sc-img-wrap">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&h=380&fit=crop&q=80"
+              alt="Cloud and Data Centre Solutions" loading="lazy">
+            <div class="sc-num">02</div>
+            <div class="sc-img-label"><span class="sc-tag">CLOUD</span></div>
+          </div>
+          <div class="sc-body">
+            <h3>Cloud &amp; Data Centre Solutions</h3>
+            <p>Strategic cloud migration planning, hybrid cloud implementation, and data center management balancing
+              performance and security.</p>
+            <ul>
+              <li><i class="fa-solid fa-check-circle"></i>Cloud migration planning</li>
+              <li><i class="fa-solid fa-check-circle"></i>Hybrid cloud architecture</li>
+              <li><i class="fa-solid fa-check-circle"></i>Data center management</li>
+              <li><i class="fa-solid fa-check-circle"></i>Disaster recovery services</li>
+            </ul>
+            <a href="#service-02" class="sc-anchor">Explore more <i class="fa-solid fa-arrow-down"
+                style="font-size:.7rem;"></i></a>
+          </div>
+        </div>
+
+        <!-- Card 3: Network & Security -->
+        <div class="scard">
+          <div class="sc-img-wrap">
+            <img src="https://images.unsplash.com/photo-1510511459019-5dda7724fd87?w=600&h=380&fit=crop&q=80"
+              alt="Network and Security Management" loading="lazy">
+            <div class="sc-num">03</div>
+            <div class="sc-img-label"><span class="sc-tag">SECURITY</span></div>
+          </div>
+          <div class="sc-body">
+            <h3>Network &amp; Security Management</h3>
+            <p>Robust network infrastructure design with comprehensive security protocols, threat monitoring, and
+              incident response capabilities.</p>
+            <ul>
+              <li><i class="fa-solid fa-check-circle"></i>Firewall &amp; IDS/IPS management</li>
+              <li><i class="fa-solid fa-check-circle"></i>24×7 threat monitoring</li>
+              <li><i class="fa-solid fa-check-circle"></i>Vulnerability assessments</li>
+              <li><i class="fa-solid fa-check-circle"></i>Incident response planning</li>
+            </ul>
+            <a href="#service-03" class="sc-anchor">Explore more <i class="fa-solid fa-arrow-down"
+                style="font-size:.7rem;"></i></a>
+          </div>
+        </div>
+
+        <!-- Card 4: Facility Management -->
+        <div class="scard">
+          <div class="sc-img-wrap">
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&h=380&fit=crop&q=80"
+              alt="Facility Management and Outsourcing" loading="lazy">
+            <div class="sc-num">04</div>
+            <div class="sc-img-label"><span class="sc-tag">FACILITY</span></div>
+          </div>
+          <div class="sc-body">
+            <h3>Facility Management &amp; Outsourcing</h3>
+            <p>Comprehensive facility management including maintenance, security, housekeeping, and admin support,
+              freeing you for core operations.</p>
+            <ul>
+              <li><i class="fa-solid fa-check-circle"></i>Preventive maintenance</li>
+              <li><i class="fa-solid fa-check-circle"></i>Physical security systems</li>
+              <li><i class="fa-solid fa-check-circle"></i>Housekeeping management</li>
+              <li><i class="fa-solid fa-check-circle"></i>Vendor coordination</li>
+            </ul>
+            <a href="#service-04" class="sc-anchor">Explore more <i class="fa-solid fa-arrow-down"
+                style="font-size:.7rem;"></i></a>
+          </div>
+        </div>
+
+        <!-- Card 5: Consulting & Digital Transformation -->
+        <div class="scard">
+          <div class="sc-img-wrap">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=380&fit=crop&q=80"
+              alt="Consulting and Digital Transformation" loading="lazy">
+            <div class="sc-num">05</div>
+            <div class="sc-img-label"><span class="sc-tag">CONSULTING</span></div>
+          </div>
+          <div class="sc-body">
+            <h3>Consulting &amp; Digital Transformation</h3>
+            <p>Strategic advisory services that help navigate digital transformation, optimize technology investments,
+              and develop competitive roadmaps.</p>
+            <ul>
+              <li><i class="fa-solid fa-check-circle"></i>IT strategy &amp; roadmapping</li>
+              <li><i class="fa-solid fa-check-circle"></i>Digital transformation advisory</li>
+              <li><i class="fa-solid fa-check-circle"></i>Technology ROI optimization</li>
+              <li><i class="fa-solid fa-check-circle"></i>Compliance consulting</li>
+            </ul>
+            <a href="#service-05" class="sc-anchor">Explore more <i class="fa-solid fa-arrow-down"
+                style="font-size:.7rem;"></i></a>
+          </div>
+        </div>
+
+        <!-- Card 6: Managed IT Services -->
+        <div class="scard">
+          <div class="sc-img-wrap">
+            <img src="https://images.unsplash.com/photo-1521737852567-6949f3f9f2b5?w=600&h=380&fit=crop&q=80"
+              alt="Managed IT Services" loading="lazy">
+            <div class="sc-num">06</div>
+            <div class="sc-img-label"><span class="sc-tag">MANAGED</span></div>
+          </div>
+          <div class="sc-body">
+            <h3>Managed IT Services</h3>
+            <p>End-to-end managed services with proactive monitoring, preventive maintenance, and 24×7 support ensuring
+              business continuity.</p>
+            <ul>
+              <li><i class="fa-solid fa-check-circle"></i>Remote infrastructure monitoring</li>
+              <li><i class="fa-solid fa-check-circle"></i>Patch &amp; update management</li>
+              <li><i class="fa-solid fa-check-circle"></i>Help desk support</li>
+              <li><i class="fa-solid fa-check-circle"></i>SLA-driven service delivery</li>
+            </ul>
+            <a href="#service-06" class="sc-anchor">Explore more <i class="fa-solid fa-arrow-down"
+                style="font-size:.7rem;"></i></a>
+          </div>
+        </div>
+
       </div>
     </div>
-  </div>
 
-  <!-- SERVICE 2: CLOUD -->
-  <div class="svc-detail" id="cloud">
-    <div class="sd-grid flip">
-      <div class="sd-img-wrap rv">
-        <div class="sd-num-bg">02</div>
-        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=900&q=80" alt="Cloud" class="sd-img">
-        <div class="sd-img-badge">
-          <div class="sd-badge-num">99.9%</div>
-          <div class="sd-badge-txt">Cloud Uptime</div>
-        </div>
-      </div>
-      <div class="sd-content rv" style="transition-delay:.2s">
-        <div class="sd-tag">Service 02</div>
-        <h2 class="sd-title">Cloud &amp; Data Centre<br><em>Solutions</em></h2>
-        <p class="sd-body">Our cloud experts craft strategic migration plans and hybrid cloud architectures delivering
-          the perfect balance of performance, security, and cost optimisation. Whether you are moving to AWS, Azure,
-          Google Cloud, or deploying a private data centre, we ensure a seamless transition with zero data loss and
-          minimal downtime — backed by our proven migration methodology.</p>
-        <div class="sd-features">
-          <div class="sd-feat">
-            <div class="sd-feat-icon">
-              <i class="fas fa-cloud"></i>
-            </div>
-            <div>
-              <div class="sd-feat-title">Cloud Migration Strategy</div>
-              <div class="sd-feat-desc">Phased migration plans with comprehensive risk assessment and rollback
-                strategies built in.</div>
-            </div>
-          </div>
-          <div class="sd-feat">
-            <div class="sd-feat-icon">
-              <i class="fas fa-exchange-alt"></i>
-            </div>
-            <div>
-              <div class="sd-feat-title">Hybrid &amp; Multi-Cloud Architecture</div>
-              <div class="sd-feat-desc">Best-of-breed multi-cloud environments optimised for workload placement, cost
-                and compliance.</div>
-            </div>
-          </div>
-          <div class="sd-feat">
-            <div class="sd-feat-icon">
-              <i class="fas fa-shield-alt"></i>
-            </div>
-            <div>
-              <div class="sd-feat-title">Cloud Security &amp; Compliance</div>
-              <div class="sd-feat-desc">Identity management, encryption, and compliance frameworks aligned to ISO, GDPR
-                and local regulations.</div>
-            </div>
-          </div>
-          <div class="sd-feat">
-            <div class="sd-feat-icon">
-              <i class="fas fa-coins"></i>
-            </div>
-            <div>
-              <div class="sd-feat-title">Cost Optimisation &amp; FinOps</div>
-              <div class="sd-feat-desc">Continuous cloud spend analysis and right-sizing delivering 20-40% cost savings
-                on average.</div>
-            </div>
-          </div>
-        </div>
-        <a href="contact.html" class="btn-dk">Get a Quote &rarr;</a>
-      </div>
-    </div>
-  </div>
+    <!-- DETAILED SERVICE SECTIONS -->
 
-  <!-- SERVICE 3: SECURITY -->
-  <div class="svc-detail" id="security">
-    <div class="sd-grid">
-      <div class="sd-img-wrap rv">
-        <div class="sd-num-bg">03</div>
-        <img src="https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?w=900&q=80" alt="Security"
-          class="sd-img">
-        <div class="sd-img-badge">
-          <div class="sd-badge-num">24/7</div>
-          <div class="sd-badge-txt">SOC Coverage</div>
-        </div>
-      </div>
-      <div class="sd-content rv" style="transition-delay:.2s">
-        <div class="sd-tag">Service 03</div>
-        <h2 class="sd-title">Network &amp; Security<br><em>Management</em></h2>
-        <p class="sd-body">In a world of escalating cyber threats, we build robust, layered security architectures that
-          protect your most critical digital assets. Our Security Operations Centre provides round-the-clock threat
-          monitoring, rapid incident response, and continuous vulnerability assessments to stay ahead of emerging
-          threats — from ransomware to insider attacks and zero-day exploits.</p>
-        <div class="sd-features">
-          <div class="sd-feat">
-            <div class="sd-feat-icon">
-              <i class="fas fa-shield-alt"></i>
+    <!-- Detail 01: IT Infrastructure -->
+    <div class="svc-detail" id="service-01" style="background:#fff;padding:90px 5%;">
+      <div class="sd-inner" style="max-width:1280px;margin:0 auto;">
+        <div class="rev-l">
+          <div class="sec-tag"><i class="fa-solid fa-server"></i>INFRASTRUCTURE</div>
+          <div class="sd-num" style="color:var(--blue);">Service 01</div>
+          <h2 class="sec-title" style="font-size:clamp(1.8rem,3.5vw,2.8rem);">IT Infrastructure Setup &amp; Management
+          </h2>
+          <div class="divider" style="background:linear-gradient(90deg,var(--blue),var(--blue)88);"></div>
+          <p class="sec-desc">We provide complete design, deployment, and ongoing management of enterprise IT
+            infrastructure. From server installations and storage solutions to complex network architecture, we ensure
+            your IT backbone delivers optimal performance, resilience, and scalability.</p>
+          <div class="sd-features stagger">
+            <div class="sf-item">
+              <div class="sf-ico" style="background:rgba(0,0,0,.05);"><i class="fa-solid fa-server"
+                  style="color:var(--blue);"></i></div>
+              <div>
+                <h5>Server &amp; Storage Deployment</h5>
+                <p>Enterprise servers, SAN/NAS storage and hyper-converged infrastructure configured for peak
+                  performance.</p>
+              </div>
             </div>
-            <div>
-              <div class="sd-feat-title">Next-Gen Firewall &amp; IDS/IPS</div>
-              <div class="sd-feat-desc">Advanced threat protection with deep packet inspection, application control and
-                URL filtering.</div>
+            <div class="sf-item">
+              <div class="sf-ico" style="background:rgba(0,0,0,.05);"><i class="fa-solid fa-network-wired"
+                  style="color:var(--blue);"></i></div>
+              <div>
+                <h5>Network Architecture Design</h5>
+                <p>Scalable LAN/WAN architectures built with redundancy, QoS and future-growth capacity in mind.</p>
+              </div>
             </div>
-          </div>
-          <div class="sd-feat">
-            <div class="sd-feat-icon">
-              <i class="fas fa-headset"></i>
+            <div class="sf-item">
+              <div class="sf-ico" style="background:rgba(0,0,0,.05);"><i class="fa-solid fa-rotate-right"
+                  style="color:var(--blue);"></i></div>
+              <div>
+                <h5>Disaster Recovery Planning</h5>
+                <p>RPO/RTO-aligned DR strategies ensuring business continuity when the unexpected happens.</p>
+              </div>
             </div>
-            <div>
-              <div class="sd-feat-title">24/7 Security Operations Centre</div>
-              <div class="sd-feat-desc">Real-time threat detection, analysis and response from our dedicated SOC team.
+            <div class="sf-item">
+              <div class="sf-ico" style="background:rgba(0,0,0,.05);"><i class="fa-solid fa-gauge-high"
+                  style="color:var(--blue);"></i></div>
+              <div>
+                <h5>Proactive Monitoring &amp; Maintenance</h5>
+                <p>24×7 infrastructure monitoring with automated alerts and scheduled preventive maintenance cycles.</p>
               </div>
             </div>
           </div>
-          <div class="sd-feat">
-            <div class="sd-feat-icon">
-              <i class="fas fa-vial"></i>
-            </div>
-            <div>
-              <div class="sd-feat-title">VAPT &amp; Penetration Testing</div>
-              <div class="sd-feat-desc">Scheduled vulnerability assessments and ethical pen testing to uncover
-                weaknesses before attackers do.</div>
-            </div>
-          </div>
-          <div class="sd-feat">
-            <div class="sd-feat-icon">
-              <i class="fas fa-user-shield"></i>
-            </div>
-            <div>
-              <div class="sd-feat-title">Zero Trust Architecture</div>
-              <div class="sd-feat-desc">Identity-centric security model eliminating implicit trust across your entire IT
-                environment.</div>
+          <a href="contact.html" class="sd-btn" style="border-color:var(--blue);color:var(--blue);">Get a Quote <i
+              class="fa-solid fa-arrow-right" style="font-size:.75rem;"></i></a>
+        </div>
+        <div class="rev-r">
+          <div class="sd-visual">
+            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=700&h=500&fit=crop&q=85"
+              alt="IT Infrastructure Server Room">
+            <div class="sd-visual-overlay"></div>
+            <div class="sd-stat-badge" style="border-top:2px solid var(--blue);">
+              <i class="fa-solid fa-diagram-project" style="color:var(--blue);"></i>
+              <span>500+ Deployments</span>
             </div>
           </div>
         </div>
-        <a href="contact.html" class="btn-y">Get a Quote &rarr;</a>
       </div>
     </div>
-  </div>
 
-  <!-- SERVICE 4: FACILITY -->
-  <div class="svc-detail" id="facility">
-    <div class="sd-grid flip">
-      <div class="sd-img-wrap rv">
-        <div class="sd-num-bg">04</div>
-        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&q=80" alt="Facility"
-          class="sd-img">
-        <div class="sd-img-badge">
-          <div class="sd-badge-num">150+</div>
-          <div class="sd-badge-txt">Sites Managed</div>
-        </div>
-      </div>
-      <div class="sd-content rv" style="transition-delay:.2s">
-        <div class="sd-tag">Service 04</div>
-        <h2 class="sd-title">Facility Management<br><em>&amp; Outsourcing</em></h2>
-        <p class="sd-body">Allow your team to focus on core business activities while we handle complete operational
-          management of your facilities. From routine maintenance and security to housekeeping and administrative
-          support, our integrated facility management solutions create productive, safe, and efficient work environments
-          — at a scale from a single office to a multi-site enterprise campus.</p>
-        <div class="sd-features">
-          <div class="sd-feat">
-            <div class="sd-feat-icon">
-              <i class="fas fa-tools"></i>
+    <div class="color-strip" style="height:3px;opacity:.35;"></div>
+
+    <!-- Detail 02: Cloud -->
+    <div class="svc-detail" id="service-02" style="background:var(--off);padding:90px 5%;">
+      <div class="sd-inner" style="max-width:1280px;margin:0 auto;">
+        <div class="rev-r" style="order:1;">
+          <div class="sec-tag"><i class="fa-solid fa-cloud-arrow-up"></i>CLOUD</div>
+          <div class="sd-num" style="color:var(--green);">Service 02</div>
+          <h2 class="sec-title" style="font-size:clamp(1.8rem,3.5vw,2.8rem);">Cloud &amp; Data Centre Solutions</h2>
+          <div class="divider" style="background:linear-gradient(90deg,var(--green),var(--green)88);"></div>
+          <p class="sec-desc">Our cloud experts craft strategic migration plans and hybrid cloud architectures
+            delivering the perfect balance of performance, security, and cost optimisation. Whether moving to AWS,
+            Azure, Google Cloud, or deploying a private data centre, we ensure a seamless transition.</p>
+          <div class="sd-features stagger">
+            <div class="sf-item">
+              <div class="sf-ico" style="background:rgba(0,0,0,.05);"><i class="fa-solid fa-map-signs"
+                  style="color:var(--green);"></i></div>
+              <div>
+                <h5>Cloud Migration Strategy</h5>
+                <p>Phased migration plans with comprehensive risk assessment and rollback strategies built in.</p>
+              </div>
             </div>
-            <div>
-              <div class="sd-feat-title">Preventive &amp; Corrective Maintenance</div>
-              <div class="sd-feat-desc">Scheduled PPM programmes and reactive response ensuring zero unplanned downtime
-                for your facility.</div>
+            <div class="sf-item">
+              <div class="sf-ico" style="background:rgba(0,0,0,.05);"><i class="fa-solid fa-cloud"
+                  style="color:var(--green);"></i></div>
+              <div>
+                <h5>Hybrid &amp; Multi-Cloud Architecture</h5>
+                <p>Best-of-breed multi-cloud environments optimised for workload placement, cost and compliance.</p>
+              </div>
             </div>
-          </div>
-          <div class="sd-feat">
-            <div class="sd-feat-icon">
-              <i class="fas fa-shield-alt"></i>
+            <div class="sf-item">
+              <div class="sf-ico" style="background:rgba(0,0,0,.05);"><i class="fa-solid fa-lock"
+                  style="color:var(--green);"></i></div>
+              <div>
+                <h5>Cloud Security &amp; Compliance</h5>
+                <p>Identity management, encryption, and compliance frameworks aligned to ISO, GDPR and local
+                  regulations.</p>
+              </div>
             </div>
-            <div>
-              <div class="sd-feat-title">Security &amp; Surveillance</div>
-              <div class="sd-feat-desc">Trained security personnel backed by IP surveillance, access control and
-                24&times;7 monitoring.</div>
-            </div>
-          </div>
-          <div class="sd-feat">
-            <div class="sd-feat-icon">
-              <i class="fas fa-home"></i>
-            </div>
-            <div>
-              <div class="sd-feat-title">Housekeeping &amp; Hygiene</div>
-              <div class="sd-feat-desc">Professional cleaning teams maintaining international hygiene standards across
-                all work areas.</div>
-            </div>
-          </div>
-          <div class="sd-feat">
-            <div class="sd-feat-icon">
-              <i class="fas fa-bolt"></i>
-            </div>
-            <div>
-              <div class="sd-feat-title">Energy &amp; Utility Management</div>
-              <div class="sd-feat-desc">Smart energy monitoring and BMS integration reducing utility costs by up to 30%.
+            <div class="sf-item">
+              <div class="sf-ico" style="background:rgba(0,0,0,.05);"><i class="fa-solid fa-sack-dollar"
+                  style="color:var(--green);"></i></div>
+              <div>
+                <h5>Cost Optimisation &amp; FinOps</h5>
+                <p>Continuous cloud spend analysis and right-sizing delivering 20–40% cost savings on average.</p>
               </div>
             </div>
           </div>
+          <a href="contact.html" class="sd-btn" style="border-color:var(--green);color:var(--green);">Get a Quote <i
+              class="fa-solid fa-arrow-right" style="font-size:.75rem;"></i></a>
         </div>
-        <a href="contact.html" class="btn-dk">Get a Quote &rarr;</a>
+        <div class="rev-l" style="order:2;">
+          <div class="sd-visual">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=700&h=500&fit=crop&q=85"
+              alt="Cloud Computing Solutions">
+            <div class="sd-visual-overlay"></div>
+            <div class="sd-stat-badge" style="border-top:2px solid var(--green);">
+              <i class="fa-solid fa-cloud" style="color:var(--green);"></i>
+              <span>99.9% Cloud Uptime</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
+
+    <div class="color-strip" style="height:3px;opacity:.35;"></div>
+
+    <!-- Detail 03: Security -->
+    <div class="svc-detail" id="service-03" style="background:#fff;padding:90px 5%;">
+      <div class="sd-inner" style="max-width:1280px;margin:0 auto;">
+        <div class="rev-l">
+          <div class="sec-tag"><i class="fa-solid fa-shield-halved"></i>SECURITY</div>
+          <div class="sd-num" style="color:var(--orange);">Service 03</div>
+          <h2 class="sec-title" style="font-size:clamp(1.8rem,3.5vw,2.8rem);">Network &amp; Security Management</h2>
+          <div class="divider" style="background:linear-gradient(90deg,var(--orange),var(--orange)88);"></div>
+          <p class="sec-desc">In a world of escalating cyber threats, we build robust, layered security architectures
+            that protect your most critical digital assets. Our Security Operations Centre provides round-the-clock
+            threat monitoring, rapid incident response, and continuous vulnerability assessments.</p>
+          <div class="sd-features stagger">
+            <div class="sf-item">
+              <div class="sf-ico" style="background:rgba(0,0,0,.05);"><i class="fa-solid fa-fire-flame-curved"
+                  style="color:var(--orange);"></i></div>
+              <div>
+                <h5>Next-Gen Firewall &amp; IDS/IPS</h5>
+                <p>Advanced threat protection with deep packet inspection, application control and URL filtering.</p>
+              </div>
+            </div>
+            <div class="sf-item">
+              <div class="sf-ico" style="background:rgba(0,0,0,.05);"><i class="fa-solid fa-eye"
+                  style="color:var(--orange);"></i></div>
+              <div>
+                <h5>24/7 Security Operations Centre</h5>
+                <p>Real-time threat detection, analysis and response from our dedicated SOC team.</p>
+              </div>
+            </div>
+            <div class="sf-item">
+              <div class="sf-ico" style="background:rgba(0,0,0,.05);"><i class="fa-solid fa-bug-slash"
+                  style="color:var(--orange);"></i></div>
+              <div>
+                <h5>VAPT &amp; Penetration Testing</h5>
+                <p>Scheduled vulnerability assessments and ethical pen testing to uncover weaknesses before attackers
+                  do.</p>
+              </div>
+            </div>
+            <div class="sf-item">
+              <div class="sf-ico" style="background:rgba(0,0,0,.05);"><i class="fa-solid fa-user-shield"
+                  style="color:var(--orange);"></i></div>
+              <div>
+                <h5>Zero Trust Architecture</h5>
+                <p>Identity-centric security model eliminating implicit trust across your entire IT environment.</p>
+              </div>
+            </div>
+          </div>
+          <a href="contact.html" class="sd-btn" style="border-color:var(--orange);color:var(--orange);">Get a Quote <i
+              class="fa-solid fa-arrow-right" style="font-size:.75rem;"></i></a>
+        </div>
+        <div class="rev-r">
+          <div class="sd-visual">
+            <img src="https://images.unsplash.com/photo-1510511459019-5dda7724fd87?w=700&h=500&fit=crop&q=85"
+              alt="Network Security Management">
+            <div class="sd-visual-overlay"></div>
+            <div class="sd-stat-badge" style="border-top:2px solid var(--orange);">
+              <i class="fa-solid fa-shield-halved" style="color:var(--orange);"></i>
+              <span>24/7 SOC Coverage</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="color-strip" style="height:3px;opacity:.35;"></div>
+
+    <!-- Detail 04: Facility -->
+    <div class="svc-detail" id="service-04" style="background:var(--off);padding:90px 5%;">
+      <div class="sd-inner" style="max-width:1280px;margin:0 auto;">
+        <div class="rev-r" style="order:1;">
+          <div class="sec-tag"><i class="fa-solid fa-building-user"></i>FACILITY</div>
+          <div class="sd-num" style="color:#c47b00;">Service 04</div>
+          <h2 class="sec-title" style="font-size:clamp(1.8rem,3.5vw,2.8rem);">Facility Management &amp; Outsourcing</h2>
+          <div class="divider" style="background:linear-gradient(90deg,#c47b00,#c47b0088);"></div>
+          <p class="sec-desc">Allow your team to focus on core business activities while we handle complete operational
+            management of your facilities. From routine maintenance and security to housekeeping and administrative
+            support, our integrated facility management solutions create productive, safe environments.</p>
+          <div class="sd-features stagger">
+            <div class="sf-item">
+              <div class="sf-ico" style="background:rgba(0,0,0,.05);"><i class="fa-solid fa-screwdriver-wrench"
+                  style="color:#c47b00;"></i></div>
+              <div>
+                <h5>Preventive &amp; Corrective Maintenance</h5>
+                <p>Scheduled PPM programmes and reactive response ensuring zero unplanned downtime for your facility.
+                </p>
+              </div>
+            </div>
+            <div class="sf-item">
+              <div class="sf-ico" style="background:rgba(0,0,0,.05);"><i class="fa-solid fa-video"
+                  style="color:#c47b00;"></i></div>
+              <div>
+                <h5>Security &amp; Surveillance</h5>
+                <p>Trained security personnel backed by IP surveillance, access control and 24×7 monitoring.</p>
+              </div>
+            </div>
+            <div class="sf-item">
+              <div class="sf-ico" style="background:rgba(0,0,0,.05);"><i class="fa-solid fa-broom"
+                  style="color:#c47b00;"></i></div>
+              <div>
+                <h5>Housekeeping &amp; Hygiene</h5>
+                <p>Professional cleaning teams maintaining international hygiene standards across all work areas.</p>
+              </div>
+            </div>
+            <div class="sf-item">
+              <div class="sf-ico" style="background:rgba(0,0,0,.05);"><i class="fa-solid fa-bolt"
+                  style="color:#c47b00;"></i></div>
+              <div>
+                <h5>Energy &amp; Utility Management</h5>
+                <p>Smart energy monitoring and BMS integration reducing utility costs by up to 30%.</p>
+              </div>
+            </div>
+          </div>
+          <a href="contact.html" class="sd-btn" style="border-color:#c47b00;color:#c47b00;">Get a Quote <i
+              class="fa-solid fa-arrow-right" style="font-size:.75rem;"></i></a>
+        </div>
+        <div class="rev-l" style="order:2;">
+          <div class="sd-visual">
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=700&h=500&fit=crop&q=85"
+              alt="Facility Management Office">
+            <div class="sd-visual-overlay"></div>
+            <div class="sd-stat-badge" style="border-top:2px solid #c47b00;">
+              <i class="fa-solid fa-building" style="color:#c47b00;"></i>
+              <span>150+ Sites Managed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="color-strip" style="height:3px;opacity:.35;"></div>
+
+    <!-- Detail 05: Consulting -->
+    <div class="svc-detail" id="service-05" style="background:#fff;padding:90px 5%;">
+      <div class="sd-inner" style="max-width:1280px;margin:0 auto;">
+        <div class="rev-l">
+          <div class="sec-tag"><i class="fa-solid fa-chart-line"></i>CONSULTING</div>
+          <div class="sd-num" style="color:#7b5ea7;">Service 05</div>
+          <h2 class="sec-title" style="font-size:clamp(1.8rem,3.5vw,2.8rem);">Consulting &amp; Digital Transformation
+          </h2>
+          <div class="divider" style="background:linear-gradient(90deg,#7b5ea7,#7b5ea788);"></div>
+          <p class="sec-desc">Our senior consultants work alongside your leadership team to develop actionable digital
+            transformation roadmaps. We assess your current technology landscape, identify optimisation opportunities,
+            and craft strategies that align technology investments with business outcomes.</p>
+          <div class="sd-features stagger">
+            <div class="sf-item">
+              <div class="sf-ico" style="background:rgba(0,0,0,.05);"><i class="fa-solid fa-map"
+                  style="color:#7b5ea7;"></i></div>
+              <div>
+                <h5>Digital Transformation Roadmapping</h5>
+                <p>Structured multi-year technology roadmaps aligned to your business growth and market strategy.</p>
+              </div>
+            </div>
+            <div class="sf-item">
+              <div class="sf-ico" style="background:rgba(0,0,0,.05);"><i class="fa-solid fa-magnifying-glass-chart"
+                  style="color:#7b5ea7;"></i></div>
+              <div>
+                <h5>Technology Assessment &amp; Audit</h5>
+                <p>Comprehensive IT estate review identifying gaps, risks and opportunities for modernisation.</p>
+              </div>
+            </div>
+            <div class="sf-item">
+              <div class="sf-ico" style="background:rgba(0,0,0,.05);"><i class="fa-solid fa-robot"
+                  style="color:#7b5ea7;"></i></div>
+              <div>
+                <h5>Process Automation &amp; AI Integration</h5>
+                <p>Intelligent automation strategies reducing manual effort and unlocking operational efficiency gains.
+                </p>
+              </div>
+            </div>
+            <div class="sf-item">
+              <div class="sf-ico" style="background:rgba(0,0,0,.05);"><i class="fa-solid fa-people-arrows"
+                  style="color:#7b5ea7;"></i></div>
+              <div>
+                <h5>Change Management &amp; Training</h5>
+                <p>People-first transformation programmes ensuring high adoption and lasting organisational change.</p>
+              </div>
+            </div>
+          </div>
+          <a href="contact.html" class="sd-btn" style="border-color:#7b5ea7;color:#7b5ea7;">Get a Quote <i
+              class="fa-solid fa-arrow-right" style="font-size:.75rem;"></i></a>
+        </div>
+        <div class="rev-r">
+          <div class="sd-visual">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=700&h=500&fit=crop&q=85"
+              alt="Digital Transformation Consulting">
+            <div class="sd-visual-overlay"></div>
+            <div class="sd-stat-badge" style="border-top:2px solid #7b5ea7;">
+              <i class="fa-solid fa-chart-line" style="color:#7b5ea7;"></i>
+              <span>8mo Avg ROI Timeline</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="color-strip" style="height:3px;opacity:.35;"></div>
+
+    <!-- Detail 06: Managed IT -->
+    <div class="svc-detail" id="service-06" style="background:var(--off);padding:90px 5%;">
+      <div class="sd-inner" style="max-width:1280px;margin:0 auto;">
+        <div class="rev-r" style="order:1;">
+          <div class="sec-tag"><i class="fa-solid fa-headset"></i>MANAGED IT</div>
+          <div class="sd-num" style="color:var(--blue);">Service 06</div>
+          <h2 class="sec-title" style="font-size:clamp(1.8rem,3.5vw,2.8rem);">Managed IT Support</h2>
+          <div class="divider" style="background:linear-gradient(90deg,var(--blue),var(--blue)88);"></div>
+          <p class="sec-desc">Our Managed IT Support goes far beyond a basic helpdesk. We act as a true extension of
+            your internal IT team, proactively monitoring your entire environment, resolving issues before users notice
+            them, and continuously improving your IT health.</p>
+          <div class="sd-features stagger">
+            <div class="sf-item">
+              <div class="sf-ico" style="background:rgba(0,0,0,.05);"><i class="fa-solid fa-display"
+                  style="color:var(--blue);"></i></div>
+              <div>
+                <h5>24×7 Remote Monitoring &amp; Management</h5>
+                <p>Continuous endpoint, server and network monitoring with automated alerts and self-healing scripts.
+                </p>
+              </div>
+            </div>
+            <div class="sf-item">
+              <div class="sf-ico" style="background:rgba(0,0,0,.05);"><i class="fa-solid fa-layer-group"
+                  style="color:var(--blue);"></i></div>
+              <div>
+                <h5>Multi-Tier Helpdesk</h5>
+                <p>L1/L2/L3 support tiers with defined SLAs, ticketing system and regular reporting dashboards.</p>
+              </div>
+            </div>
+            <div class="sf-item">
+              <div class="sf-ico" style="background:rgba(0,0,0,.05);"><i class="fa-solid fa-truck-fast"
+                  style="color:var(--blue);"></i></div>
+              <div>
+                <h5>On-Site Technical Dispatch</h5>
+                <p>Rapid field engineer deployment for issues requiring physical intervention at your location.</p>
+              </div>
+            </div>
+            <div class="sf-item">
+              <div class="sf-ico" style="background:rgba(0,0,0,.05);"><i class="fa-solid fa-shield-virus"
+                  style="color:var(--blue);"></i></div>
+              <div>
+                <h5>Patch Management &amp; Compliance</h5>
+                <p>Automated patch deployment across all endpoints ensuring security compliance and zero vulnerability
+                  windows.</p>
+              </div>
+            </div>
+          </div>
+          <a href="contact.html" class="sd-btn" style="border-color:var(--blue);color:var(--blue);">Get a Quote <i
+              class="fa-solid fa-arrow-right" style="font-size:.75rem;"></i></a>
+        </div>
+        <div class="rev-l" style="order:2;">
+          <div class="sd-visual">
+            <img src="https://images.unsplash.com/photo-1521737852567-6949f3f9f2b5?w=700&h=500&fit=crop&q=85"
+              alt="Managed IT Support Team">
+            <div class="sd-visual-overlay"></div>
+            <div class="sd-stat-badge" style="border-top:2px solid var(--blue);">
+              <i class="fa-solid fa-stopwatch" style="color:var(--blue);"></i>
+              <span>&lt;2hr Response SLA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="color-strip" style="height:3px;opacity:.35;"></div>
+
+    <!-- PROCESS -->
+    <div class="process-sec">
+      <div style="text-align:center;max-width:1280px;margin:0 auto;" class="reveal">
+        <div class="sec-tag" style="justify-content:center;"><i class="fa-solid fa-list-ol"></i>HOW WE WORK</div>
+        <h2 class="sec-title">Our <span class="cg">Process</span></h2>
+        <div class="divider c"></div>
+        <p class="sec-desc" style="max-width:540px;margin:0 auto;">A disciplined five-step engagement model that
+          consistently delivers projects on time, on budget, and on spec.</p>
+      </div>
+      <div class="process-wrap stagger">
+        <div class="pstep">
+          <div class="ps-num">01</div>
+          <h4>DISCOVERY</h4>
+          <p>Understand your unique business needs, infrastructure, and goals through in-depth consultation.</p>
+        </div>
+        <div class="pstep">
+          <div class="ps-num">02</div>
+          <h4>STRATEGY</h4>
+          <p>Design a customized solution roadmap aligned with your business objectives and budget.</p>
+        </div>
+        <div class="pstep">
+          <div class="ps-num">03</div>
+          <h4>DEPLOYMENT</h4>
+          <p>Execute the solution with precision using certified professionals and proven methodologies.</p>
+        </div>
+        <div class="pstep">
+          <div class="ps-num">04</div>
+          <h4>OPTIMIZATION</h4>
+          <p>Continuously fine-tune performance, security, and cost-efficiency post-deployment.</p>
+        </div>
+        <div class="pstep">
+          <div class="ps-num">05</div>
+          <h4>SUPPORT</h4>
+          <p>Provide round-the-clock monitoring and support to ensure uninterrupted operations.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-strip reveal">
+      <div class="stats-inner">
+        <div class="stat-i">
+          <div class="stat-num">500+</div>
+          <div class="stat-lbl"><i class="fa-solid fa-diagram-project"
+              style="margin-right:5px;color:var(--blue);"></i>PROJECTS DELIVERED</div>
+        </div>
+        <div class="stat-i">
+          <div class="stat-num">200+</div>
+          <div class="stat-lbl"><i class="fa-solid fa-handshake"
+              style="margin-right:5px;color:var(--green);"></i>ENTERPRISE CLIENTS</div>
+        </div>
+        <div class="stat-i">
+          <div class="stat-num">99.9%</div>
+          <div class="stat-lbl"><i class="fa-solid fa-circle-check"
+              style="margin-right:5px;color:var(--orange);"></i>UPTIME SLA</div>
+        </div>
+        <div class="stat-i">
+          <div class="stat-num">15+</div>
+          <div class="stat-lbl"><i class="fa-solid fa-calendar" style="margin-right:5px;color:var(--yellow);"></i>YRS
+            EXCELLENCE</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-sec reveal">
+      <div class="sec-tag" style="justify-content:center;color:rgba(41,171,226,.9);"><i
+          class="fa-solid fa-rocket"></i>GET STARTED</div>
+      <h2>Ready to Transform<br>Your Business?</h2>
+      <p>Let's build a tailored service plan that fits your needs, timeline, and budget. Our consultants are available
+        for a free initial assessment.</p>
+      <div class="cta-btns">
+        <a href="contact.html" class="btn-white"><i class="fa-solid fa-paper-plane"></i>Get a Free Quote</a>
+        <a href="products.html" class="btn-primary"
+          style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);"><i
+            class="fa-solid fa-box-open"></i>View Products</a>
+      </div>
+    </div>
+
   </div>
 
-  <!-- SERVICE 5: CONSULTING -->
-  <div class="svc-detail" id="consulting">
-    <div class="sd-grid">
-      <div class="sd-img-wrap rv">
-        <div class="sd-num-bg">05</div>
-        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&q=80" alt="Consulting" class="sd-img">
-        <div class="sd-img-badge">
-          <div class="sd-badge-num">8mo</div>
-          <div class="sd-badge-txt">Avg ROI Timeline</div>
-        </div>
-      </div>
-      <div class="sd-content rv" style="transition-delay:.2s">
-        <div class="sd-tag">Service 05</div>
-        <h2 class="sd-title">Consulting &amp; Digital<br><em>Transformation</em></h2>
-        <p class="sd-body">Our senior consultants work alongside your leadership team to develop actionable digital
-          transformation roadmaps. We assess your current technology landscape, identify optimisation opportunities, and
-          craft strategies that align technology investments with business outcomes — delivering measurable competitive
-          advantage and sustainable growth for your organisation.</p>
-        <div class="sd-features">
-          <div class="sd-feat">
-            <div class="sd-feat-icon">
-              <i class="fas fa-road"></i>
-            </div>
-            <div>
-              <div class="sd-feat-title">Digital Transformation Roadmapping</div>
-              <div class="sd-feat-desc">Structured multi-year technology roadmaps aligned to your business growth and
-                market strategy.</div>
-            </div>
-          </div>
-          <div class="sd-feat">
-            <div class="sd-feat-icon">
-              <i class="fas fa-search"></i>
-            </div>
-            <div>
-              <div class="sd-feat-title">Technology Assessment &amp; Audit</div>
-              <div class="sd-feat-desc">Comprehensive IT estate review identifying gaps, risks and opportunities for
-                modernisation.</div>
-            </div>
-          </div>
-          <div class="sd-feat">
-            <div class="sd-feat-icon">
-              <i class="fas fa-robot"></i>
-            </div>
-            <div>
-              <div class="sd-feat-title">Process Automation &amp; AI Integration</div>
-              <div class="sd-feat-desc">Intelligent automation strategies reducing manual effort and unlocking
-                operational efficiency gains.</div>
-            </div>
-          </div>
-          <div class="sd-feat">
-            <div class="sd-feat-icon">
-              <i class="fas fa-users"></i>
-            </div>
-            <div>
-              <div class="sd-feat-title">Change Management &amp; Training</div>
-              <div class="sd-feat-desc">People-first transformation programmes ensuring high adoption and lasting
-                organisational change.</div>
-            </div>
-          </div>
-        </div>
-        <a href="contact.html" class="btn-y">Get a Quote &rarr;</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- SERVICE 6: MANAGED SUPPORT -->
-  <div class="svc-detail" id="support">
-    <div class="sd-grid flip">
-      <div class="sd-img-wrap rv">
-        <div class="sd-num-bg">06</div>
-        <img src="https://images.unsplash.com/photo-1587560699334-cc4ff634909a?w=900&q=80" alt="Support" class="sd-img">
-        <div class="sd-img-badge">
-          <div class="sd-badge-num">&lt;2hr</div>
-          <div class="sd-badge-txt">Response SLA</div>
-        </div>
-      </div>
-      <div class="sd-content rv" style="transition-delay:.2s">
-        <div class="sd-tag">Service 06</div>
-        <h2 class="sd-title">Managed IT<br><em>Support</em></h2>
-        <p class="sd-body">Our Managed IT Support goes far beyond a basic helpdesk. We act as a true extension of your
-          internal IT team, proactively monitoring your entire environment, resolving issues before users notice them,
-          and continuously improving your IT health. Flexible SLAs, multi-tier escalation paths, and on-site dispatch
-          capabilities ensure you always have the right level of support.</p>
-        <div class="sd-features">
-          <div class="sd-feat">
-            <div class="sd-feat-icon">
-              <i class="fas fa-clock"></i>
-            </div>
-            <div>
-              <div class="sd-feat-title">24&times;7 Remote Monitoring &amp; Management</div>
-              <div class="sd-feat-desc">Continuous endpoint, server and network monitoring with automated alerts and
-                self-healing scripts.</div>
-            </div>
-          </div>
-          <div class="sd-feat">
-            <div class="sd-feat-icon">
-              <i class="fas fa-headset"></i>
-            </div>
-            <div>
-              <div class="sd-feat-title">Multi-Tier Helpdesk</div>
-              <div class="sd-feat-desc">L1/L2/L3 support tiers with defined SLAs, ticketing system and regular reporting
-                dashboards.</div>
-            </div>
-          </div>
-          <div class="sd-feat">
-            <div class="sd-feat-icon">
-              <i class="fas fa-tools"></i>
-            </div>
-            <div>
-              <div class="sd-feat-title">On-Site Technical Dispatch</div>
-              <div class="sd-feat-desc">Rapid field engineer deployment for issues requiring physical intervention at
-                your location.</div>
-            </div>
-          </div>
-          <div class="sd-feat">
-            <div class="sd-feat-icon">
-              <i class="fas fa-vial"></i>
-            </div>
-            <div>
-              <div class="sd-feat-title">Patch Management &amp; Compliance</div>
-              <div class="sd-feat-desc">Automated patch deployment across all endpoints ensuring security compliance and
-                zero vulnerability windows.</div>
-            </div>
-          </div>
-        </div>
-        <a href="contact.html" class="btn-dk">Get a Quote &rarr;</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- PROCESS -->
-  <section id="process">
-    <div class="stag" style="color:var(--y)">How We Work</div>
-    <h2 class="sh1">Our Delivery <em style="color:var(--y)">Process</em></h2>
-    <p style="font-size:16px;color:rgba(255,255,255,0.46);max-width:560px;line-height:1.8">Every engagement follows our
-      proven five-stage delivery model — ensuring nothing is left to chance from first call to final handover.</p>
-    <div class="proc-grid">
-      <div class="proc-step rv">
-        <div class="ps-circle">01</div>
-        <div class="ps-title">Discovery</div>
-        <p class="ps-desc">Deep-dive into your business goals, existing infrastructure, and pain points to build a
-          complete picture.</p>
-      </div>
-      <div class="proc-step rv" style="transition-delay:.1s">
-        <div class="ps-circle">02</div>
-        <div class="ps-title">Strategy</div>
-        <p class="ps-desc">Architect a tailored solution blueprint with clear scope, milestones, budget, and success
-          metrics.</p>
-      </div>
-      <div class="proc-step rv" style="transition-delay:.2s">
-        <div class="ps-circle">03</div>
-        <div class="ps-title">Deploy</div>
-        <p class="ps-desc">Execute with rigour, keeping your operations running smoothly throughout the implementation
-          process.</p>
-      </div>
-      <div class="proc-step rv" style="transition-delay:.3s">
-        <div class="ps-circle">04</div>
-        <div class="ps-title">Optimise</div>
-        <p class="ps-desc">Fine-tune performance, validate outcomes, and ensure the solution meets all defined KPIs.</p>
-      </div>
-      <div class="proc-step rv" style="transition-delay:.4s">
-        <div class="ps-circle">05</div>
-        <div class="ps-title">Support</div>
-        <p class="ps-desc">Ongoing monitoring, maintenance and continuous improvement as your trusted long-term partner.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- STATS STRIP -->
-  <div class="ss">
-    <div class="ss-row">
-      <div class="ssi rv">
-        <div class="ssi-n" data-count="500">0</div>
-        <div class="ssi-l">Projects Completed</div>
-      </div>
-      <div class="ssi rv" style="transition-delay:.1s">
-        <div class="ssi-n" data-count="200">0</div>
-        <div class="ssi-l">Enterprise Clients</div>
-      </div>
-      <div class="ssi rv" style="transition-delay:.2s">
-        <div class="ssi-n">99.9<span style="font-size:.45em">%</span></div>
-        <div class="ssi-l">Uptime Guarantee</div>
-      </div>
-      <div class="ssi rv" style="transition-delay:.3s">
-        <div class="ssi-n">&lt;2hr</div>
-        <div class="ssi-l">Response SLA</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- INDUSTRIES -->
-  <section id="industries">
-    <div class="stag" style="color:var(--y)">Sectors We Serve</div>
-    <h2 class="sh1">Industries We <em style="color:var(--y)">Power</em></h2>
-    <p style="font-size:16px;color:rgba(255,255,255,0.46);max-width:540px;line-height:1.8">Our solutions are
-      battle-tested across a wide range of industries, each with its own unique requirements, regulations, and
-      challenges.</p>
-    <div class="ind-grid">
-      <div class="ind-card rv">
-        <div class="ind-icon">
-          <i class="fas fa-university"></i>
-        </div>
-        <h3 class="ind-name">Banking &amp; Finance</h3>
-        <p class="ind-desc">Secure, compliant IT infrastructure and 24x7 support tailored for the high-availability
-          demands of financial institutions.</p>
-      </div>
-      <div class="ind-card rv" style="transition-delay:.1s">
-        <div class="ind-icon">
-          <i class="fas fa-heartbeat"></i>
-        </div>
-        <h3 class="ind-name">Healthcare</h3>
-        <p class="ind-desc">HIPAA-aligned solutions protecting patient data while enabling seamless clinical operations
-          and digital health platforms.</p>
-      </div>
-      <div class="ind-card rv" style="transition-delay:.2s">
-        <div class="ind-icon">
-          <i class="fas fa-industry"></i>
-        </div>
-        <h3 class="ind-name">Manufacturing</h3>
-        <p class="ind-desc">OT/IT convergence, plant network infrastructure, and facility management keeping production
-          lines running at full capacity.</p>
-      </div>
-      <div class="ind-card rv" style="transition-delay:.3s">
-        <div class="ind-icon">
-          <i class="fas fa-shopping-cart"></i>
-        </div>
-        <h3 class="ind-name">Retail &amp; E-commerce</h3>
-        <p class="ind-desc">Scalable IT environments and facility solutions supporting omnichannel retail operations
-          during peak demand periods.</p>
-      </div>
-      <div class="ind-card rv" style="transition-delay:.1s">
-        <div class="ind-icon">
-          <i class="fas fa-user-graduate"></i>
-        </div>
-        <h3 class="ind-name">Education</h3>
-        <p class="ind-desc">Campus networking, smart classroom infrastructure, and facility management creating optimal
-          learning environments.</p>
-      </div>
-      <div class="ind-card rv" style="transition-delay:.2s">
-        <div class="ind-icon">
-          <i class="fas fa-home"></i>
-        </div>
-        <h3 class="ind-name">Real Estate</h3>
-        <p class="ind-desc">Integrated building management systems, smart facilities, and IT infrastructure for
-          commercial and residential properties.</p>
-      </div>
-      <div class="ind-card rv" style="transition-delay:.3s">
-        <div class="ind-icon">
-          <i class="fas fa-robot"></i>
-        </div>
-        <h3 class="ind-name">Technology &amp; Startups</h3>
-        <p class="ind-desc">Agile infrastructure setups and managed IT services that scale at startup speed without
-          compromising reliability.</p>
-      </div>
-      <div class="ind-card rv" style="transition-delay:.4s">
-        <div class="ind-icon">
-          <i class="fas fa-gavel"></i>
-        </div>
-        <h3 class="ind-name">Government &amp; PSU</h3>
-        <p class="ind-desc">Compliant, secure IT infrastructure and facility management meeting the stringent
-          requirements of public sector bodies.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq">
-    <div class="faq-grid">
-      <div class="faq-left rv">
-        <div class="stag">Common Questions</div>
-        <h2>Frequently<br>Asked <em>Questions</em></h2>
-        <p>Have a question not listed here? Reach out to our team and we'll be happy to help you find the right solution
-          for your business needs.</p>
-        <a href="contact.html" class="btn-y">Talk to an Expert &rarr;</a>
-      </div>
-      <div class="faq-list rv" style="transition-delay:.2s">
-        <div class="faq-item open">
-          <div class="faq-q" onclick="toggleFaq(this)">How quickly can QUAD N deploy a service?<span
-              class="faq-arrow">+</span></div>
-          <div class="faq-a">
-            <p>Timelines vary by service complexity. A basic IT support contract can be operational within 48 hours.
-              Full infrastructure deployments typically take 2&ndash;6 weeks depending on scope, site readiness, and
-              hardware procurement lead times.</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-q" onclick="toggleFaq(this)">Do you offer flexible SLA options?<span
-              class="faq-arrow">+</span></div>
-          <div class="faq-a">
-            <p>Yes. We offer tiered SLA packages from standard business-hours support to platinum 24&times;7 coverage
-              with sub-2-hour response times. All SLAs are defined contractually with clear escalation paths and penalty
-              clauses.</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-q" onclick="toggleFaq(this)">Can services be combined into a single contract?<span
-              class="faq-arrow">+</span></div>
-          <div class="faq-a">
-            <p>Absolutely. Most of our clients choose integrated service bundles covering IT infrastructure, security,
-              and facility management under a single Master Services Agreement. This simplifies billing, accountability,
-              and relationship management.</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-q" onclick="toggleFaq(this)">Do you work with existing vendor relationships?<span
-              class="faq-arrow">+</span></div>
-          <div class="faq-a">
-            <p>Yes, we are vendor-neutral and work seamlessly alongside your existing vendor ecosystem. We can take over
-              management of existing infrastructure, renegotiate contracts on your behalf, or introduce new solutions
-              where gaps exist.</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-q" onclick="toggleFaq(this)">How do you handle data security during projects?<span
-              class="faq-arrow">+</span></div>
-          <div class="faq-a">
-            <p>All QUAD N engineers are NDA-bound and trained on data handling best practices. We follow strict change
-              management procedures with documented rollback plans, ensuring your data is never at risk during any
-              engagement.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <div id="page-cta">
-    <div class="cta-l rv">
-      <h2>Let's Build<br>Something<br>Great Together</h2>
-      <p>Whether you need a single service or a fully integrated solution, our team is ready to design the perfect
-        approach for your organisation.</p>
-    </div>
-    <div style="display:flex;gap:16px;flex-wrap:wrap;" class="rv">
-      <a href="contact.html" class="btn-dk">Request a Proposal &rarr;</a>
-      <a href="products.html" class="btn-bdr">View Our Products</a>
-    </div>
-  </div>
-
-  <!-- FOOTER -->
   <footer>
-    <div class="ft-g">
-      <div>
-        <div class="ft-bn">QUAD <em>N</em> ENTERPRISES</div>
-        <p class="ft-tag">Your trusted partner in IT infrastructure and facility management excellence, delivering
-          innovative solutions that power business growth across diverse industries.</p>
-        <div class="ft-soc-w"><a href="#" class="ft-s"><i class="fab fa-linkedin-in"></i></a><a href="#" class="ft-s"><i class="fa-solid fa-x"></i></a><a href="#" class="ft-s"><i class="fab fa-facebook-f"></i></a><a href="#"
-            class="ft-s"><i class="fab fa-youtube"></i></a></div>
+    <div class="fg">
+      <div class="fb">
+        <div class="fb-logo">
+          <img src="assets/images/logo.jpeg" alt="logo">
+          <span>QUAD N ENTERPRISES</span>
+        </div>
+        <p>Your trusted partner in IT infrastructure and facility management excellence, delivering innovative solutions
+          that power business growth.</p>
+        <div class="fb-soc">
+          <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        </div>
       </div>
-      <div class="ft-col">
-        <h5>Services</h5>
-        <ul class="ft-ul">
-          <li><a href="#it-infra">IT Infrastructure</a></li>
-          <li><a href="#cloud">Cloud Solutions</a></li>
-          <li><a href="#security">Network Security</a></li>
-          <li><a href="#facility">Facility Management</a></li>
-          <li><a href="#consulting">Consulting</a></li>
-          <li><a href="#support">Managed Support</a></li>
+      <div class="fc">
+        <h4><i class="fa-solid fa-bars" style="margin-right:5px;color:var(--blue);"></i>QUICK LINKS</h4>
+        <ul>
+          <li><a href="index.html"><i class="fa-solid fa-chevron-right"></i>Home</a></li>
+          <li><a href="about.html"><i class="fa-solid fa-chevron-right"></i>About Us</a></li>
+          <li><a href="services.html"><i class="fa-solid fa-chevron-right"></i>Services</a></li>
+          <li><a href="products.html"><i class="fa-solid fa-chevron-right"></i>Products</a></li>
+          <li><a href="gallery.html"><i class="fa-solid fa-chevron-right"></i>Gallery</a></li>
+          <li><a href="contact.html"><i class="fa-solid fa-chevron-right"></i>Contact Us</a></li>
         </ul>
       </div>
-      <div class="ft-col">
-        <h5>Company</h5>
-        <ul class="ft-ul">
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="team.html">Our Team</a></li>
-          <li><a href="gallery.html">Gallery</a></li>
+      <div class="fc">
+        <h4><i class="fa-solid fa-gears" style="margin-right:5px;color:var(--green);"></i>SERVICES</h4>
+        <ul>
+          <li><a href="#service-01"><i class="fa-solid fa-chevron-right"></i>IT Infrastructure</a></li>
+          <li><a href="#service-02"><i class="fa-solid fa-chevron-right"></i>Cloud Solutions</a></li>
+          <li><a href="#service-03"><i class="fa-solid fa-chevron-right"></i>Network Security</a></li>
+          <li><a href="#service-04"><i class="fa-solid fa-chevron-right"></i>Facility Management</a></li>
+          <li><a href="#service-05"><i class="fa-solid fa-chevron-right"></i>Digital Consulting</a></li>
+          <li><a href="#service-06"><i class="fa-solid fa-chevron-right"></i>Managed IT</a></li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h4><i class="fa-solid fa-address-card" style="margin-right:5px;color:var(--orange);"></i>CONTACT</h4>
+        <ul>
+          <li><a href="tel:+918886188861"><i class="fa-solid fa-phone"></i>+91 88861 88861</a></li>
+          <li><a href="mailto:info@quadnenterprises.com"><i
+                class="fa-solid fa-envelope"></i>info@quadnenterprises.com</a></li>
+          <li><a href="#"><i class="fa-solid fa-location-dot"></i>Ashok Nagar, Hyderabad 500020</a></li>
+          <li><a href="https://www.quadnenterprises.com" target="_blank"><i
+                class="fa-solid fa-globe"></i>www.quadnenterprises.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bot">
+      <div class="footer-bot-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
+      <span class="ft-copy">
+        Copyright © 2026 All rights reserved. Designed by
+        <a href="https://saanvikasolutions.com/" target="_blank" class="cr-com">Saanvika Software Solutions</a>
+      </span>
 
-          <li><a href="contact.html">Careers</a></li>
-        </ul>
-      </div>
-      <div class="ft-col">
-        <h5>Contact</h5>
-        <ul class="ft-ul">
-          <li><a href="tel:+918886188861">+91 88861 88861</a></li>
-          <li><a href="mailto:info@quadnenterprises.com">info@quadnenterprises.com</a></li>
-          <li><a href="#">Ashok Nagar, Hyderabad</a></li>
-          <li><a href="#">500 020, Telangana, India</a></li>
-        </ul>
-      </div>
     </div>
-    <div class="ft-bot">
-      <span class="ft-copy">Copyright © 2026 All rights reserved. Designed by <span>Saanvika Software Solutions</span></span>
-      <span class="ft-copy">Privacy Policy · Terms of Service</span>
-    </div>
-  
-      </footer>
+  </footer>
+  <div class="color-strip"></div>
 
   <script>
-        // Close sidebar on resize if width > 826px
-        window.addEventListener('resize', function() {
-          if (window.innerWidth > 826) {
-            if (typeof cM === 'function') cM();
-          }
-        });
-    const cur = document.getElementById('cur'), cur2 = document.getElementById('cur2');
-    document.addEventListener('mousemove', e => { cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px'; cur2.style.left = e.clientX + 'px'; cur2.style.top = e.clientY + 'px'; });
-    window.addEventListener('scroll', () => document.getElementById('nav').classList.toggle('shrink', scrollY > 60));
-    function oM() { document.getElementById('mDrw').classList.add('open'); document.getElementById('mOv').classList.add('open'); document.body.style.overflow = 'hidden'; }
-    function cM() { document.getElementById('mDrw').classList.remove('open'); document.getElementById('mOv').classList.remove('open'); document.body.style.overflow = ''; }
-    const io = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) x.target.classList.add('on'); }), { threshold: 0.1 });
-    document.querySelectorAll('.rv').forEach(el => io.observe(el));
-    function runCount(el) { const t = parseInt(el.dataset.count); if (!t) return; let n = 0, s = t / 55; const iv = setInterval(() => { n = Math.min(n + s, t); el.textContent = Math.floor(n) + '+'; if (n >= t) clearInterval(iv); }, 20); }
-    const cio = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) { runCount(x.target); cio.unobserve(x.target); } }));
-    document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
-    function toggleFaq(el) {
-      const item = el.parentElement;
-      const wasOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
-      if (!wasOpen) item.classList.add('open');
-    }
+    function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); document.body.classList.toggle('sidebar-open'); }
+    function closeSidebar() { document.getElementById('sidebar').classList.remove('open'); document.body.classList.remove('sidebar-open'); }
+
+    // Close sidebar when clicking outside
+    document.addEventListener('click', function (event) {
+      var sidebar = document.getElementById('sidebar');
+      var hamburger = document.querySelector('.hamburger');
+      if (!sidebar.contains(event.target) && !hamburger.contains(event.target)) {
+        closeSidebar();
+      }
+    });
+
+    // Auto-close sidebar when screen size increases
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 823) {
+        closeSidebar();
+      }
+    });
+
+    const obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (x) { if (x.isIntersecting) x.target.classList.add('v'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal,.rev-l,.rev-r,.stagger').forEach(function (el) { obs.observe(el); });
   </script>
 </body>
 
