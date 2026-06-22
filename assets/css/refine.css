@@ -1,0 +1,316 @@
+/* ============================================================
+   QUAD N ENTERPRISES — 3D / DEPTH-HEAVY THEME
+   Layer loaded AFTER each page's inline <style>. Adds dramatic
+   depth: floating cards, 3D pointer-tilt, layered shadows,
+   rich brand gradients, bold typography and parallax.
+   Brand color codes are unchanged.
+   ============================================================ */
+
+:root {
+  --blue-d: #0077B3;
+  --ink: #0f1929;
+  --grad-brand: linear-gradient(120deg, var(--blue), #2bbfa6 48%, var(--green));
+  --grad-warm: linear-gradient(120deg, var(--orange), var(--yellow));
+  --grad-btn: linear-gradient(135deg, #1aa6e8 0%, var(--blue) 55%, #0069a3 100%);
+
+  /* dramatic, layered depth shadows */
+  --sh-float: 0 2px 6px rgba(15, 25, 41, .06),
+              0 12px 28px -8px rgba(15, 25, 41, .18),
+              0 30px 60px -22px rgba(15, 25, 41, .28);
+  --sh-hover: 0 6px 14px rgba(15, 25, 41, .08),
+              0 24px 50px -12px rgba(0, 144, 216, .35),
+              0 50px 90px -30px rgba(15, 25, 41, .4);
+  --sh-deep:  0 40px 80px -30px rgba(15, 25, 41, .5);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* ---------- Depth background: soft colored blobs + faint grid ---------- */
+body { position: relative; -webkit-font-smoothing: antialiased; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(40rem 40rem at 8% -5%, rgba(0, 144, 216, .14), transparent 60%),
+    radial-gradient(38rem 38rem at 100% 8%, rgba(120, 168, 0, .12), transparent 60%),
+    radial-gradient(34rem 34rem at 92% 100%, rgba(240, 168, 0, .12), transparent 60%),
+    radial-gradient(34rem 34rem at 0% 95%, rgba(240, 72, 24, .10), transparent 60%);
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .5;
+  background-image:
+    linear-gradient(rgba(15, 25, 41, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 25, 41, .035) 1px, transparent 1px);
+  background-size: 46px 46px;
+  -webkit-mask-image: radial-gradient(circle at 50% 30%, #000, transparent 80%);
+          mask-image: radial-gradient(circle at 50% 30%, #000, transparent 80%);
+}
+/* let page sections sit above the depth layers without becoming opaque slabs */
+section, .why-sec, .csvc-sec, .apart-sec, .testi-sec, .clients-sec,
+.page-hero, footer { position: relative; z-index: 1; }
+
+/* ---------- Bold typography ---------- */
+body .h-title { letter-spacing: 1px; }
+body .sec-title {
+  letter-spacing: .5px;
+  font-size: clamp(2.3rem, 4.6vw, 4rem);
+  text-shadow: 0 2px 0 rgba(15, 25, 41, .04);
+}
+body .ph-title { font-size: clamp(3.2rem, 7.5vw, 6.6rem); }
+body .sec-tag {
+  background: rgba(0, 144, 216, .1);
+  padding: 6px 14px;
+  border-radius: 999px;
+  width: fit-content;
+  letter-spacing: 2.5px;
+  box-shadow: inset 0 0 0 1px rgba(0, 144, 216, .18);
+}
+body .sec-tag[style*="center"] { margin-left: auto; margin-right: auto; }
+
+/* ---------- Navigation: glassy, lifted ---------- */
+body nav {
+  background: rgba(255, 255, 255, .82);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  backdrop-filter: saturate(180%) blur(16px);
+  box-shadow: 0 8px 30px -10px rgba(15, 25, 41, .18);
+}
+body .nav-links a:not(.nav-cta) { transition: transform .2s var(--ease), color .2s var(--ease); }
+body .nav-links a:not(.nav-cta):hover { transform: translateY(-2px); color: var(--blue); }
+
+/* ---------- Buttons: rich gradient with 3D press ---------- */
+body .btn-primary,
+body .nav-cta {
+  background: var(--grad-btn) !important;
+  box-shadow: 0 10px 22px -6px rgba(0, 144, 216, .55),
+              0 2px 0 rgba(255, 255, 255, .25) inset !important;
+  letter-spacing: .6px;
+  transition: transform .18s var(--ease), box-shadow .18s var(--ease), filter .18s var(--ease);
+}
+body .btn-primary:hover,
+body .nav-cta:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.05);
+  box-shadow: 0 18px 36px -8px rgba(0, 144, 216, .6),
+              0 2px 0 rgba(255, 255, 255, .3) inset !important;
+}
+body .btn-primary:active,
+body .nav-cta:active { transform: translateY(0); }
+body .btn-outline {
+  background: rgba(255, 255, 255, .8);
+  color: var(--blue);
+  border: 2px solid rgba(0, 144, 216, .5);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  box-shadow: 0 8px 20px -8px rgba(15, 25, 41, .25);
+  transition: transform .18s var(--ease), border-color .18s var(--ease), background .18s var(--ease);
+}
+body .btn-outline:hover { transform: translateY(-3px); border-color: var(--blue); background: #fff; }
+body .btn-white { transition: transform .18s var(--ease), box-shadow .18s var(--ease); }
+body .btn-white:hover { transform: translateY(-3px); box-shadow: var(--sh-deep); }
+
+/* ============================================================
+   FLOATING 3D CARDS
+   Cards lift off the page and tilt toward the cursor (JS sets
+   --rx / --ry / --lift). CSS provides the depth + hover fallback.
+   ============================================================ */
+body .wcard, body .csvc-card, body .tcard, body .apart-item,
+body .scard, body .pcard, body .icard, body .fcard,
+body .vm-card, body .ccard, body .gal-grid > * {
+  --rx: 0deg; --ry: 0deg; --lift: 0px;
+  transform-style: preserve-3d;
+  transform:
+    perspective(1000px)
+    rotateX(var(--rx)) rotateY(var(--ry))
+    translateY(var(--lift));
+  box-shadow: var(--sh-float);
+  border: 1px solid rgba(255, 255, 255, .7);
+  background-clip: padding-box;
+  transition: transform .4s var(--ease), box-shadow .4s var(--ease);
+  will-change: transform;
+}
+/* when tilting (JS adds .tilting) follow the cursor instantly */
+body .tilting { transition: box-shadow .4s var(--ease) !important; }
+
+body .wcard:hover, body .csvc-card:hover, body .tcard:hover,
+body .apart-item:hover, body .scard:hover, body .pcard:hover,
+body .icard:hover, body .fcard:hover, body .vm-card:hover,
+body .ccard:hover, body .gal-grid > *:hover {
+  --lift: -12px;
+  box-shadow: var(--sh-hover);
+  border-color: rgba(0, 144, 216, .35);
+  z-index: 5;
+}
+
+/* lift the inner content for a true layered, floating-above-card feel */
+body .csvc-ico, body .wci, body .aico, body .pcard-ico,
+body .icard-ico, body .fcard-ico, body .ccard-ico {
+  transform: translateZ(38px);
+  border-radius: 16px;
+  box-shadow: 0 12px 26px -10px rgba(15, 25, 41, .4);
+  transition: transform .4s var(--ease);
+}
+body .csvc-card h3, body .wcard h4, body .scard h3,
+body .pcard-head, body .ccard-val {
+  transform: translateZ(22px);
+}
+
+/* ---------- Fix double top-gap: .page-wrap already offsets the fixed
+   nav, so the hero's own 76px top padding was stacking a second gap. ---------- */
+body #home { padding-top: 24px; min-height: calc(100vh - 76px); }
+
+/* ---------- Hero: floating logo + parallax shapes ---------- */
+body .logo-wrap { filter: drop-shadow(0 30px 50px rgba(15, 25, 41, .35)); }
+body .logo-img { box-shadow: 0 24px 50px -12px rgba(0, 144, 216, .5); }
+body .h-shape1, body .h-shape2 { will-change: transform; }
+body .h-badge {
+  background: rgba(255, 255, 255, .85);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: var(--sh-float);
+}
+/* hero stat tiles float too */
+body .hs {
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+body .hs:hover { transform: translateY(-6px); }
+
+/* ---------- Dividers ---------- */
+body .divider { height: 4px; border-radius: 4px; background: var(--grad-brand); }
+
+/* ---------- Page hero ---------- */
+body .page-hero {
+  background: linear-gradient(170deg, #eef7fe 0%, #ffffff 55%, #f4fbee 100%);
+}
+
+/* ---------- Footer ---------- */
+body footer { box-shadow: 0 -30px 60px -40px rgba(0, 144, 216, .5) inset; }
+
+/* ---------- Accessibility ---------- */
+a:focus-visible, button:focus-visible, input:focus-visible,
+textarea:focus-visible, select:focus-visible {
+  outline: 3px solid rgba(0, 144, 216, .55);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+::selection { background: rgba(0, 144, 216, .25); }
+
+body input:focus, body textarea:focus, body select:focus {
+  border-color: var(--blue) !important;
+  box-shadow: 0 0 0 4px rgba(0, 144, 216, .18) !important;
+  outline: none;
+}
+
+/* ============================================================
+   ATTRACTIVE ENHANCEMENTS — motion, shimmer, glow
+   ============================================================ */
+
+/* ---- Animated aurora background (replaces the static blobs) ---- */
+@keyframes aurora {
+  0%   { transform: translate3d(0,0,0) scale(1)    rotate(0deg); }
+  50%  { transform: translate3d(-3%,2%,0) scale(1.15) rotate(8deg); }
+  100% { transform: translate3d(0,0,0) scale(1)    rotate(0deg); }
+}
+body::before { animation: aurora 22s ease-in-out infinite; transform-origin: 60% 40%; }
+
+/* ---- Shimmering gradient headings ---- */
+@keyframes sheen-text {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+body .h-title .c1, body .h-title .c2,
+body .sec-title .cb, body .sec-title .cg, body .sec-title .co,
+body .ph-title span {
+  background: linear-gradient(90deg,
+      var(--blue), var(--green) 30%, var(--yellow) 55%, var(--orange) 75%, var(--blue));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-fill-color: transparent;
+          color: transparent;
+  animation: sheen-text 6s linear infinite;
+}
+/* keep each accent close to its intended hue, just animated/brighter */
+body .sec-title .cb { background: linear-gradient(90deg, var(--blue), #2bbff0, var(--blue)); background-size:200% auto; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+body .sec-title .cg { background: linear-gradient(90deg, var(--green), #a6d33a, var(--green)); background-size:200% auto; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+body .sec-title .co { background: linear-gradient(90deg, var(--orange), #ff7a4d, var(--orange)); background-size:200% auto; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+
+/* ---- Hover sheen sweep across cards ---- */
+body .wcard, body .csvc-card, body .scard, body .pcard,
+body .icard, body .fcard, body .vm-card, body .ccard { overflow: hidden; }
+body .wcard::after, body .csvc-card::after, body .scard::after,
+body .pcard::after, body .icard::after, body .fcard::after,
+body .vm-card::after, body .ccard::after {
+  content: "";
+  position: absolute;
+  top: 0; left: -120%;
+  width: 80%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.18), transparent);
+  transform: skewX(-18deg);
+  transition: left .9s var(--ease);
+  pointer-events: none;
+  z-index: 3;
+}
+body .wcard:hover::after, body .csvc-card:hover::after, body .scard:hover::after,
+body .pcard:hover::after, body .icard:hover::after, body .fcard:hover::after,
+body .vm-card:hover::after, body .ccard:hover::after { left: 130%; }
+
+/* ---- Glowing, breathing hero badge ---- */
+@keyframes badge-glow {
+  0%,100% { box-shadow: 0 0 0 rgba(0,144,216,0), var(--sh-float); }
+  50%     { box-shadow: 0 0 24px rgba(0,144,216,.45), var(--sh-float); }
+}
+body .h-badge { animation: badge-glow 3.2s ease-in-out infinite; }
+
+/* ---- Button shine sweep ---- */
+body .btn-primary, body .nav-cta, body .btn-white { position: relative; overflow: hidden; }
+body .btn-primary::after, body .btn-white::after {
+  content: "";
+  position: absolute;
+  top: 0; left: -150%;
+  width: 60%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.5), transparent);
+  transform: skewX(-20deg);
+  transition: left .6s var(--ease);
+}
+body .btn-primary:hover::after, body .btn-white:hover::after { left: 160%; }
+
+/* ---- Richer scroll-reveal (works with existing .reveal/.stagger JS) ---- */
+body .reveal, body .rev-l, body .rev-r { transition: opacity .7s var(--ease), transform .7s var(--ease); }
+
+/* ---- Scroll progress bar (element injected by depth.js) ---- */
+#scrollbar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0;
+  z-index: 2000;
+  background: linear-gradient(90deg, var(--blue), var(--green), var(--yellow), var(--orange));
+  box-shadow: 0 0 10px rgba(0,144,216,.6);
+  transition: width .1s linear;
+}
+
+/* ---- Back-to-top button (injected by depth.js) ---- */
+#toTop {
+  position: fixed; right: 22px; bottom: 22px;
+  width: 50px; height: 50px; border: none; cursor: pointer;
+  border-radius: 50%;
+  background: var(--grad-btn);
+  color: #fff; font-size: 1.1rem;
+  box-shadow: 0 10px 26px -6px rgba(0,144,216,.6);
+  display: grid; place-items: center;
+  opacity: 0; transform: translateY(20px) scale(.85); pointer-events: none;
+  transition: opacity .3s var(--ease), transform .3s var(--ease), box-shadow .3s var(--ease);
+  z-index: 1500;
+}
+#toTop.show { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+#toTop:hover { transform: translateY(-4px) scale(1.06); box-shadow: 0 16px 32px -6px rgba(0,144,216,.7); }
+
+/* ---------- Respect reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  body .wcard, body .csvc-card, body .tcard, body .apart-item,
+  body .scard, body .pcard, body .icard, body .fcard,
+  body .vm-card, body .ccard, body .gal-grid > * { transform: none !important; }
+}
